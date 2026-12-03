@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premortem - Lynn Zhang</title>
+  <link rel="stylesheet" href="css/styles.css?v=20261203-0220" />
+</head>
+<body class="page-work page-blog-post page-blog-post--dual">
+  <header class="hanging-nav" data-reveal="nav">
+    <a class="brand" href="index.html">LYNN ZHANG</a>
+    <nav aria-label="Primary">
+      <a href="work.html">work</a>
+      <a href="about.html">about</a>
+      <a href="blog.html">blog</a>
+      <a href="index.html#contact">contact</a>
+    </nav>
+  </header>
+
+  <main class="blog-article" id="top">
+    <div class="blog-article-grid blog-article-grid--dual-text">
+      <div class="blog-carousel" data-blog-carousel>
+        <div class="blog-carousel-viewport">
+          <div class="blog-carousel-track">
+            <div class="blog-carousel-slide is-active">
+              <img
+                src="img/premortem-homepage.jpg"
+                alt="Premortem homepage — ship your campaign or stress-test it first"
+              />
+            </div>
+            <div class="blog-carousel-slide">
+              <img
+                src="img/premortem-focus-group.jpg"
+                alt="Premortem focus group — round-table reactions dashboard"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="blog-carousel-controls">
+          <button type="button" class="blog-carousel-btn" data-carousel-prev aria-label="Previous photo">
+            ←
+          </button>
+          <button type="button" class="blog-carousel-btn" data-carousel-next aria-label="Next photo">
+            →
+          </button>
+        </div>
+      </div>
+
+      <div class="blog-article-copy blog-article-copy--dual">
+        <header class="blog-article-head">
+          <h1 class="blog-article-title">Premortem</h1>
+          <time class="blog-article-time" datetime="2026-07-01">2026. 07</time>
+        </header>
+        <div class="blog-article-cols">
+          <div class="blog-article-col">
+            <p>Great marketing has always been a bit of a gamble.</p>
+            <p>
+              A campaign can be brilliant or it can quietly bomb. Most of the
+              time, you only find out after it's already live, in front of
+              millions of people.
+            </p>
+            <p>
+              Through CMGT 571: Artificial Intelligence and Communication
+              Technologies at
+              <a
+                href="https://www.linkedin.com/school/usc-annenberg-school-for-communication-and-journalism/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >USC Annenberg School for Communication and Journalism</a
+              >, I built Premortem - an AI simulator that pre-tests marketing
+              campaigns against different audience segments before launch. The
+              premise: don't guess how a campaign will land. Simulate it first.
+            </p>
+            <p>
+              Marketing has long been treated as an art, where creativity can
+              lead to brilliant work but also unexpected disasters. With AI,
+              pre-simulation and analysis become more accessible, allowing
+              marketing to become a practice of both art and science. Not to
+              predict the future, but to make creative decisions more informed,
+              objective, and risk-aware.
+            </p>
+            <p>
+              Premortem simulates audience reactions before a campaign goes
+              live. Users input a campaign concept, then stress-test it through
+              AI-generated audience feedback, risk signals, sentiment patterns,
+              and focus group responses. Crucially, I built it as a
+              decision-support layer, not a prediction machine. Its job isn't
+              to declare this will succeed or fail, but to help professionals
+              think through uncertainty, stakeholder perception, and unintended
+              consequences.
+            </p>
+          </div>
+          <div class="blog-article-col">
+            <p>
+              Building it also changed how I understand AI products. I came in
+              thinking of AI as a technical system; I left seeing it as a
+              communication product shaped by business goals, user experience,
+              ethics, and market positioning.
+            </p>
+            <p>
+              Coming from a non-technical background, the bottleneck was never
+              the idea - it was learning what's actually buildable with code,
+              and then building it. That meant figuring out how to use
+              <a
+                href="https://www.linkedin.com/company/grok-build/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Cursor</a
+              >
+              alongside
+              <a
+                href="https://www.linkedin.com/company/lovable-dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Lovable</a
+              >
+              to iterate more efficiently throughout the development process,
+              using a
+              <a href="https://design.md" target="_blank" rel="noopener noreferrer"
+                >design.md</a
+              >
+              to reduce AI hallucination and hold a consistent UI, and even
+              dipping into basic Git knowledge and commands.
+            </p>
+            <p>
+              Of course, it's far from finished. In its ideal form, Premortem
+              would be trained on a large body of real campaigns paired with
+              careful human dichotomy analysis.
+            </p>
+            <p>
+              A sincere thank you to Professor
+              <a
+                href="https://www.linkedin.com/in/shub/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Shub A.</a
+              >
+              for a class that pushed us to build, not just discuss, and to my
+              teammates
+              <a
+                href="https://www.linkedin.com/in/fangxin-yu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Amy (Fangxin) Yu</a
+              >
+              and
+              <a
+                href="https://www.linkedin.com/in/mariajosemellado/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Maria Jose Mellado</a
+              >
+              for the collaboration that brought it to life. Special thanks to
+              my friend
+              <a
+                href="https://www.linkedin.com/in/jiahe-%E2%80%9Cjason%E2%80%9D-zhao-20bb571b6/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Jiahe "Jason" Zhao</a
+              >
+              for his insights on design and technical support.
+            </p>
+            <p>
+              <a
+                href="https://premortem-campaign-simulator.lovable.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Try it yourself!</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js?v=20261203-0220" defer></script>
+</body>
+</html>
