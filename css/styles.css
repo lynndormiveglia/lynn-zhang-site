@@ -2337,6 +2337,15 @@ html:has(body.page-blog-post--dual) {
 .case-study-media {
   background: #d9d9d9;
   border-radius: 0;
+  overflow: hidden;
+}
+
+.case-study-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .case-study-media--hero {
