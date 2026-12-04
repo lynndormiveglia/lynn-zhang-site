@@ -194,14 +194,6 @@ a {
     transform 1.1s var(--ease) 0.12s;
 }
 
-.hero-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
 .hero-media.is-in {
   opacity: 1;
   transform: scale(1);
