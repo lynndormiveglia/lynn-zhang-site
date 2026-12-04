@@ -2335,12 +2335,16 @@ html:has(body.page-blog-post--dual) {
 }
 
 .case-study-media {
+  position: relative;
   background: #d9d9d9;
   border-radius: 0;
   overflow: hidden;
 }
 
+/* Fill the aspect-ratio / fixed-height frame (height:100% alone collapses here) */
 .case-study-media img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
