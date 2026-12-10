@@ -184,18 +184,19 @@ a {
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--white);
+  background: var(--paper);
 }
 
 .hero-media {
   position: relative;
+  z-index: 2; /* above .value so overhanging portrait can paint over it */
   width: 100%;
   /* Mid height: prefer ~2.8:1 landscape; vh caps keep nav+media+value ≈ 100vh */
   height: clamp(32vh, calc(100vw / 2.8), 50vh);
   min-height: 220px;
   max-height: 520px;
-  overflow: hidden;
-  background: transparent;
+  overflow: visible; /* allow portrait to overlap value band */
+  background: var(--paper);
   opacity: 0;
   transform: scale(1.03);
   transition:
@@ -214,7 +215,7 @@ a {
   left: var(--page-pad);
   bottom: -20%; /* nudge down ~20% of hero height */
   top: auto;
-  z-index: 2;
+  z-index: 5; /* in front of signature + value band */
   display: block;
   height: 88%;
   width: auto;
@@ -225,7 +226,7 @@ a {
   user-select: none;
 }
 
-/* Signature sits in the right two-thirds of the grey hero plane */
+/* Signature sits in the right two-thirds of the hero plane */
 .hero-signature {
   position: absolute;
   left: 33.333%;
@@ -257,24 +258,17 @@ a {
 /* —— Value band —— */
 .value {
   position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background:
-    radial-gradient(120% 80% at 0% 0%, rgba(102, 27, 46, 0.035), transparent 45%),
-    linear-gradient(180deg, var(--white) 0%, var(--paper) 55%, var(--paper-deep) 100%);
+  background: var(--paper);
   overflow: hidden;
 }
 
 .value::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.28;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
+  content: none; /* flat paper surface — no noise overlay */
 }
 
 .value-inner {
