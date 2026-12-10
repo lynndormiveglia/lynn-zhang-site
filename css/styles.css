@@ -208,6 +208,23 @@ a {
   transform: scale(1);
 }
 
+/* Left portrait — left edge matches Art ⨯ Science (value-inner left pad) */
+.hero-portrait {
+  position: absolute;
+  left: var(--page-pad);
+  bottom: 0;
+  top: 0;
+  z-index: 2;
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: min(42%, 28rem);
+  object-fit: contain;
+  object-position: left bottom;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Signature sits in the right two-thirds of the grey hero plane */
 .hero-signature {
   position: absolute;
