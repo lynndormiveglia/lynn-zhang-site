@@ -535,6 +535,7 @@ a {
   text-transform: lowercase;
   color: #fff;
   padding: 0.28em 0.45em;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
   /* Match contact’s right edge at rest (same inset math as nav links) */
   margin: -0.28em -0.45em;
   transform: translateX(0);
@@ -550,13 +551,12 @@ a {
   transform-origin: bottom center;
 }
 
-/* Rest and hover/focus look identical — burgundy rect + white text */
 .view-all:hover,
 .view-all:focus-visible {
   color: #fff;
   text-decoration: none;
-  opacity: 1;
-  transform: translateX(0);
+  opacity: 0.75;
+  transform: translateY(-1px);
 }
 
 .view-all:hover::before,
@@ -1428,13 +1428,15 @@ a {
   letter-spacing: inherit;
   text-decoration: none;
   white-space: nowrap;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
 .about-more-arrow:hover,
 .about-more-arrow:focus-visible {
   color: #fafafb;
   text-decoration: none;
-  opacity: 1;
+  opacity: 0.75;
+  transform: translateY(-1px);
 }
 
 .about-more-arrow:focus-visible {
@@ -1479,7 +1481,7 @@ a {
   font-size: 0.58rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #b77a90;
+  color: #722b42;
 }
 
 .site-footer-title {
@@ -1577,14 +1579,14 @@ a {
 
 .site-footer-link--resume .site-footer-link-text {
   text-decoration: underline;
-  text-decoration-color: #b77a90;
+  text-decoration-color: #722b42;
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
 }
 
 .site-footer-bar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.55rem;
