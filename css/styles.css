@@ -980,7 +980,7 @@ a {
   flex-direction: column;
   justify-content: center; /* photo+copy row sits mid-snap; photo is vertical middle */
   padding:
-    clamp(3.25rem, 5vh, 4.25rem)
+    clamp(4rem, 7vh, 5.5rem) /* match .selected-work-inner top */
     var(--nav-inline)
     clamp(0.55rem, 1.2vh, 1rem);
   box-sizing: border-box;
@@ -1362,7 +1362,7 @@ a {
 
 .about-heading {
   position: absolute;
-  top: clamp(3.25rem, 5vh, 4.25rem);
+  top: clamp(4rem, 7vh, 5.5rem); /* match .selected-work-inner top */
   left: var(--nav-inline);
   margin: 0;
   font-family: var(--font-display);
