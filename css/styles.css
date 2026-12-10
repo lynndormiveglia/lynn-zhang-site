@@ -1375,12 +1375,12 @@ a {
 
 .about-body {
   display: flex;
-  align-items: flex-end; /* paragraph bottom meets photo bottom */
+  align-items: flex-end; /* copy column bottom meets photo bottom */
   gap: clamp(1.5rem, 4vw, 3rem);
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  overflow: visible; /* don’t clip the inline arrow or contact icons */
+  overflow: visible;
 }
 
 .about-photo {
@@ -1396,9 +1396,16 @@ a {
   border-radius: 0;
 }
 
+.about-copy-col {
+  flex: 0 1 24rem;
+  max-width: min(24rem, 100%);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .about-copy {
-  flex: 0 1 22rem;
-  max-width: min(22rem, 100%);
   margin: 0;
   font-family: var(--font-body);
   font-weight: 500;
@@ -1406,44 +1413,23 @@ a {
   line-height: 1.55;
   letter-spacing: -0.01em;
   color: var(--ink);
-  overflow: visible;
 }
 
-/* Inline CTA on last-line baseline; muted burgundy rect + white text */
+/* Burgundy CTA button under bio — muted burgundy + white text */
 .about-more-arrow {
-  position: relative;
-  isolation: isolate;
-  display: inline;
-  margin: 0;
-  margin-left: 0.2em;
-  padding: 0 0.15em; /* horizontal only — vertical pad on inline won’t help fill */
+  display: inline-block;
+  margin: 0.85rem 0 0;
+  padding: 0.42em 0.78em;
   color: #fafafb;
+  background: #722b42;
   font: inherit;
-  font-size: 1em;
-  line-height: inherit; /* match .about-copy (1.55) — no taller strut */
+  font-size: 0.95em;
+  line-height: 1.25;
   letter-spacing: inherit;
   text-decoration: none;
-  vertical-align: baseline;
   white-space: nowrap;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
-.about-more-arrow::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0.12em;
-  bottom: 0.12em; /* hug glyph box; don’t inflate paragraph line */
-  z-index: -1;
-  background: #722b42;
-  transform: scaleY(1);
-  transform-origin: bottom center;
-  pointer-events: none;
-}
-
-/* Rest and hover/focus look identical — burgundy rect + white text */
 .about-more-arrow:hover,
 .about-more-arrow:focus-visible {
   color: #fafafb;
@@ -1451,93 +1437,181 @@ a {
   opacity: 1;
 }
 
-.about-more-arrow:hover::before,
-.about-more-arrow:focus-visible::before {
-  transform: scaleY(1);
-}
-
 .about-more-arrow:focus-visible {
-  outline: none;
+  outline: 2px solid #722b42;
+  outline-offset: 3px;
 }
 
-/* Contact — note above links; text left of icons; icons flush right */
-.about-contact {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 0.7rem;
-  margin-left: auto;
-  align-self: center; /* mid height on the right; photo stays mid-page */
-  flex: 0 1 auto;
-  max-width: min(22rem, 100%);
-  padding: 0.25rem 0;
+/* —— Homepage contact footer (compact dark block) —— */
+.site-footer {
+  background: #222327;
+  color: #fafafb;
 }
 
-.about-contact-note {
-  margin: 0;
+.site-footer-inner {
   width: 100%;
   max-width: none;
+  margin: 0;
+  padding:
+    clamp(1.75rem, 4vh, 2.75rem)
+    var(--nav-inline)
+    clamp(1.1rem, 2.4vh, 1.65rem);
+  box-sizing: border-box;
+}
+
+.site-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 0.95fr);
+  column-gap: clamp(1.25rem, 3.5vw, 2.75rem);
+  align-items: start;
+  padding-bottom: clamp(1.15rem, 2.5vh, 1.75rem);
+}
+
+.site-footer-left {
+  min-width: 0;
+}
+
+.site-footer-label {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b77a90;
+}
+
+.site-footer-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #fafafb;
+}
+
+.site-footer-blurb {
+  margin: 0 0 0.75rem;
+  max-width: 28rem;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: clamp(0.72rem, 0.95vw, 0.85rem);
-  line-height: 1.35;
+  font-size: clamp(0.78rem, 1vw, 0.9rem);
+  line-height: 1.45;
   letter-spacing: -0.01em;
-  color: #222327;
-  text-align: right;
+  color: #fafafb;
 }
 
-.about-contact-links {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.7rem;
-  flex: 0 0 auto;
-  width: 100%;
-}
-
-.about-contact-link {
+.site-footer-location {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.55rem;
-  color: #222327;
-  line-height: 1.25;
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
-}
-
-.about-contact-link:hover,
-.about-contact-link:focus-visible {
-  opacity: 0.75;
-  transform: translateY(-1px);
-}
-
-.about-contact-link:focus-visible {
-  outline: 2px solid #722b42;
-  outline-offset: 4px;
-}
-
-.about-contact-link svg,
-.about-contact-icon {
-  display: block;
-  flex: 0 0 auto;
-  width: 1.35rem;
-  height: 1.35rem;
-  stroke: #722b42;
-  color: #722b42;
-  fill: none;
-  order: 2; /* icons on the right */
-}
-
-.about-contact-text {
-  order: 1; /* text to the left of each icon */
+  gap: 0.35rem;
+  margin: 0;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: clamp(0.72rem, 0.95vw, 0.85rem);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: #fafafb;
+}
+
+.site-footer-pin {
+  flex: 0 0 auto;
+  width: 0.9rem;
+  height: 0.9rem;
+  stroke: #fafafb;
+  color: #fafafb;
+}
+
+.site-footer-divider {
+  width: 1px;
+  align-self: stretch;
+  min-height: 6.5rem;
+  background: rgba(250, 250, 251, 0.22);
+}
+
+.site-footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+  padding-top: 0.15rem;
+}
+
+.site-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.82rem, 1.05vw, 0.95rem);
+  line-height: 1.3;
   letter-spacing: -0.01em;
-  text-align: right;
-  word-break: break-word;
-  color: #222327;
+  color: #fafafb;
+  text-decoration: none;
+}
+
+.site-footer-link:hover,
+.site-footer-link:focus-visible {
+  opacity: 0.82;
+}
+
+.site-footer-link:focus-visible {
+  outline: 2px solid #b77a90;
+  outline-offset: 3px;
+}
+
+.site-footer-arrow {
+  color: #b77a90;
+  font-size: 0.92em;
+  line-height: 1;
+}
+
+.site-footer-link--resume {
+  text-decoration: underline;
+  text-decoration-color: #b77a90;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.site-footer-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(250, 250, 251, 0.2);
+}
+
+.site-footer-brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fafafb;
+}
+
+.site-footer-year {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: #fafafb;
+}
+
+@media (max-width: 820px) {
+  .site-footer-main {
+    grid-template-columns: 1fr;
+    row-gap: 1.15rem;
+  }
+
+  .site-footer-divider {
+    width: 100%;
+    height: 1px;
+    min-height: 0;
+  }
 }
 
 /* —— Responsive —— */
@@ -1650,7 +1724,7 @@ a {
     align-items: flex-start;
   }
 
-  .about-copy {
+  .about-copy-col {
     max-width: 100%;
   }
 }
