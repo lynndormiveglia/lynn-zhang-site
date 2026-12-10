@@ -315,10 +315,38 @@
     lines.style.setProperty("--focus-bottom", `${bottom}px`);
   };
 
+  const initMobileNav = () => {
+    const header = document.querySelector(".hanging-nav");
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = header?.querySelector("nav");
+    if (!header || !toggle || !nav) return;
+
+    const setOpen = (open) => {
+      header.classList.toggle("is-nav-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(!header.classList.contains("is-nav-open"));
+    });
+
+    nav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => setOpen(false));
+    });
+
+    const mq = window.matchMedia("(max-width: 560px)");
+    const onBreak = () => {
+      if (!mq.matches) setOpen(false);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onBreak);
+    else mq.addListener(onBreak);
+  };
+
   const boot = () => {
     reveal();
     initSnap();
     initBlogCarousel();
+    initMobileNav();
 
     const runAlign = () => alignFocusLinesToWork();
     runAlign();

@@ -178,6 +178,70 @@ a {
   outline-offset: 3px;
 }
 
+/* Mobile hamburger — hidden on desktop */
+.nav-toggle {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -0.35rem -0.35rem -0.35rem 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 1.25rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.nav-toggle-bars {
+  position: relative;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bars::before {
+  top: -0.4rem;
+}
+
+.nav-toggle-bars::after {
+  top: 0.4rem;
+}
+
+.hanging-nav.is-nav-open .nav-toggle-bars {
+  background: transparent;
+}
+
+.hanging-nav.is-nav-open .nav-toggle-bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.hanging-nav.is-nav-open .nav-toggle-bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
 /* —— Hero (first snap fold) —— */
 .hero {
   display: flex;
@@ -1807,16 +1871,30 @@ a {
 
 @media (max-width: 560px) {
   .hanging-nav {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.7rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1rem;
     padding: 0.85rem 1rem 0.95rem;
   }
 
+  .nav-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
   .hanging-nav nav {
+    display: none;
     width: 100%;
-    justify-content: space-between;
-    gap: 0.55rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    padding: 0.35rem 0 0.25rem;
+  }
+
+  .hanging-nav.is-nav-open nav {
+    display: flex;
   }
 
   .hanging-nav nav a {

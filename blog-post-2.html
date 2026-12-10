@@ -4,12 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>A can of soda - Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261203-1235" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203-1236" />
 </head>
 <body class="page-work page-blog-post page-blog-post--dual">
   <header class="hanging-nav" data-reveal="nav">
     <a class="brand" href="index.html">LYNN ZHANG</a>
-    <nav aria-label="Primary">
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Menu"
+    >
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav id="primary-nav" aria-label="Primary">
       <a href="work.html">work</a>
       <a href="about.html">about</a>
       <a href="blog.html">blog</a>
@@ -141,6 +150,6 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261203-1235" defer></script>
+  <script src="js/main.js?v=20261203-1236" defer></script>
 </body>
 </html>
