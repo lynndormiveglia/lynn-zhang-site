@@ -1493,7 +1493,7 @@ a {
   margin: 0 0 0.3rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem); /* match Selected Work / About me */
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: #222327;
