@@ -1551,7 +1551,7 @@ a {
   font-size: clamp(0.76rem, 0.98vw, 0.9rem);
   line-height: 1.3;
   letter-spacing: -0.01em;
-  color: #222327;
+  color: #722b42;
   text-decoration: none;
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
@@ -1577,11 +1577,11 @@ a {
   fill: none;
 }
 
-.site-footer-link--resume .site-footer-link-text {
-  text-decoration: underline;
-  text-decoration-color: #722b42;
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 2px;
+.site-footer-arrow {
+  flex: 0 0 auto;
+  color: #722b42;
+  font-size: 0.95em;
+  line-height: 1;
 }
 
 .site-footer-bar {
