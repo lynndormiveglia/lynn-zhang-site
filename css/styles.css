@@ -1940,25 +1940,24 @@ a {
     font-size: 0.74rem;
   }
 
-  /* Full name readable; may leave right-two-thirds rule on phone */
+  /* Phone: signature sits to the right of the portrait, not above it */
   .hero-signature {
-    left: 0;
+    left: 38%;
     right: 0;
-    top: auto;
-    bottom: 0.35rem;
+    top: 0;
+    bottom: 0;
     height: auto;
-    z-index: 6; /* above portrait so the full name stays readable */
+    z-index: 6;
     transform: none;
     justify-content: center;
-    align-items: flex-end;
-    overflow: visible;
-    padding: 0 clamp(0.75rem, 4vw, 1.25rem);
-    /* Sized so “Lynn Zhang” fits ~390px-wide screens in Amalfi Coast */
-    font-size: clamp(1.85rem, 9.8vw, 2.65rem);
+    align-items: center;
+    overflow: hidden;
+    padding: 0 clamp(0.35rem, 2.5vw, 0.85rem);
+    /* Smaller so “Lynn Zhang” fits beside the portrait */
+    font-size: clamp(1.25rem, 6.4vw, 1.95rem);
     line-height: 1.05;
     text-align: center;
-    max-width: 100%;
-    /* Keep burgundy readable when it crosses the dark portrait */
+    max-width: none;
     text-shadow:
       0 0 0.35em var(--paper),
       0 0 0.7em var(--paper),
@@ -2619,6 +2618,17 @@ html:has(body.page-blog-post--dual) {
   color: var(--ink);
 }
 
+.case-study-kicker {
+  margin: 0.2rem 0 0.55rem;
+  max-width: 40rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--maroon);
+}
+
 .case-study-subtitle {
   margin: 0 0 1rem;
   font-family: var(--font-body);
@@ -2849,6 +2859,10 @@ html:has(body.page-blog-post--dual) {
   border-right: 0;
 }
 
+.case-study-goal-grid--two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .case-study-idea-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -2884,6 +2898,28 @@ html:has(body.page-blog-post--dual) {
   margin: 0;
   border-left: 1px solid rgba(10, 10, 10, 0.12);
   padding-left: 1.5rem;
+}
+
+.case-study-role-grid--thirds {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.case-study-role-grid--thirds > div {
+  border-top: 2px solid var(--maroon);
+  padding-top: 0.85rem;
+}
+
+.case-study-role-grid--thirds .case-study-h3 {
+  margin: 0 0 0.45rem;
+}
+
+.case-study-role-grid--thirds p {
+  border-left: 0;
+  padding-left: 0;
+  font-size: clamp(0.82rem, 1vw, 0.92rem);
+  line-height: 1.45;
 }
 
 .case-study-steps {
@@ -2953,6 +2989,35 @@ html:has(body.page-blog-post--dual) {
   border-bottom: 0;
 }
 
+.case-study-process-row--featured {
+  padding: 1.15rem 0;
+  background: rgba(102, 27, 46, 0.035);
+  border-bottom-color: rgba(102, 27, 46, 0.18);
+}
+
+.case-study-process-row--featured .case-study-process-num {
+  border-left: 3px solid var(--maroon);
+  flex-direction: column;
+  gap: 0.35rem;
+  background: rgba(102, 27, 46, 0.1);
+  font-size: 1.65rem;
+}
+
+.case-study-featured-label {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.case-study-media--featured {
+  height: 168px;
+}
+
 .case-study-process-num {
   align-self: stretch;
   display: flex;
@@ -2982,6 +3047,70 @@ html:has(body.page-blog-post--dual) {
   margin: 0;
   font-size: clamp(0.82rem, 1vw, 0.92rem);
   line-height: 1.45;
+}
+
+.case-study-findings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  margin-top: 0.35rem;
+}
+
+.case-study-findings-col + .case-study-findings-col {
+  border-left: 1px solid rgba(10, 10, 10, 0.12);
+  padding-left: 1.55rem;
+}
+
+.case-study-market-title {
+  margin: 0 0 0.65rem;
+  padding: 0 0 0.7rem;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.case-study-finding {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 0.75rem;
+  margin: 0.95rem 0 0;
+}
+
+.case-study-finding-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--maroon);
+  line-height: 1.2;
+}
+
+.case-study-finding .case-study-h3 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+}
+
+.case-study-finding p {
+  margin: 0;
+  font-size: clamp(0.8rem, 0.95vw, 0.9rem);
+  line-height: 1.45;
+  color: rgba(10, 10, 10, 0.72);
+}
+
+.case-study-recs {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 1.05vw, 0.95rem);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.case-study-recs li::marker {
+  color: var(--maroon);
 }
 
 .case-study-ending {
@@ -3029,6 +3158,8 @@ html:has(body.page-blog-post--dual) {
   .case-study-challenge-grid,
   .case-study-idea-grid,
   .case-study-role-grid,
+  .case-study-role-grid--thirds,
+  .case-study-findings-grid,
   .case-study-ending {
     grid-template-columns: 1fr;
   }
@@ -3036,9 +3167,14 @@ html:has(body.page-blog-post--dual) {
   .case-study-facts,
   .case-study-goals,
   .case-study-role-grid p,
+  .case-study-findings-col + .case-study-findings-col,
   .case-study-ending > div + div {
     border-left: 0;
     padding-left: 0;
+  }
+
+  .case-study-media--featured {
+    height: 150px;
   }
 
   .case-study-facts {
