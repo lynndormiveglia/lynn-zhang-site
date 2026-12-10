@@ -224,8 +224,8 @@ a {
   box-sizing: border-box;
   overflow: hidden; /* never spill into the left third */
   font-family: var(--font-signature);
-  font-size: calc(100vh / 3);
-  font-size: calc(100dvh / 3);
+  font-size: calc(100vh / 9); /* one-third of prior 100vh/3 */
+  font-size: calc(100dvh / 9);
   font-weight: normal;
   line-height: 1;
   letter-spacing: 0;
