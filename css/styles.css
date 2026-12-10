@@ -213,7 +213,7 @@ a {
 .hero-portrait {
   position: absolute;
   left: var(--page-pad);
-  bottom: -5%; /* was -20%; moved up 15% of hero height */
+  bottom: -15%; /* was -5%; moved down 10% of hero height */
   top: auto;
   z-index: 5; /* in front of signature + value band */
   display: block;
