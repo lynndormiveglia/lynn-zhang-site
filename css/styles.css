@@ -222,6 +222,7 @@ a {
   margin: 0;
   padding: 0 clamp(0.75rem, 2vw, 1.75rem);
   box-sizing: border-box;
+  overflow: hidden; /* never spill into the left third */
   font-family: var(--font-signature);
   font-size: calc(100vh / 3);
   font-size: calc(100dvh / 3);
