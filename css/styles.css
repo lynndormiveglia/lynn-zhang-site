@@ -1572,16 +1572,16 @@ a {
   flex: 0 0 auto;
   width: 1.2rem;
   height: 1.2rem;
-  stroke: #222327;
-  color: #222327;
+  stroke: #722b42;
+  color: #722b42;
   fill: none;
 }
 
 .site-footer-link--resume .site-footer-link-text {
   text-decoration: underline;
   text-decoration-color: #722b42;
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
 }
 
 .site-footer-bar {
