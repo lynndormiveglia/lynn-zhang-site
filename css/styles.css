@@ -1940,15 +1940,21 @@ a {
     font-size: 0.74rem;
   }
 
-  /* Phone: signature sits to the right of the portrait, not above it */
+  /* Phone: portrait down another 10% of hero height from desktop/shared seat */
+  .hero-portrait {
+    bottom: -25%; /* was -15%; +10% of hero height */
+  }
+
+  /* Phone: signature to the right of portrait, same vertical center */
   .hero-signature {
     left: 38%;
     right: 0;
-    top: 0;
-    bottom: 0;
+    /* Portrait: bottom -25%, height 88% → center at 81% of hero-media */
+    top: 81%;
+    bottom: auto;
     height: auto;
     z-index: 6;
-    transform: none;
+    transform: translateY(-50%);
     justify-content: center;
     align-items: center;
     overflow: hidden;
