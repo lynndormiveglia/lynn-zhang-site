@@ -1444,11 +1444,11 @@ a {
   outline-offset: 3px;
 }
 
-/* —— Homepage contact footer (compact dark block; shares About viewport) —— */
+/* —— Homepage contact footer (shares About viewport) —— */
 .site-footer {
   flex: 0 0 auto;
-  background: #222327;
-  color: #fafafb;
+  background: #fafafb;
+  color: #222327;
 }
 
 .site-footer-inner {
@@ -1491,7 +1491,7 @@ a {
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   letter-spacing: -0.03em;
   line-height: 1.1;
-  color: #fafafb;
+  color: #222327;
 }
 
 .site-footer-blurb {
@@ -1502,7 +1502,7 @@ a {
   font-size: clamp(0.72rem, 0.92vw, 0.84rem);
   line-height: 1.4;
   letter-spacing: -0.01em;
-  color: #fafafb;
+  color: #222327;
 }
 
 .site-footer-location {
@@ -1514,22 +1514,22 @@ a {
   font-weight: 500;
   font-size: 0.78rem;
   line-height: 1.3;
-  color: #fafafb;
+  color: #222327;
 }
 
 .site-footer-pin {
   flex: 0 0 auto;
   width: 0.9rem;
   height: 0.9rem;
-  stroke: #fafafb;
-  color: #fafafb;
+  stroke: #222327;
+  color: #222327;
 }
 
 .site-footer-divider {
   width: 1px;
   align-self: stretch;
   min-height: 4.5rem;
-  background: rgba(250, 250, 251, 0.22);
+  background: rgba(34, 35, 39, 0.22);
 }
 
 .site-footer-right {
@@ -1551,7 +1551,7 @@ a {
   font-size: clamp(0.76rem, 0.98vw, 0.9rem);
   line-height: 1.3;
   letter-spacing: -0.01em;
-  color: #fafafb;
+  color: #222327;
   text-decoration: none;
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
@@ -1572,8 +1572,8 @@ a {
   flex: 0 0 auto;
   width: 1.2rem;
   height: 1.2rem;
-  stroke: #fafafb;
-  color: #fafafb;
+  stroke: #222327;
+  color: #222327;
   fill: none;
 }
 
@@ -1590,7 +1590,7 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.55rem;
-  border-top: 1px solid rgba(250, 250, 251, 0.2);
+  border-top: 1px solid rgba(34, 35, 39, 0.2);
 }
 
 .site-footer-brand {
@@ -1600,7 +1600,7 @@ a {
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #fafafb;
+  color: #222327;
 }
 
 .site-footer-year {
@@ -1608,7 +1608,7 @@ a {
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 0.72rem;
-  color: #fafafb;
+  color: #222327;
 }
 
 @media (max-width: 820px) {
