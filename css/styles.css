@@ -233,8 +233,8 @@ a {
   color: var(--ink);
   pointer-events: none;
   user-select: none;
-  /* box height = hero height, so 20% = 20% of hero */
-  transform: translateY(20%);
+  /* box height = hero height; was 20%, move up 10% → 10% */
+  transform: translateY(10%);
 }
 
 /* —— Value band —— */
