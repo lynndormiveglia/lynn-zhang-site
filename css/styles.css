@@ -1579,6 +1579,7 @@ a {
 
 .site-footer-arrow {
   flex: 0 0 auto;
+  margin-left: -0.55rem; /* sit flush against link text; cancel .site-footer-link gap */
   color: #722b42;
   font-size: 0.95em;
   line-height: 1;
