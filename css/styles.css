@@ -1409,7 +1409,7 @@ a {
   overflow: visible;
 }
 
-/* Inline CTA on last-line baseline; burgundy rect + white text */
+/* Inline CTA on last-line baseline; muted burgundy rect + white text */
 .about-more-arrow {
   position: relative;
   isolation: isolate;
@@ -1417,7 +1417,7 @@ a {
   margin: 0;
   margin-left: 0.2em;
   padding: 0 0.15em; /* horizontal only — vertical pad on inline won’t help fill */
-  color: #fff;
+  color: #fafafb;
   font: inherit;
   font-size: 1em;
   line-height: inherit; /* match .about-copy (1.55) — no taller strut */
@@ -1437,7 +1437,7 @@ a {
   top: 0.12em;
   bottom: 0.12em; /* hug glyph box; don’t inflate paragraph line */
   z-index: -1;
-  background: #661b2e;
+  background: #722b42;
   transform: scaleY(1);
   transform-origin: bottom center;
   pointer-events: none;
@@ -1446,7 +1446,7 @@ a {
 /* Rest and hover/focus look identical — burgundy rect + white text */
 .about-more-arrow:hover,
 .about-more-arrow:focus-visible {
-  color: #fff;
+  color: #fafafb;
   text-decoration: none;
   opacity: 1;
 }
@@ -1483,7 +1483,7 @@ a {
   font-size: clamp(0.72rem, 0.95vw, 0.85rem);
   line-height: 1.35;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #222327;
   text-align: right;
 }
 
@@ -1501,7 +1501,7 @@ a {
   align-items: center;
   justify-content: flex-end;
   gap: 0.55rem;
-  color: #661b2e;
+  color: #222327;
   line-height: 1.25;
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
@@ -1513,7 +1513,7 @@ a {
 }
 
 .about-contact-link:focus-visible {
-  outline: 2px solid var(--maroon);
+  outline: 2px solid #722b42;
   outline-offset: 4px;
 }
 
@@ -1523,7 +1523,8 @@ a {
   flex: 0 0 auto;
   width: 1.35rem;
   height: 1.35rem;
-  stroke: currentColor;
+  stroke: #722b42;
+  color: #722b42;
   fill: none;
   order: 2; /* icons on the right */
 }
@@ -1536,6 +1537,7 @@ a {
   letter-spacing: -0.01em;
   text-align: right;
   word-break: break-word;
+  color: #222327;
 }
 
 /* —— Responsive —— */
