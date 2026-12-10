@@ -163,19 +163,32 @@ a {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hanging-nav nav a:hover,
 .hanging-nav nav a:focus-visible {
   color: #fff;
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
 }
 
-.hanging-nav nav a:hover::before,
 .hanging-nav nav a:focus-visible::before {
   transform: scaleY(1);
 }
 
-.hanging-nav nav a:focus-visible {
-  outline: 2px solid var(--maroon);
-  outline-offset: 3px;
+.hanging-nav nav a:active {
+  color: #fff;
+}
+
+.hanging-nav nav a:active::before {
+  transform: scaleY(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hanging-nav nav a:hover {
+    color: #fff;
+  }
+
+  .hanging-nav nav a:hover::before {
+    transform: scaleY(1);
+  }
 }
 
 /* Mobile hamburger — hidden on desktop */
@@ -675,21 +688,35 @@ a {
   transform-origin: bottom center;
 }
 
-.view-all:hover,
 .view-all:focus-visible {
   color: #fff;
   text-decoration: none;
   opacity: 0.75;
   transform: translateY(-1px);
+  outline: none;
 }
 
-.view-all:hover::before,
 .view-all:focus-visible::before {
   transform: scaleY(1);
 }
 
-.view-all:focus-visible {
-  outline: none;
+.view-all:active {
+  color: #fff;
+  opacity: 0.75;
+  transform: translateY(-1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .view-all:hover {
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.75;
+    transform: translateY(-1px);
+  }
+
+  .view-all:hover::before {
+    transform: scaleY(1);
+  }
 }
 
 /* Strict 3-col grid, anchored bottom-left of the Selected Work frame */
@@ -1560,17 +1587,28 @@ a {
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
-.about-more-arrow:hover,
 .about-more-arrow:focus-visible {
   color: #fafafb;
   text-decoration: none;
   opacity: 0.75;
   transform: translateY(-1px);
-}
-
-.about-more-arrow:focus-visible {
   outline: 2px solid #722b42;
   outline-offset: 3px;
+}
+
+.about-more-arrow:active {
+  color: #fafafb;
+  opacity: 0.75;
+  transform: translateY(-1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-more-arrow:hover {
+    color: #fafafb;
+    text-decoration: none;
+    opacity: 0.75;
+    transform: translateY(-1px);
+  }
 }
 
 /* —— Homepage contact footer (shares About viewport) —— */
@@ -1685,15 +1723,23 @@ a {
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
-.site-footer-link:hover,
 .site-footer-link:focus-visible {
+  opacity: 0.75;
+  transform: translateY(-1px);
+  outline: 2px solid #b77a90;
+  outline-offset: 3px;
+}
+
+.site-footer-link:active {
   opacity: 0.75;
   transform: translateY(-1px);
 }
 
-.site-footer-link:focus-visible {
-  outline: 2px solid #b77a90;
-  outline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .site-footer-link:hover {
+    opacity: 0.75;
+    transform: translateY(-1px);
+  }
 }
 
 .site-footer-icon {
@@ -1910,6 +1956,23 @@ a {
 
   .hanging-nav nav a {
     font-size: 0.74rem;
+  }
+
+  /* Full name readable; may leave right-two-thirds rule on phone */
+  .hero-signature {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0.4rem;
+    height: auto;
+    transform: none;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: visible;
+    padding: 0 clamp(0.65rem, 3.5vw, 1.1rem);
+    font-size: clamp(2.6rem, 13.5vw, 3.75rem);
+    line-height: 1.05;
+    text-align: center;
   }
 
   .pillar,
