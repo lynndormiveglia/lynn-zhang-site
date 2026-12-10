@@ -247,7 +247,7 @@ a {
   line-height: 1;
   letter-spacing: 0;
   white-space: nowrap;
-  color: var(--ink);
+  color: #722b42;
   pointer-events: none;
   user-select: none;
   /* box height = hero height; was 20%, move up 10% → 10% */
