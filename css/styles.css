@@ -1947,6 +1947,7 @@ a {
     top: auto;
     bottom: 0.35rem;
     height: auto;
+    z-index: 6; /* above portrait so the full name stays readable */
     transform: none;
     justify-content: center;
     align-items: flex-end;
