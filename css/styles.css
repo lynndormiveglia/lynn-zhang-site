@@ -1958,6 +1958,12 @@ a {
     line-height: 1.05;
     text-align: center;
     max-width: 100%;
+    /* Keep burgundy readable when it crosses the dark portrait */
+    text-shadow:
+      0 0 0.35em var(--paper),
+      0 0 0.7em var(--paper),
+      0.04em 0.04em 0 var(--paper),
+      -0.04em -0.04em 0 var(--paper);
   }
 
   .pillar,
