@@ -206,6 +206,19 @@
       a.addEventListener("click", (e) => {
         const href = a.getAttribute("href");
         if (!href || href === "#") return;
+
+        // Contact lives in the about snap panel footer — scroll to it directly
+        if (href === "#contact") {
+          const contact = document.querySelector("#contact");
+          if (!contact) return;
+          e.preventDefault();
+          contact.scrollIntoView({
+            behavior: reduceMotion() ? "auto" : "smooth",
+            block: "start",
+          });
+          return;
+        }
+
         let idx = -1;
         if (href === "#top") {
           idx = 0;

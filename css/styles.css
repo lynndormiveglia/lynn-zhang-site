@@ -961,21 +961,20 @@ a {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
-  max-height: 100vh;
-  max-height: 100dvh;
-  overflow: hidden;
+  height: auto;
+  max-height: none;
+  overflow: visible;
   background: var(--paper);
   box-sizing: border-box;
 }
 
 .about-inner {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  flex: 0 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center; /* photo+copy row sits mid-snap; photo is vertical middle */
@@ -1541,7 +1540,7 @@ a {
 .site-footer-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.55rem;
   font-family: var(--font-body);
   font-weight: 500;
   font-size: clamp(0.82rem, 1.05vw, 0.95rem);
@@ -1549,11 +1548,13 @@ a {
   letter-spacing: -0.01em;
   color: #fafafb;
   text-decoration: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
 .site-footer-link:hover,
 .site-footer-link:focus-visible {
-  opacity: 0.82;
+  opacity: 0.75;
+  transform: translateY(-1px);
 }
 
 .site-footer-link:focus-visible {
@@ -1561,13 +1562,22 @@ a {
   outline-offset: 3px;
 }
 
-.site-footer-arrow {
-  color: #b77a90;
-  font-size: 0.92em;
-  line-height: 1;
+.site-footer-link-text {
+  order: 1;
 }
 
-.site-footer-link--resume {
+.site-footer-icon {
+  display: block;
+  flex: 0 0 auto;
+  order: 2;
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke: #b77a90;
+  color: #b77a90;
+  fill: none;
+}
+
+.site-footer-link--resume .site-footer-link-text {
   text-decoration: underline;
   text-decoration-color: #b77a90;
   text-underline-offset: 0.18em;
