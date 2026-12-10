@@ -246,19 +246,26 @@ a {
 .hero {
   display: flex;
   flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden; /* one snap view — no leftover panel scroll */
+  box-sizing: border-box;
   background: var(--paper);
 }
 
 .hero-media {
   position: relative;
   z-index: 2; /* above .value so overhanging portrait can paint over it */
+  flex: 0 1 auto;
   width: 100%;
-  /* Mid height: prefer ~2.8:1 landscape; vh caps keep nav+media+value ≈ 100vh */
-  height: clamp(32vh, calc(100vw / 2.8), 50vh);
-  min-height: 220px;
-  max-height: 520px;
+  /* Cap below 50vh so value band (pillars + descenders) always fits 16:9 and 16:10 */
+  height: clamp(26vh, calc(100vw / 3.05), 44vh);
+  min-height: 180px;
+  max-height: min(44vh, 480px);
   overflow: visible; /* allow portrait to overlap value band */
   background: var(--paper);
   opacity: 0;
@@ -323,7 +330,8 @@ a {
 .value {
   position: relative;
   z-index: 1;
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -344,10 +352,13 @@ a {
   gap: clamp(1.1rem, 3.2vw, 2.5rem);
   min-width: 0;
   max-width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  /* vh-based pads so 16:9 short screens don’t push past one viewport */
   padding:
-    clamp(2.4rem, 6vw, 5.5rem)
+    clamp(1.15rem, 3.6vh, 5.5rem)
     var(--nav-inline) /* match contact / nav right edge */
-    clamp(2.8rem, 7vw, 6rem)
+    clamp(1.25rem, 4vh, 6rem)
     var(--page-pad);
   opacity: 0;
   transform: translateY(28px);
@@ -369,11 +380,11 @@ a {
   width: max-content;
   max-width: 100%;
   min-width: 0;
-  gap: clamp(0.7rem, 1.6vw, 1.2rem);
+  gap: clamp(0.55rem, 1.4vh + 0.35vw, 1.2rem);
   /* Single-axis overflow:hidden + visible creates a scrollport — use clip/hidden only */
   overflow: hidden;
   /* Extra room so “A” / “g” aren’t clipped by overflow:hidden */
-  padding: 0.1em 0.12em 0.28em 0.28em;
+  padding: 0.12em 0.12em 0.32em 0.28em;
   box-sizing: border-box;
 }
 
