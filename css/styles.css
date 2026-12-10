@@ -1945,16 +1945,18 @@ a {
     left: 0;
     right: 0;
     top: auto;
-    bottom: 0.4rem;
+    bottom: 0.35rem;
     height: auto;
     transform: none;
     justify-content: center;
     align-items: flex-end;
     overflow: visible;
-    padding: 0 clamp(0.65rem, 3.5vw, 1.1rem);
-    font-size: clamp(2.6rem, 13.5vw, 3.75rem);
+    padding: 0 clamp(0.75rem, 4vw, 1.25rem);
+    /* Sized so “Lynn Zhang” fits ~390px-wide screens in Amalfi Coast */
+    font-size: clamp(1.85rem, 9.8vw, 2.65rem);
     line-height: 1.05;
     text-align: center;
+    max-width: 100%;
   }
 
   .pillar,
