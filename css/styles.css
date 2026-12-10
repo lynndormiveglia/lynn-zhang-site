@@ -195,7 +195,7 @@ a {
   min-height: 220px;
   max-height: 520px;
   overflow: hidden;
-  background: var(--hero-grey);
+  background: transparent;
   opacity: 0;
   transform: scale(1.03);
   transition:
@@ -212,7 +212,7 @@ a {
 .hero-portrait {
   position: absolute;
   left: var(--page-pad);
-  bottom: 0;
+  bottom: -20%; /* nudge down ~20% of hero height */
   top: auto;
   z-index: 2;
   display: block;
