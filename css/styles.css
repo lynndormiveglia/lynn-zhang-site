@@ -1018,8 +1018,13 @@ a {
   padding:
     clamp(4rem, 8vh, 5.5rem)
     clamp(1.5rem, 10vw, 7.5rem)
-    clamp(2.5rem, 6vh, 4rem);
+    clamp(2rem, 4vh, 3rem);
   box-sizing: border-box;
+}
+
+/* Full-bleed homepage footer under about.html content */
+.page-about .site-footer {
+  width: 100%;
 }
 
 .about-page-inner {
