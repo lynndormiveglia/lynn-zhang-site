@@ -207,24 +207,13 @@
         const href = a.getAttribute("href");
         if (!href || href === "#") return;
 
-        // Contact lives in the about snap panel footer — scroll to it directly
-        if (href === "#contact") {
-          const contact = document.querySelector("#contact");
-          if (!contact) return;
-          e.preventDefault();
-          contact.scrollIntoView({
-            behavior: reduceMotion() ? "auto" : "smooth",
-            block: "start",
-          });
-          return;
-        }
-
         let idx = -1;
         if (href === "#top") {
           idx = 0;
         } else {
           const target = document.querySelector(href);
           if (!target) return;
+          // Contact lives in the about snap panel (same viewport as About me)
           const panel = target.classList.contains("snap-panel")
             ? target
             : target.closest(".snap-panel");
