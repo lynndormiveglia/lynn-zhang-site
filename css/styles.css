@@ -164,13 +164,8 @@ a {
 }
 
 .hanging-nav nav a:focus-visible {
-  color: #fff;
   outline: 2px solid var(--maroon);
   outline-offset: 3px;
-}
-
-.hanging-nav nav a:focus-visible::before {
-  transform: scaleY(1);
 }
 
 .hanging-nav nav a:active {
@@ -689,15 +684,8 @@ a {
 }
 
 .view-all:focus-visible {
-  color: #fff;
-  text-decoration: none;
-  opacity: 0.75;
-  transform: translateY(-1px);
-  outline: none;
-}
-
-.view-all:focus-visible::before {
-  transform: scaleY(1);
+  outline: 2px solid #661b2e;
+  outline-offset: 3px;
 }
 
 .view-all:active {
@@ -1588,10 +1576,6 @@ a {
 }
 
 .about-more-arrow:focus-visible {
-  color: #fafafb;
-  text-decoration: none;
-  opacity: 0.75;
-  transform: translateY(-1px);
   outline: 2px solid #722b42;
   outline-offset: 3px;
 }
@@ -1724,8 +1708,6 @@ a {
 }
 
 .site-footer-link:focus-visible {
-  opacity: 0.75;
-  transform: translateY(-1px);
   outline: 2px solid #b77a90;
   outline-offset: 3px;
 }
