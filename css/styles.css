@@ -224,8 +224,8 @@ a {
   box-sizing: border-box;
   overflow: hidden; /* never spill into the left third */
   font-family: var(--font-signature);
-  font-size: calc(100vh / 9); /* one-third of prior 100vh/3 */
-  font-size: calc(100dvh / 9);
+  font-size: calc(100vh / 7.5); /* 20% larger than 100vh/9 → ~120px */
+  font-size: calc(100dvh / 7.5);
   font-weight: normal;
   line-height: 1;
   letter-spacing: 0;
@@ -233,6 +233,8 @@ a {
   color: var(--ink);
   pointer-events: none;
   user-select: none;
+  /* box height = hero height, so 20% = 20% of hero */
+  transform: translateY(20%);
 }
 
 /* —— Value band —— */
