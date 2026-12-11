@@ -1613,11 +1613,12 @@ a {
 /*
   Hobby photo stage — just right of the About paragraph (desktop left set in
   js/about-hobbies.js from the copy’s right edge + a viewport-scaled gap).
-  Vertically centered; native aspect; shared height; wide shots cap width.
+  Vertically centered; native aspect; shared height. Width capped only so a
+  photo doesn’t leave the viewport (Mini Lynn may overlap).
 */
 .about-hobby-stage {
-  --hobby-photo-h: 18rem; /* matches prior min(13.5rem,22vw) × 4/3 height */
-  --hobby-photo-max-w: min(16rem, 28vw); /* JS tightens vs Mini Lynn */
+  --hobby-photo-h: 18rem; /* shared height for all four hobbies */
+  --hobby-photo-max-w: 100vw; /* JS sets viewport-edge cap on desktop */
   position: absolute;
   left: 0; /* desktop: overwritten by about-hobbies.js */
   right: auto;

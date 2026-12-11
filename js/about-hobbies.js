@@ -1,7 +1,8 @@
 /**
  * Homepage About me — hobby word underlines show activity photos.
  * Hover/focus uses the shared hover-revert contract: leave/blur hides immediately.
- * Desktop: stage sits just right of the paragraph (viewport-scaled gap), clear of Mini Lynn.
+ * Desktop: stage sits just right of the paragraph (viewport-scaled gap).
+ * Mini Lynn may overlap — only shrink a photo if it would leave the viewport.
  * Phone tap toggles (not a hover).
  */
 import {
@@ -23,8 +24,8 @@ function initAboutHobbies() {
   let active = "";
 
   /**
-   * Desktop: left = paragraph right edge + ~40–60px gap (scales with viewport).
-   * Cap width so the photo stays clear of Mini Lynn.
+   * Desktop: left = paragraph right edge + ~130px gap @1024 (scales with viewport).
+   * Cap width only against the viewport’s right edge — Mini Lynn may overlap.
    */
   const placeStage = () => {
     if (phoneMq.matches || !copy || !inner) {
@@ -36,22 +37,16 @@ function initAboutHobbies() {
 
     const copyR = copy.getBoundingClientRect();
     const innerR = inner.getBoundingClientRect();
-    const mascot = document.getElementById("about-mascot");
 
     // ~12.7% of viewport → ~120–140px at 1024px; scales with viewport
     const gap = Math.round(
       Math.min(180, Math.max(100, window.innerWidth * 0.127))
     );
-    let left = copyR.right - innerR.left + gap;
+    const left = copyR.right - innerR.left + gap;
+    const stageLeftViewport = copyR.right + gap;
+    // Only shrink if the photo would extend past the viewport
+    const maxW = Math.max(72, window.innerWidth - stageLeftViewport - 8);
 
-    let maxRight = innerR.width - 8;
-    if (mascot && !mascot.hidden) {
-      const m = mascot.getBoundingClientRect();
-      // Keep a small clear lane before Mini Lynn
-      maxRight = Math.min(maxRight, m.left - innerR.left - 16);
-    }
-
-    const maxW = Math.max(72, maxRight - left);
     stage.style.left = `${Math.round(left)}px`;
     stage.style.right = "auto";
     stage.style.setProperty("--hobby-photo-max-w", `${Math.round(maxW)}px`);
