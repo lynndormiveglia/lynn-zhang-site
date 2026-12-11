@@ -2105,16 +2105,23 @@ a {
   .nav-toggle {
     display: inline-flex;
     margin-left: auto;
+    width: 2.75rem; /* 44px */
+    height: 2.75rem;
+    min-width: 44px;
+    min-height: 44px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-right: 0;
   }
 
   .hanging-nav nav {
     display: none;
     width: 100%;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: flex-start;
-    gap: 0.35rem;
-    padding: 0.35rem 0 0.25rem;
+    gap: 0.55rem;
+    padding: 0.55rem 0 0.35rem;
   }
 
   .hanging-nav.is-nav-open nav {
@@ -2122,7 +2129,14 @@ a {
   }
 
   .hanging-nav nav a {
-    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem 0.35rem;
+    margin: 0;
+    font-size: 0.95rem;
   }
 
   /*
