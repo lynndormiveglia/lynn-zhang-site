@@ -85,8 +85,9 @@ Recommended sizes assume 2× retina. Prefer JPG for photos, PNG for logos/UI scr
 | `crisis-media-backlash.jpg` | Approach 01 | 2560×1307 |
 | `focus-group-personas.jpg` | Approach 02 | 2560×1307 |
 | `results-risk-brief.jpg` | Approach 03 | 629×947 |
+| `launch-no-pretesting.jpg` + `simulate-campaign-plan.jpg` | Approach 05 early vs current | both 2560×1307 |
 
-Approach 05 (early vs final) still empty. **Placeholders: 1**
+`launch-no-pretesting.jpg` also appears in The challenge. **Placeholders: 0**
 
 ---
 

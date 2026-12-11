@@ -3252,6 +3252,27 @@ html:has(body.page-blog-post--dual) {
   height: 168px;
 }
 
+.case-study-process-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  width: 100%;
+}
+
+.case-study-process-compare figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-study-process-compare .case-study-media--process {
+  height: 110px;
+}
+
+.case-study-process-compare .case-study-shot-caption {
+  margin-top: 0.35rem;
+}
+
 .case-study-process-num {
   align-self: stretch;
   display: flex;
@@ -3454,6 +3475,15 @@ html:has(body.page-blog-post--dual) {
   .case-study-media--process {
     grid-column: 2;
     height: 150px;
+  }
+
+  .case-study-process-compare {
+    grid-column: 2;
+  }
+
+  .case-study-process-compare .case-study-media--process {
+    grid-column: auto;
+    height: 120px;
   }
 
   .case-study-jump {
