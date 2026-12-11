@@ -35,7 +35,7 @@ const CONFIG = {
    * Target cruise ≈ prior 13.5 + 20%. Playback is nudged from stride so feet
    * stay planted (fewer cycles per trip at the higher speed).
    */
-  walkSpeedPx: 16.2,
+  walkSpeedPx: 32.4,
   stridePx: 95, // measured foot-travel × pxPerUnit for Red_Carpet_Walk
   walkPlaybackSpeed: 0.85, // seed; calibrateStride nudges with speed
   turnPlaybackSpeed: 0.5, // Idle_Turn_* unchanged
@@ -397,11 +397,8 @@ async function boot() {
     cruiseSpeedPx = Math.max(1, CONFIG.walkSpeedPx);
     const idealCycleSec = stride / cruiseSpeedPx;
     const idealPlayback = walkClipDuration / Math.max(0.01, idealCycleSec);
-    walkPlayback = THREE.MathUtils.clamp(
-      idealPlayback,
-      Math.max(0.7, CONFIG.walkPlaybackSpeed - 0.05),
-      Math.min(1.15, CONFIG.walkPlaybackSpeed + 0.25)
-    );
+    // Allow playback to scale with cruise so feet stay planted at higher speeds
+    walkPlayback = THREE.MathUtils.clamp(idealPlayback, 0.7, 2.2);
   }
 
   function nearFootPlant(walk) {
