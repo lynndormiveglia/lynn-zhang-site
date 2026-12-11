@@ -52,20 +52,20 @@
 
 @media (max-width: 560px) {
   .hero-mascot-lane {
-    /* Match phone signature seat — clear of portrait */
-    left: 58%;
-    right: 0;
-    top: calc(83% + 0.72em);
+    /* Match phone signature seat — clear of portrait, stay on-screen */
+    left: 50%;
+    right: 0.25rem;
+    top: calc(78% + 0.85em);
     bottom: auto;
-    height: clamp(6.8rem, 28.8vw, 8.8rem);
+    height: clamp(5.6rem, 24vw, 7.2rem);
     z-index: 7;
-    padding: 0 clamp(0.35rem, 2.5vw, 0.85rem);
-    font-size: clamp(1.25rem, 6.4vw, 1.95rem);
+    padding: 0 0.2rem;
+    font-size: clamp(1.1rem, 5.5vw, 1.6rem);
   }
 
   .hero-mascot-walker {
-    left: 72%;
-    width: clamp(4.4rem, 25.6vw, 6rem);
+    left: 55%;
+    width: clamp(3.8rem, 22vw, 5.2rem);
     height: 100%;
   }
 }

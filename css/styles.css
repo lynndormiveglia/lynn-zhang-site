@@ -1914,7 +1914,7 @@ a {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.55rem 1rem;
-    padding: 0.85rem 1rem 0.95rem;
+    padding: 0.75rem 1rem 0.85rem;
   }
 
   .nav-toggle {
@@ -1937,34 +1937,34 @@ a {
   }
 
   .hanging-nav nav a {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
   }
 
-  /* Phone: portrait down another 10% of hero height from desktop/shared seat */
+  /* Phone: narrower portrait so signature + mascot have a clear lane */
   .hero-portrait {
-    bottom: -40%; /* was -25%; +15% of hero height down with desktop */
+    bottom: -36%;
+    max-width: min(46%, 11.5rem);
+    height: 96%;
   }
 
-  /* Phone: signature clear to the RIGHT of the portrait (not over her face) */
+  /* Phone: signature clear of portrait, full name visible (no clip) */
   .hero-signature {
-    /* Extra clearance for Amalfi L-swash past portrait right (~49%) */
-    left: 58%;
-    right: 0.35rem;
-    top: 86%;
+    left: 50%;
+    right: 0.5rem;
+    top: 78%;
     bottom: auto;
     height: auto;
     z-index: 6;
-    transform: translateY(-50%) scale(0.88);
+    transform: translateY(-50%);
     transform-origin: left center;
     justify-content: flex-start;
     align-items: center;
-    overflow: visible; /* keep Amalfi swashes + descenders */
-    padding: 0.7em 0.05rem 0.85em 0.35em;
-    /* Fit full “Lynn Zhang” in the remaining ~42% width */
-    font-size: clamp(0.82rem, 3.85vw, 1.05rem);
-    line-height: 1.4;
+    overflow: visible;
+    padding: 0.55em 0.1rem 0.7em 0.2em;
+    font-size: clamp(0.95rem, 4.6vw, 1.2rem);
+    line-height: 1.25;
     text-align: left;
-    max-width: calc(100% - 58% - 0.35rem);
+    max-width: calc(100% - 50% - 0.5rem);
     width: auto;
     box-sizing: border-box;
     white-space: nowrap;
@@ -1975,9 +1975,10 @@ a {
       -0.04em -0.04em 0 var(--paper);
   }
 
+  /* Keep value lines readable; fit “Curiosity × Commercial Thinking” when possible */
   .pillar,
   .pillar-roll {
-    font-size: clamp(1.35rem, 7vw, 1.85rem);
+    font-size: clamp(1.05rem, 4.8vw, 1.35rem);
   }
 
   .pillar {
@@ -1987,6 +1988,15 @@ a {
 
   .pillars {
     width: 100%;
+    max-width: 100%;
+  }
+
+  .focus-lines {
+    max-width: 100%;
+  }
+
+  .focus-lines li {
+    overflow-wrap: anywhere;
   }
 }
 
@@ -3511,62 +3521,19 @@ html:has(body.page-blog-post--dual) {
   }
 }
 
-/* Phone: readable nav, signature beside the portrait, unclipped cards and posts.
+/* Phone: unclipped cards/posts; keep hamburger from the earlier 560px block.
    Desktop rules above this block stay as they are. */
 @media (max-width: 560px) {
-  .hanging-nav {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.65rem 0.7rem;
-  }
-
   .brand {
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     letter-spacing: 0.05em;
   }
 
-  .nav-toggle {
-    display: none;
-  }
-
-  .hanging-nav nav {
-    display: flex;
-    width: auto;
-    flex: 1 1 auto;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.15rem;
-    padding: 0;
-  }
-
-  .hanging-nav nav a {
-    font-size: 0.72rem;
-    padding: 0.22em 0.28em;
-    margin: 0;
-  }
-
-  /* Signature sits in the space to the right of the portrait */
-  .hero-signature {
-    left: 52%;
-    right: 0.45rem;
-    top: 78%;
-    max-width: none;
-    width: auto;
-    font-size: clamp(1.28rem, 6.15vw, 1.7rem);
-    line-height: 1.05;
-    transform: translateY(-50%);
-    transform-origin: left center;
-    padding: 0.15em 0 0.2em 0.1em;
-    text-align: left;
-    white-space: nowrap;
-  }
+  /* Do not re-expand inline nav here — it clips “contact” at ~390px */
 
   .work-featured-title,
   .work-sm-title {
-    font-size: 1.4rem;
+    font-size: clamp(1.15rem, 6vw, 1.35rem);
     line-height: 1.05;
     white-space: normal;
     max-width: 100%;
@@ -3589,6 +3556,34 @@ html:has(body.page-blog-post--dual) {
     white-space: normal;
     font-size: 0.78rem;
     line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .work-card--featured,
+  .work-card--sm {
+    overflow: hidden;
+  }
+
+  .work-featured-copy,
+  .work-sm-copy {
+    inset: 0.65rem;
+  }
+
+  /* About snap panel: don’t lock/clip content on short phones */
+  .about {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .about-inner {
+    padding-bottom: 1.25rem;
+  }
+
+  .about-photo {
+    width: min(42vw, 10.5rem);
+    max-height: none;
   }
 
   .work-metric-figure,
