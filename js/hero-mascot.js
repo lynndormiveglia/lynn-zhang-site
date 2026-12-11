@@ -10,7 +10,8 @@ const CONFIG = {
   clips: {
     walk: "Red_Carpet_Walk",
     // Only walk-turn on patrol — no Idle_3 / Idle_15 / Idle_Turn_*
-    turn: "Walk_Turn_Right_Female", // Δyaw ≈ +177°; reverse playback for the other way
+    // Same forward Walk_Turn_Right_Female for both ends; clip owns the turn
+    turn: "Walk_Turn_Right_Female", // Δyaw ≈ +177°
     allowed: ["Red_Carpet_Walk", "Walk_Turn_Right_Female"],
   },
 
@@ -21,24 +22,27 @@ const CONFIG = {
   edgeMarginPx: 14,
 
   /**
-   * Cruise = 1.5 × prior 16.2 px/s. Playback nudged from stride so feet plant.
+   * Horizontal slide only doubled (24.3 → 48.6). Red_Carpet_Walk playback stays
+   * locked at the prior calibrated rate — never retuned with slide speed.
+   * Each crossing is timed to an integer walk-loop count, then the turn starts.
    */
-  walkSpeedPx: 24.3,
-  stridePx: 95, // measured foot-travel × pxPerUnit for Red_Carpet_Walk
-  walkPlaybackSpeed: 0.85, // seed; calibrateStride nudges with speed
+  walkSpeedPx: 48.6,
+  stridePx: 95, // reference only; slide sync uses locked playback + path length
+  walkPlaybackSpeed: 1.526, // locked (was calibrated at 24.3); do not change with slide
   turnPlaybackSpeed: 1.4, // Walk_Turn_Right_Female ~3.67s → ~2.6s
   idleHoldSec: 0, // no idle between walks
 
-  accelSec: 0.35,
-  decelSec: 0.45,
-  leftoverYawSec: 0.2, // footstep-sync only; never during turn clip
+  accelSec: 0, // constant slide so loop timing lands on the ends
+  decelSec: 0,
+  leftoverYawSec: 0.2, // unused on patrol; never during turn clip
   crossfadeToWalk: 0.3, // turn → Red_Carpet_Walk
   crossfadeToTurn: 0.3,
 
-  // Slightly more side-on to reduce slide; still some face visible
-  walkYawRightDeg: 70,
+  // Initial facing only (start right, walk left). After that, turns bake facing —
+  // one walk direction may read more as a back view; do not retarget yaw/mirror.
   walkYawLeftDeg: 300,
-  // Baked Δyaw from Walk_Turn_Right_Female (sign flips when reversed)
+  walkYawRightDeg: 70, // unused for patrol facing; kept for diagnostics
+  // Baked Δyaw from one forward Walk_Turn_Right_Female
   turnDeltaDeg: 177.2,
 
   cameraElevationDeg: 15,
@@ -121,6 +125,7 @@ async function boot() {
   let walkClipDuration = 1;
   let cruiseSpeedPx = CONFIG.walkSpeedPx;
   let walkPlayback = CONFIG.walkPlaybackSpeed;
+  let loopsPerCrossing = 1;
   let arriving = false;
   let pausedOffscreen = false;
   let resumePhase = "walk";
@@ -336,10 +341,6 @@ async function boot() {
     walker.style.transform = `translateX(calc(-50% + ${screenX.toFixed(2)}px))`;
   }
 
-  function travelYawForDir(dir) {
-    return dir < 0 ? CONFIG.walkYawLeftDeg : CONFIG.walkYawRightDeg;
-  }
-
   function recalcPath() {
     const halfW = Math.max(1, walker.getBoundingClientRect().width / 2);
     const margin = CONFIG.edgeMarginPx;
@@ -375,46 +376,42 @@ async function boot() {
   }
 
   /**
-   * Raise cruise ~20% from the prior ~13.5 px/s, then nudge playback so one
-   * stride cycle covers stridePx at that speed (fewer cycles per trip).
+   * Lock Red_Carpet_Walk playback; set slide so an integer number of walk loops
+   * spans the signature path and finishes as she hits each end.
    */
   function calibrateStride() {
     const walk = getAction(CONFIG.clips.walk);
     walkClipDuration = walk ? Math.max(0.01, walk.getClip().duration) : 1;
-    const stride = CONFIG.stridePx > 0 ? CONFIG.stridePx : 95;
-    cruiseSpeedPx = Math.max(1, CONFIG.walkSpeedPx);
-    const idealCycleSec = stride / cruiseSpeedPx;
-    const idealPlayback = walkClipDuration / Math.max(0.01, idealCycleSec);
-    // Allow playback to scale with cruise so feet stay planted at higher speeds
-    walkPlayback = THREE.MathUtils.clamp(idealPlayback, 0.7, 2.2);
+    walkPlayback = CONFIG.walkPlaybackSpeed; // locked — slide speed must not retune it
+    syncLegCruise();
   }
 
-  function nearFootPlant(walk) {
+  function syncLegCruise() {
+    const pathDist = Math.max(1, pathMax - pathMin);
+    const loopDurSec = walkClipDuration / Math.max(0.01, walkPlayback);
+    const nominal =
+      pathDist / Math.max(0.01, CONFIG.walkSpeedPx * loopDurSec);
+    loopsPerCrossing = Math.max(1, Math.round(nominal));
+    // Exact px/s so N loops finish at the far signature end (~CONFIG.walkSpeedPx)
+    cruiseSpeedPx = pathDist / (loopsPerCrossing * loopDurSec);
+  }
+
+  /** True when the walk clip is at (or very near) a loop boundary. */
+  function nearWalkLoopEnd(walk) {
     if (!walk) return true;
     const dur = walk.getClip().duration;
     if (dur <= 0) return true;
     const t = ((walk.time % dur) + dur) % dur;
-    const half = dur * 0.5;
-    const p0 = dur * 0.12;
-    const p1 = half + dur * 0.12;
-    const window = Math.max(0.05, dur * 0.07);
-    return Math.abs(t - p0) < window || Math.abs(t - p1) < window;
+    const window = Math.max(0.04, dur * 0.04);
+    return t <= window || t >= dur - window;
   }
 
-  function pickTurn(fromYaw, toYaw) {
-    const need = shortestDeltaDeg(fromYaw, toYaw);
-    // Only walk-turn clip: forward = right/CCW (~+177°), reverse = other way
-    if (need >= 0) {
-      return {
-        clip: CONFIG.clips.turn,
-        playback: CONFIG.turnPlaybackSpeed,
-        delta: CONFIG.turnDeltaDeg,
-      };
-    }
+  /** Always the same forward Walk_Turn_Right_Female — clip turns her both ways. */
+  function pickTurn() {
     return {
       clip: CONFIG.clips.turn,
-      playback: -CONFIG.turnPlaybackSpeed,
-      delta: -CONFIG.turnDeltaDeg,
+      playback: CONFIG.turnPlaybackSpeed,
+      delta: CONFIG.turnDeltaDeg,
     };
   }
 
@@ -427,28 +424,18 @@ async function boot() {
     yawLocked = false;
     pausedOffscreen = false;
     applyScreenX();
-    setYawImmediate(travelYawForDir(travelDir));
+    // Initial face left only; later facing comes from turn clips
+    setYawImmediate(CONFIG.walkYawLeftDeg);
     // Continuous patrol: no idle between legs — start walking immediately
     startWalk(false);
   }
 
   function startTurnTowardDestination() {
-    const targetYaw = travelYawForDir(travelDir);
-    const need = shortestDeltaDeg(currentYawDeg(), targetYaw);
-    // Already facing travel dir (e.g. first leg) — skip turn, go walk
-    if (Math.abs(need) < 18) {
-      pendingTurnClip = null;
-      pendingTurnDelta = 0;
-      yawLocked = false;
-      setYawImmediate(targetYaw);
-      startWalk();
-      return;
-    }
-    const pick = pickTurn(currentYawDeg(), targetYaw);
+    // Do not yaw / mirror / snap before the turn — freeze root, let the clip turn her
+    const pick = pickTurn();
     pendingTurnClip = pick.clip;
     pendingTurnDelta = pick.delta;
     pendingTurnPlayback = pick.playback;
-    // Freeze root yaw — walk-turn clip owns facing (no idle spin)
     yawLocked = true;
     setYawImmediate(currentYawDeg());
     playClip(
@@ -463,41 +450,25 @@ async function boot() {
 
   function onTurnFinished() {
     if (phase !== "turn") return;
-    // Keep the facing the clip ends on: bake hips Δyaw into root
+    // Bake clip Δyaw into root so the next walk keeps the facing the turn ended on
     const ended = normalizeDeg(currentYawDeg() + pendingTurnDelta);
     yawLocked = false;
     setYawImmediate(ended);
-
-    const target = travelYawForDir(travelDir);
-    const leftover = shortestDeltaDeg(ended, target);
-    if (Math.abs(leftover) > 2) {
-      blendYaw(target, CONFIG.leftoverYawSec);
-    } else {
-      setYawImmediate(target);
-    }
-    // Start moving as the turn finishes — blend into walk from a plant frame
+    // No leftover blend to a left/right walk yaw — back-view walk is fine
     startWalk(/* fromTurn */ true);
   }
 
   function startWalk(fromTurn) {
     arriving = false;
     calibrateStride();
-    if (!yawLocked) {
-      const target = travelYawForDir(travelDir);
-      if (Math.abs(shortestDeltaDeg(currentYawDeg(), target)) > 1) {
-        blendYaw(target, CONFIG.leftoverYawSec);
-      }
-    }
-    // Match foot/hip: enter walk on a plant pose, not clip frame 0
-    const walk = getAction(CONFIG.clips.walk);
-    const dur = walk ? walk.getClip().duration : 1;
-    const plantT = dur * 0.12;
+    // Keep current facing from start or last turn clip — never retarget/mirror here
+    // Start at loop t=0 so N whole loops land exactly on the signature end
     playClip(
       CONFIG.clips.walk,
       fromTurn ? CONFIG.crossfadeToWalk : 0.2,
       walkPlayback,
       false,
-      plantT
+      0
     );
     phase = "walk";
     phaseAge = 0;
@@ -570,40 +541,26 @@ async function boot() {
     } else if (phase === "walk") {
       const target = travelDir < 0 ? pathMin : pathMax;
       const remaining = (target - screenX) * travelDir;
-      const stopDist = Math.max(10, cruiseSpeedPx * CONFIG.decelSec * 0.65);
-
-      if (remaining < stopDist) beginArrive();
-
-      let speedScale = 1;
-      // Ease in as the turn finishes / walk begins
-      if (!arriving && phaseAge < CONFIG.accelSec) {
-        speedScale = smoothstep(phaseAge / CONFIG.accelSec);
-      }
-      if (remaining < stopDist) {
-        speedScale = Math.min(
-          speedScale,
-          smoothstep(Math.max(0, remaining) / stopDist)
-        );
-      }
 
       if (remaining > 0.75) {
-        screenX += cruiseSpeedPx * speedScale * dt * travelDir;
+        screenX += cruiseSpeedPx * dt * travelDir;
         screenX = THREE.MathUtils.clamp(screenX, pathMin, pathMax);
         applyScreenX();
       } else {
+        // Path timed so a walk loop ends here — confirm loop boundary, then turn
+        screenX = target;
+        applyScreenX();
         const walk = getAction(CONFIG.clips.walk);
-        if (nearFootPlant(walk) || arriving) {
+        if (nearWalkLoopEnd(walk) || arriving) {
           finishArrive();
         } else {
-          screenX = target;
-          applyScreenX();
-          // Hold on plant then turn — do not idle between walks
-          phase = "plant-wait";
+          beginArrive();
+          phase = "loop-wait";
           phaseAge = 0;
         }
       }
-    } else if (phase === "plant-wait") {
-      if (phaseAge > 0.12 || nearFootPlant(getAction(CONFIG.clips.walk))) {
+    } else if (phase === "loop-wait") {
+      if (phaseAge > 0.2 || nearWalkLoopEnd(getAction(CONFIG.clips.walk))) {
         finishArrive();
       }
     }
@@ -711,7 +668,7 @@ async function boot() {
       return phase;
     },
     get walkYaw() {
-      return travelDir < 0 ? CONFIG.walkYawLeftDeg : CONFIG.walkYawRightDeg;
+      return currentYawDeg();
     },
     get idleYaw() {
       return currentYawDeg();
@@ -727,6 +684,12 @@ async function boot() {
     },
     get walkPlayback() {
       return walkPlayback;
+    },
+    get loopsPerCrossing() {
+      return loopsPerCrossing;
+    },
+    get walkClipDuration() {
+      return walkClipDuration;
     },
     get turnPlayback() {
       return pendingTurnPlayback || CONFIG.turnPlaybackSpeed;
