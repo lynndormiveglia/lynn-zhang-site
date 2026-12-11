@@ -8,9 +8,9 @@
     content="Lynn Zhang's Su A Pub marketing and small-business entrepreneurship case study, Nanjing, 2021–2022."
   />
   <title>Su A Pub Case Study — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261211-0520" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261211-0520" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261211-0520" />
+  <link rel="stylesheet" href="css/styles.css?v=20261211-0525" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261211-0525" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261211-0525" />
   <style>
     /* Su A only — shared case chrome stays in styles.css */
     .page-sua .sua-metrics {
@@ -103,19 +103,28 @@
     .page-sua .sua-community-kpis {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 0;
       margin: 1.1rem 0 0;
+      padding: 0 1.15rem;
+      box-sizing: border-box;
+      width: 100%;
       border-top: 1px solid rgba(114, 43, 66, 0.22);
       border-bottom: 1px solid rgba(10, 10, 10, 0.1);
     }
 
     .page-sua .sua-community-kpis .sua-kpi {
       min-width: 0;
-      padding: 0.75rem 0.55rem 0.85rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      /* Compact height; more horizontal room inside each equal column */
+      padding: 0.65rem 1rem 0.7rem;
     }
 
     .page-sua .sua-community-kpis .sua-kpi + .sua-kpi {
       border-left: 1px solid rgba(10, 10, 10, 0.1);
-      padding-left: 0.7rem;
     }
 
     .page-sua .sua-community-kpis .sua-kpi-eyebrow {
@@ -146,6 +155,14 @@
       font-size: 0.72rem;
       line-height: 1.4;
       color: rgba(10, 10, 10, 0.55);
+    }
+
+    @media (min-width: 741px) {
+      .page-sua .case-study-process-row--community .sua-community-kpis {
+        /* Break out past the copy column into the row gap / spare width */
+        width: calc(100% + clamp(4.5rem, 14vw, 11rem));
+        max-width: none;
+      }
     }
 
     .page-sua .sua-community-gallery {
@@ -264,18 +281,26 @@
 
       .page-sua .sua-community-kpis {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        max-width: 100%;
+        padding: 0 0.65rem;
+        overflow-wrap: anywhere;
       }
 
       .page-sua .sua-community-kpis .sua-kpi {
-        padding-right: 0.35rem;
-      }
-
-      .page-sua .sua-community-kpis .sua-kpi + .sua-kpi {
-        padding-left: 0.45rem;
+        padding: 0.55rem 0.45rem 0.6rem;
       }
     }
 
     @media (max-width: 520px) {
+      .page-sua .sua-community-kpis {
+        padding: 0 0.4rem;
+      }
+
+      .page-sua .sua-community-kpis .sua-kpi {
+        padding: 0.5rem 0.3rem 0.55rem;
+      }
+
       .page-sua .sua-community-kpis strong {
         font-size: 1.15rem;
       }
@@ -668,8 +693,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261211-0520" defer></script>
-  <script src="js/case-scrollspy.js?v=20261211-0520" defer></script>
-  <script src="js/case-lightbox.js?v=20261211-0520" defer></script>
+  <script src="js/main.js?v=20261211-0525" defer></script>
+  <script src="js/case-scrollspy.js?v=20261211-0525" defer></script>
+  <script src="js/case-lightbox.js?v=20261211-0525" defer></script>
 </body>
 </html>
