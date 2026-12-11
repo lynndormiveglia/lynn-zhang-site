@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261203-1245" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203-1248" />
+  <link rel="stylesheet" href="css/hero-mascot.css?v=20261203-1248" />
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+  ></script>
 </head>
 <body>
   <header class="hanging-nav" data-reveal="nav">
@@ -35,6 +40,29 @@
           alt="Portrait of Lynn Zhang"
         />
         <p class="hero-signature" aria-hidden="true">Lynn Zhang</p>
+        <div class="hero-mascot-lane" aria-hidden="true">
+          <div class="hero-mascot-walker">
+            <model-viewer
+              class="hero-mascot"
+              src="models/lynn-mascot-walk.glb"
+              alt=""
+              animation-name="Casual_Walk"
+              autoplay
+              shadow-intensity="0"
+              exposure="1.05"
+              interaction-prompt="none"
+              disable-zoom
+              disable-pan
+              disable-tap
+              touch-action="none"
+              camera-orbit="0deg 78deg 2.4m"
+              field-of-view="26deg"
+              min-camera-orbit="auto auto auto"
+              max-camera-orbit="auto auto auto"
+              loading="eager"
+            ></model-viewer>
+          </div>
+        </div>
       </div>
 
       <div class="value" data-reveal="value">
@@ -370,6 +398,7 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=20261203-1245"></script>
+  <script src="js/main.js?v=20261203-1248"></script>
+  <script src="js/hero-mascot.js?v=20261203-1248" defer></script>
 </body>
 </html>
