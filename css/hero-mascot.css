@@ -21,8 +21,7 @@
   top: calc(64% + (100vh / 7.5) * 0.12);
   top: calc(64% + (100dvh / 7.5) * 0.12);
   bottom: auto;
-  /* 0.85× prior clamp(11.2rem, 27.2vh, 16rem) — match sitewide Mini Lynn scale */
-  height: clamp(9.52rem, 23.12vh, 13.6rem);
+  height: clamp(11.2rem, 27.2vh, 16rem);
   z-index: 7; /* above portrait (5) and signature (1 / phone 6) */
   box-sizing: border-box;
   padding: 0 clamp(0.75rem, 2vw, 1.75rem);
@@ -35,8 +34,7 @@
   /* Park on the descending g in “Zhang”; no horizontal screen travel */
   left: 92.5%;
   bottom: 0;
-  /* 0.85× prior clamp(7.2rem, 14.4vw, 10.4rem) */
-  width: clamp(6.12rem, 12.24vw, 8.84rem);
+  width: clamp(7.2rem, 14.4vw, 10.4rem);
   height: 100%;
   transform: translateX(-50%);
   transform-origin: center bottom;
@@ -69,8 +67,7 @@
     /* Under / in front of the signature strokes (not up beside the “g”) */
     top: calc(58% + 1.35em);
     bottom: auto;
-    /* 0.85× prior clamp(5rem, 22vw, 6.2rem) */
-    height: clamp(4.25rem, 18.7vw, 5.27rem);
+    height: clamp(5rem, 22vw, 6.2rem);
     z-index: 7;
     padding: 0 0.2rem;
     font-size: clamp(1.1rem, 5.5vw, 1.6rem);
@@ -78,8 +75,7 @@
 
   .hero-mascot-walker {
     left: 52%;
-    /* 0.85× prior clamp(3.4rem, 20vw, 4.6rem) */
-    width: clamp(2.89rem, 17vw, 3.91rem);
+    width: clamp(3.4rem, 20vw, 4.6rem);
     height: 100%;
   }
 }
