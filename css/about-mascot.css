@@ -45,10 +45,12 @@
   pointer-events: none;
 }
 
-/* Dedicated about.html: true viewport bottom-right */
+/* Dedicated about.html: larger canvas so Hip_Hop_Dance limbs stay in frame */
 .page-about .about-mascot {
-  right: clamp(0.75rem, 2.2vw, 1.5rem);
-  bottom: clamp(0.75rem, 2vh, 1.25rem);
+  right: clamp(0.55rem, 1.8vw, 1.15rem);
+  bottom: clamp(0.55rem, 1.6vh, 1rem);
+  width: clamp(7.2rem, 11vw, 9.5rem);
+  height: clamp(9.2rem, 14vw, 12rem);
 }
 
 /*
@@ -67,7 +69,7 @@ body:not(.page-about) .site-footer-right {
 }
 
 .page-about .about-page-inner {
-  padding-right: clamp(5.5rem, 9vw, 7.5rem);
+  padding-right: clamp(7.5rem, 12vw, 10rem);
 }
 
 @media (max-width: 560px) {
@@ -82,8 +84,10 @@ body:not(.page-about) .site-footer-right {
   }
 
   .page-about .about-mascot {
-    right: 0.35rem;
-    bottom: 0.5rem;
+    right: 0.25rem;
+    bottom: 0.4rem;
+    width: clamp(4.4rem, 24vw, 5.6rem);
+    height: clamp(5.6rem, 30vw, 7.2rem);
   }
 
   body:not(.page-about) .about-inner,
@@ -92,7 +96,7 @@ body:not(.page-about) .site-footer-right {
   }
 
   .page-about .about-page-inner {
-    padding-right: 4.2rem;
+    padding-right: 5.4rem;
   }
 }
 

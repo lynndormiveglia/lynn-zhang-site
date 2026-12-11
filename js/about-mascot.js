@@ -1,10 +1,15 @@
 /**
  * About Mini Lynn — fixed companion.
- * Idle rotates Idle_3 ↔ Idle_15; hover = Curious_Look_Around once;
- * click = Gentlemans_Bow (wins over look). Does not touch the hero walk.
+ * Idle: Idle_3 ↔ Idle_15. Hover: Curious_Look_Around once.
+ * Homepage click / Contact link hover|focus: Gentlemans_Bow (no restart mid-bow;
+ *   skip if she's off-screen for link triggers).
+ * about.html click/tap: Hip_Hop_Dance once (wins over look).
+ * Does not touch the hero walk.
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const isAboutPage = document.body.classList.contains("page-about");
 
 const CONFIG = {
   modelUrl: "models/lynn-mascot-walk.glb",
@@ -13,19 +18,21 @@ const CONFIG = {
     idleB: "Idle_15",
     look: "Curious_Look_Around",
     bow: "Gentlemans_Bow",
+    dance: "Hip_Hop_Dance",
     allowed: [
       "Idle_3",
       "Idle_15",
       "Curious_Look_Around",
       "Gentlemans_Bow",
+      "Hip_Hop_Dance",
     ],
   },
   faceViewerYawDeg: 0,
   idlePlayback: 1,
   lookPlayback: 1,
   bowPlayback: 1,
+  dancePlayback: 1,
   idleCrossfade: 0.35,
-  /** Switch idles after a full loop, clamped into this window (sec). */
   idleSwitchMinSec: 6,
   idleSwitchMaxSec: 10,
   flatShading: true,
@@ -34,7 +41,8 @@ const CONFIG = {
   dirLight: 1.45,
   ambient: 0.38,
   exposure: 1.2,
-  cameraPad: 1.08,
+  // Extra pad on about.html so Hip_Hop_Dance arms/feet stay in frame
+  cameraPad: isAboutPage ? 1.22 : 1.08,
   cameraElevationDeg: 8,
 };
 
@@ -88,8 +96,8 @@ async function boot() {
   const actions = new Map();
   let currentName = "";
   let currentAction = null;
-  let phase = "idle"; // idle | look | bow
-  let idleIndex = 0; // 0 = Idle_3, 1 = Idle_15
+  let phase = "idle"; // idle | look | bow | dance
+  let idleIndex = 0;
   let idleStartedAt = 0;
   let idleSwitchAt = 0;
   let hoverLookPlayed = false;
@@ -231,8 +239,7 @@ async function boot() {
   function startIdle(crossfade) {
     phase = "idle";
     clearReturnTimer();
-    const fade =
-      crossfade == null ? CONFIG.idleCrossfade : crossfade;
+    const fade = crossfade == null ? CONFIG.idleCrossfade : crossfade;
     playClip(idleName(), fade, CONFIG.idlePlayback, false);
     armIdleSwitch();
   }
@@ -244,7 +251,8 @@ async function boot() {
   }
 
   function playLook() {
-    if (reduceMotion || phase === "bow" || phase === "look") return;
+    if (reduceMotion) return;
+    if (phase === "bow" || phase === "dance" || phase === "look") return;
     if (hoverLookPlayed) return;
     const look = getAction(CONFIG.clips.look);
     if (!look) return;
@@ -260,11 +268,16 @@ async function boot() {
     }, Math.ceil(dur * 1000) + 80);
   }
 
-  function playBow() {
+  /**
+   * @param {{ requireVisible?: boolean }} [opts]
+   * requireVisible: homepage Contact link triggers skip when she's off-screen.
+   */
+  function playBow(opts) {
     if (reduceMotion) return;
+    if (phase === "bow") return; // don't restart mid-bow
+    if (opts && opts.requireVisible && !visible) return;
     const bow = getAction(CONFIG.clips.bow);
     if (!bow) return;
-    // Bow wins over look-around
     phase = "bow";
     clearReturnTimer();
     playClip(CONFIG.clips.bow, 0.15, CONFIG.bowPlayback, true);
@@ -274,6 +287,33 @@ async function boot() {
       returnTimer = 0;
       if (phase === "bow") startIdle(0.25);
     }, Math.ceil(dur * 1000) + 80);
+  }
+
+  function playDance() {
+    if (reduceMotion) return;
+    if (phase === "dance") return;
+    const dance = getAction(CONFIG.clips.dance);
+    if (!dance) return;
+    // Dance wins over look-around
+    phase = "dance";
+    clearReturnTimer();
+    playClip(CONFIG.clips.dance, 0.18, CONFIG.dancePlayback, true);
+    // Reframe once the dance pose expands limbs
+    requestAnimationFrame(() => {
+      frameCameraToModel();
+      requestAnimationFrame(frameCameraToModel);
+    });
+    const dur =
+      dance.getClip().duration / Math.max(0.01, CONFIG.dancePlayback);
+    returnTimer = window.setTimeout(() => {
+      returnTimer = 0;
+      if (phase === "dance") startIdle(0.25);
+    }, Math.ceil(dur * 1000) + 80);
+  }
+
+  function playClickAction() {
+    if (isAboutPage) playDance();
+    else playBow();
   }
 
   function updateVisibility() {
@@ -311,12 +351,14 @@ async function boot() {
       }
     }
 
-    for (const need of [
+    const required = [
       CONFIG.clips.idleA,
       CONFIG.clips.idleB,
       CONFIG.clips.look,
       CONFIG.clips.bow,
-    ]) {
+      CONFIG.clips.dance,
+    ];
+    for (const need of required) {
       if (!actions.has(need)) throw new Error(`Missing clip ${need}`);
     }
 
@@ -345,12 +387,12 @@ async function boot() {
   hit.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
-    playBow();
+    playClickAction();
   });
   hit.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      playBow();
+      playClickAction();
     }
   });
 
@@ -360,6 +402,19 @@ async function boot() {
     });
     hit.addEventListener("pointerleave", () => {
       hoverLookPlayed = false;
+    });
+  }
+
+  // Homepage: Resume / LinkedIn / Email → bow (no restart mid-bow; skip if off-screen)
+  if (!isAboutPage && !reduceMotion) {
+    const contactLinks = document.querySelectorAll(
+      ".site-footer-link, a[href^='mailto:'], a[href*='linkedin.com'], a.site-footer-link--resume, a[href$='resume.pdf']"
+    );
+    const onLinkActivate = () => playBow({ requireVisible: true });
+    contactLinks.forEach((el) => {
+      el.addEventListener("pointerenter", onLinkActivate);
+      el.addEventListener("mouseenter", onLinkActivate);
+      el.addEventListener("focus", onLinkActivate);
     });
   }
 
@@ -378,6 +433,8 @@ async function boot() {
       if (phase === "idle" && performance.now() >= idleSwitchAt) {
         flipIdle();
       }
+      // Keep dance limbs framed as the clip moves
+      if (phase === "dance") frameCameraToModel();
     } else if (mixer && visible && reduceMotion) {
       mixer.update(0);
     }
@@ -399,8 +456,12 @@ async function boot() {
     get visible() {
       return visible;
     },
+    get isAboutPage() {
+      return isAboutPage;
+    },
     config: CONFIG,
     bow: playBow,
+    dance: playDance,
     look: playLook,
   };
 }
