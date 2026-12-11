@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Blog — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2345" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2355" />
+  <link rel="stylesheet" href="css/blog-mascot.css?v=20261210-2355" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body class="page-work page-blog">
   <header class="hanging-nav" data-reveal="nav">
@@ -82,6 +91,26 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2345" defer></script>
+  <script src="js/main.js?v=20261210-2355" defer></script>
+  <aside
+    class="blog-mascot"
+    id="blog-mascot"
+    aria-label="Mini Lynn"
+  >
+    <button
+      type="button"
+      class="blog-mascot-hit"
+      id="blog-mascot-hit"
+      aria-label="Mini Lynn — tap for a punch pose"
+    >
+      <canvas
+        class="blog-mascot-canvas"
+        id="blog-mascot-canvas"
+        aria-hidden="true"
+      ></canvas>
+    </button>
+  </aside>
+
+  <script type="module" src="js/blog-mascot.js?v=20261210-2355"></script>
 </body>
 </html>
