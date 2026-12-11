@@ -1,12 +1,16 @@
 /* About Mini Lynn — fixed viewport companion; only her hit target is clickable */
+/*
+  Corner size matches about.html reference (desktop 152×192, phone 90×115).
+  Shared with work.html via the same rem values.
+*/
 
 .about-mascot {
   position: fixed;
   right: clamp(0.65rem, 2vw, 1.35rem);
   bottom: clamp(0.55rem, 1.6vh, 1.1rem);
   z-index: 40;
-  width: clamp(5.6rem, 8.5vw, 7.25rem);
-  height: clamp(7.4rem, 11.5vw, 9.6rem);
+  width: 9.5rem; /* 152px @ 16px root — about.html reference */
+  height: 12rem; /* 192px */
   margin: 0;
   padding: 0;
   pointer-events: none; /* page scroll / links / text selection pass through */
@@ -45,17 +49,15 @@
   pointer-events: none;
 }
 
-/* Dedicated about.html: larger canvas so Hip_Hop_Dance limbs stay in frame */
 .page-about .about-mascot {
   right: clamp(0.55rem, 1.8vw, 1.15rem);
   bottom: clamp(0.55rem, 1.6vh, 1rem);
-  width: clamp(7.2rem, 11vw, 9.5rem);
-  height: clamp(9.2rem, 14vw, 12rem);
 }
 
 /*
   Homepage About+Contact snap: keep her in the About me band (above Contact)
   so she never covers footer links / “Let's talk.”
+  Same canvas size as about.html.
 */
 body:not(.page-about) .about-mascot {
   right: clamp(0.45rem, 1.5vw, 1rem);
@@ -65,7 +67,7 @@ body:not(.page-about) .about-mascot {
 /* Leave a clear lane so About copy / Contact links aren't under her */
 body:not(.page-about) .about-inner,
 body:not(.page-about) .site-footer-right {
-  padding-right: clamp(5.8rem, 9vw, 7.6rem);
+  padding-right: clamp(7.5rem, 12vw, 10rem);
 }
 
 .page-about .about-page-inner {
@@ -74,8 +76,8 @@ body:not(.page-about) .site-footer-right {
 
 @media (max-width: 560px) {
   .about-mascot {
-    width: clamp(3.4rem, 18vw, 4.2rem);
-    height: clamp(4.5rem, 24vw, 5.6rem);
+    width: 5.625rem; /* 90px — about.html phone reference */
+    height: 7.1875rem; /* 115px */
   }
 
   body:not(.page-about) .about-mascot {
@@ -86,13 +88,11 @@ body:not(.page-about) .site-footer-right {
   .page-about .about-mascot {
     right: 0.25rem;
     bottom: 0.4rem;
-    width: clamp(4.4rem, 24vw, 5.6rem);
-    height: clamp(5.6rem, 30vw, 7.2rem);
   }
 
   body:not(.page-about) .about-inner,
   body:not(.page-about) .site-footer-right {
-    padding-right: 4.4rem;
+    padding-right: 5.4rem;
   }
 
   .page-about .about-page-inner {

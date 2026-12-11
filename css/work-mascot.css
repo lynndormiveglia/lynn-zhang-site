@@ -1,13 +1,13 @@
 /* Work Mini Lynn — seated on the page edge; only her hit target is clickable */
+/* Canvas size matches about.html corner reference (152×192 desktop, 90×115 phone). */
 
 .work-mascot {
   position: fixed;
   right: clamp(0.35rem, 1.2vw, 0.85rem);
   bottom: 0;
   z-index: 35;
-  /* Tall enough for seated + standing look-around without limb crop */
-  width: clamp(7.5rem, 11vw, 9.5rem);
-  height: clamp(8.5rem, 13vw, 11rem);
+  width: 9.5rem; /* 152px — same as about.html */
+  height: 12rem; /* 192px */
   margin: 0;
   padding: 0;
   pointer-events: none;
@@ -55,8 +55,8 @@
 */
 @media (max-width: 560px) {
   .work-mascot {
-    width: clamp(4.2rem, 22vw, 5.2rem);
-    height: clamp(5rem, 26vw, 6.2rem);
+    width: 5.625rem; /* 90px */
+    height: 7.1875rem; /* 115px */
     right: 0.25rem;
     bottom: 0;
   }

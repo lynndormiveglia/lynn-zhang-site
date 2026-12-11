@@ -1590,16 +1590,41 @@ a {
   outline-offset: 3px;
 }
 
+/* about.html body-copy case-study links — same maroon underline as hobby words */
+.about-case-link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: #722b42;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-case-link:hover,
+.about-case-link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.about-case-link:focus-visible {
+  outline: 2px solid #722b42;
+  outline-offset: 3px;
+}
+
 /*
-  Hobby photo stage — absolute in the About panel’s empty right space.
-  Does not affect document flow. Clear of Contact + About Mini Lynn.
+  Hobby photo stage — empty right of About panel, vertically centered with
+  the portrait + paragraph. Photos keep their native aspect ratio (no cover).
+  Shared height ≈ prior 3:4 frame; wide images cap width and shrink height.
 */
 .about-hobby-stage {
+  --hobby-photo-h: 18rem; /* matches prior min(13.5rem,22vw) × 4/3 height */
+  --hobby-photo-max-w: min(16rem, 28vw); /* clear of copy + Mini Lynn */
   position: absolute;
-  right: clamp(6.75rem, 11vw, 9rem); /* leave lane for About Mini Lynn */
-  top: clamp(4.5rem, 10vh, 6.5rem);
-  width: min(13.5rem, 22vw);
-  aspect-ratio: 3 / 4;
+  right: clamp(7.5rem, 12vw, 10rem); /* leave lane for About Mini Lynn */
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: var(--hobby-photo-max-w);
+  height: max-content;
   z-index: 3;
   pointer-events: none;
   opacity: 0;
@@ -1611,34 +1636,45 @@ a {
 }
 
 .about-hobby-photo {
-  position: absolute;
-  inset: 0;
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  height: auto;
+  max-height: var(--hobby-photo-h);
+  max-width: var(--hobby-photo-max-w);
+  object-fit: contain;
+  object-position: right center;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.25s var(--ease);
-  background: #e8e8e8;
+  background: transparent;
 }
 
+/* Active photo sizes the stage; inactive stay out of flow */
 .about-hobby-photo.is-on {
+  position: relative;
+  top: auto;
+  right: auto;
   opacity: 1;
 }
 
 @media (max-width: 560px) {
   /*
     Phone (no hover): photo sits below the paragraph when a word is tapped.
-    Still out of Contact / mascot; no layout shift when hidden (max-height).
+    Width fits the column; height follows native aspect ratio.
   */
   .about-hobby-stage {
+    --hobby-photo-h: none;
+    --hobby-photo-max-w: min(100%, 14rem);
     position: relative;
     right: auto;
     top: auto;
+    transform: none;
     width: min(100%, 14rem);
+    max-width: min(100%, 14rem);
     max-height: 0;
-    aspect-ratio: auto;
     margin: 0;
     overflow: hidden;
     opacity: 0;
@@ -1649,14 +1685,18 @@ a {
   }
 
   .about-hobby-stage.is-on {
-    max-height: 18rem;
-    aspect-ratio: 3 / 4;
+    max-height: 40rem;
     margin: 0.75rem 0 0.15rem;
     opacity: 1;
   }
 
   .about-hobby-photo {
-    position: absolute;
+    max-height: none;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center top;
   }
 }
 

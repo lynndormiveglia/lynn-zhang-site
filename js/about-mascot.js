@@ -42,7 +42,8 @@ const CONFIG = {
   dirLight: 1.45,
   ambient: 0.38,
   exposure: 1.2,
-  cameraPad: isAboutPage ? 1.12 : 1.08,
+  // Match standing character height across about.html + homepage About panel
+  cameraPad: 1.12,
   cameraElevationDeg: 8,
 };
 

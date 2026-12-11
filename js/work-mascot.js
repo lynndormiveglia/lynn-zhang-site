@@ -34,8 +34,11 @@ const CONFIG = {
   dirLight: 1.45,
   ambient: 0.38,
   exposure: 1.2,
-  /** Generous pad so seated + standing look-around stay inside the ortho frustum */
-  cameraPad: 1.38,
+  /**
+   * Match about.html standing character height in the shared 152×192 canvas.
+   * Slightly tighter than the old 1.38 pad so scale matches; near/far still wide.
+   */
+  cameraPad: 1.12,
   cameraElevationDeg: 8,
   seatBiasY: 0.02,
 };
