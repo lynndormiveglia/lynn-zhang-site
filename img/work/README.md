@@ -84,11 +84,14 @@ Recommended sizes assume 2× retina. Prefer JPG for photos, PNG for logos/UI scr
 | `results-audience-segments-display.jpg` | How it works gallery | product shot |
 | `results-backlash-risk-display.jpg` | How it works gallery | product shot |
 | `results-before-after-copy-display.jpg` | How it works gallery | product shot |
-| `focus-group.jpg` | How it works · focus group note | 1672×941 |
-| `crisis-media-backlash.jpg` | Approach 01 | 2560×1307 |
+| `focus-group.jpg` | Source (kept) | 1672×941 |
+| `focus-group-display.jpg` | How it works · synthetic focus group setup | product shot |
+| `crisis-media-backlash.jpg` | Source (kept) | 2560×1307 |
+| `crisis-media-backlash-display.jpg` | Approach 01 | product shot |
 | `focus-group-personas.jpg` | Source (kept) | 2560×1307 |
 | `focus-group-personas-display.jpg` | Approach 02 | product shot |
-| `results-risk-brief.jpg` | Approach 03 | 629×947 |
+| `results-risk-brief.jpg` | Source (kept) | 629×947 |
+| `results-risk-brief-display.jpg` | Approach 03 | product shot |
 
 Gallery is a 4-across lightbox row (`css/case-lightbox.css`, `js/case-lightbox.js`). **Placeholders: 0**
 

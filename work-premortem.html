@@ -8,9 +8,9 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2404" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2404" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2404" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2405" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2405" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2405" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -87,8 +87,8 @@
       background: #f4eeec;
     }
 
-    /* Approach 02: centered product-shot persona panel */
-    .page-premortem .premortem-personas-slot {
+    /* Approach media slots: centered product-shot frames (01–03, 05) */
+    .page-premortem .premortem-shot-slot {
       align-self: stretch;
       display: flex;
       flex-direction: column;
@@ -96,7 +96,7 @@
       min-width: 0;
     }
 
-    .page-premortem .premortem-personas-slot .case-study-media--process {
+    .page-premortem .premortem-shot-slot .case-study-media--process {
       height: auto;
       aspect-ratio: 16 / 9;
       background: #f4eeec;
@@ -106,27 +106,49 @@
       border: 1px solid rgba(114, 43, 66, 0.06);
     }
 
-    .page-premortem .premortem-personas-slot .case-study-media--process img {
+    .page-premortem .premortem-shot-slot .case-study-media--process img {
       object-fit: contain;
       object-position: center;
       background: #f4eeec;
     }
 
-    /* Approach 05: large early/current pair stacked under copy */
-    .page-premortem .case-study-process-row--a05 {
-      grid-template-columns: 3.5rem 1fr;
-      align-items: start;
+    /* Synthetic focus-group beat after How it works gallery */
+    .page-premortem .premortem-how-note--beat {
+      margin-top: clamp(2.75rem, 5vw, 4.75rem);
     }
 
+    .page-premortem .premortem-shot-slot--focus {
+      max-width: 36rem;
+      margin: 0.85rem auto 0;
+    }
+
+    .page-premortem .premortem-shot-slot--focus .case-study-media--focus-group {
+      max-width: none;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      background: #f4eeec;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
+      border: 1px solid rgba(114, 43, 66, 0.06);
+    }
+
+    .page-premortem .premortem-shot-slot--focus .case-study-media--focus-group img {
+      object-fit: contain;
+      object-position: center;
+      background: #f4eeec;
+    }
+
+    /* Approach 05: Early/Current pair stays in the media column */
     .page-premortem .case-study-process-row--a05 .case-study-process-compare {
-      grid-column: 1 / -1;
-      margin-top: 0.55rem;
-      gap: 0.85rem 1rem;
+      gap: 0.55rem;
+      align-self: stretch;
     }
 
     .page-premortem .case-study-process-row--a05 .case-study-media--process {
       height: auto;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 4 / 3;
       background: #f4eeec;
       border-radius: 8px;
       overflow: hidden;
@@ -135,19 +157,9 @@
     }
 
     .page-premortem .case-study-process-row--a05 .case-study-media--process img {
-      position: static;
-      inset: auto;
-      width: 100%;
-      height: 100%;
       object-fit: contain;
       object-position: center;
       background: #f4eeec;
-    }
-
-    @media (max-width: 900px) {
-      .page-premortem .case-study-process-row--a05 {
-        grid-template-columns: 3rem 1fr;
-      }
     }
 
     @media (max-width: 740px) {
@@ -164,10 +176,6 @@
       .page-premortem .case-study-gallery > .case-study-figure {
         flex: 0 0 min(72vw, 16.5rem);
         scroll-snap-align: start;
-      }
-
-      .page-premortem .case-study-process-row--a05 .case-study-process-compare {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -460,23 +468,37 @@
           </figure>
         </div>
 
-        <p class="case-study-how-note">
+        <p class="case-study-how-note premortem-how-note--beat">
           A synthetic focus group mode also lets users set demographics and
           values, simulate a discussion among personas, and receive a summary of
           what resonates and what needs revision.
         </p>
-        <figure class="case-study-figure">
-          <div class="case-study-media case-study-media--focus-group">
-            <img
-              src="img/work/premortem/focus-group.jpg"
-              alt="Premortem focus group configuration interface for setting demographics and values"
-              width="1672"
-              height="941"
-              loading="lazy"
-            />
-          </div>
-          <figcaption class="case-study-shot-caption">Focus group</figcaption>
-        </figure>
+        <div
+          class="premortem-shot-slot premortem-shot-slot--focus"
+          data-lightbox-gallery="premortem-focus-setup"
+        >
+          <figure class="case-study-figure">
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/premortem/focus-group.jpg"
+              data-lightbox-caption="Focus group setup"
+              data-lightbox-alt="Premortem focus group configuration interface for setting demographics and values"
+              aria-label="Open Focus group setup image"
+            >
+              <div class="case-study-media case-study-media--focus-group">
+                <img
+                  src="img/work/premortem/focus-group-display.jpg"
+                  alt=""
+                  width="1672"
+                  height="941"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <figcaption class="case-study-shot-caption">Focus group setup</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="case-study-section" id="approach">
@@ -492,14 +514,28 @@
               simulated backlash headline, crisis cost, and brand trust drop.
             </p>
           </div>
-          <div class="case-study-media case-study-media--process">
-            <img
-              src="img/work/premortem/crisis-media-backlash.jpg"
-              alt="Premortem crisis screen showing simulated media backlash, crisis cost, and brand trust drop"
-              width="2560"
-              height="1307"
-              loading="lazy"
-            />
+          <div class="premortem-shot-slot" data-lightbox-gallery="premortem-a01">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/premortem/crisis-media-backlash.jpg"
+                data-lightbox-caption="Crisis screen"
+                data-lightbox-alt="Premortem crisis screen showing simulated media backlash, crisis cost, and brand trust drop"
+                aria-label="Open Crisis screen image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/premortem/crisis-media-backlash-display.jpg"
+                    alt=""
+                    width="2000"
+                    height="979"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Crisis screen</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -516,7 +552,7 @@
               from editing words to testing strategy.
             </p>
           </div>
-          <div class="premortem-personas-slot" data-lightbox-gallery="premortem-personas">
+          <div class="premortem-shot-slot" data-lightbox-gallery="premortem-a02">
             <figure class="case-study-figure">
               <button
                 type="button"
@@ -556,16 +592,30 @@
               flags.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process case-study-media--featured"
-          >
-            <img
-              src="img/work/premortem/results-risk-brief.jpg"
-              alt="Premortem risk brief explaining triggers, categories, objections, and simulated comments"
-              width="629"
-              height="947"
-              loading="lazy"
-            />
+          <div class="premortem-shot-slot" data-lightbox-gallery="premortem-a03">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/premortem/results-risk-brief.jpg"
+                data-lightbox-caption="Risk brief"
+                data-lightbox-alt="Premortem risk brief explaining triggers, categories, objections, and simulated comments"
+                aria-label="Open Risk brief image"
+              >
+                <div
+                  class="case-study-media case-study-media--process case-study-media--featured"
+                >
+                  <img
+                    src="img/work/premortem/results-risk-brief-display.jpg"
+                    alt=""
+                    width="699"
+                    height="1052"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Risk brief</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -593,29 +643,51 @@
               and presentation after feedback.
             </p>
           </div>
-          <div class="case-study-process-compare" aria-label="Early concept versus current design">
+          <div
+            class="case-study-process-compare"
+            data-lightbox-gallery="premortem-a05"
+            aria-label="Early concept versus current design"
+          >
             <figure class="case-study-figure">
-              <div class="case-study-media case-study-media--process">
-                <img
-                  src="img/work/premortem/launch-no-pretesting-display.jpg"
-                  alt="Early Premortem concept: CampaignIQ launch screen with no pretesting warning"
-                  width="1957"
-                  height="999"
-                  loading="lazy"
-                />
-              </div>
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/premortem/launch-no-pretesting.jpg"
+                data-lightbox-caption="Early concept"
+                data-lightbox-alt="Early Premortem concept: CampaignIQ launch screen with no pretesting warning"
+                aria-label="Open Early concept image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/premortem/launch-no-pretesting-display.jpg"
+                    alt=""
+                    width="1957"
+                    height="999"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
               <figcaption class="case-study-shot-caption">Early concept</figcaption>
             </figure>
             <figure class="case-study-figure">
-              <div class="case-study-media case-study-media--process">
-                <img
-                  src="img/work/premortem/simulate-campaign-plan-wide-display.jpg"
-                  alt="Current Premortem AI product: Campaign Plan simulator with risk brief panel"
-                  width="1957"
-                  height="892"
-                  loading="lazy"
-                />
-              </div>
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/premortem/simulate-campaign-plan.jpg"
+                data-lightbox-caption="Current design"
+                data-lightbox-alt="Current Premortem AI product: Campaign Plan simulator with risk brief panel"
+                aria-label="Open Current design image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/premortem/simulate-campaign-plan-wide-display.jpg"
+                    alt=""
+                    width="1957"
+                    height="892"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
               <figcaption class="case-study-shot-caption">Current design</figcaption>
             </figure>
           </div>
@@ -727,8 +799,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2404" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2404" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2404" defer></script>
+  <script src="js/main.js?v=20261210-2405" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2405" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2405" defer></script>
 </body>
 </html>
