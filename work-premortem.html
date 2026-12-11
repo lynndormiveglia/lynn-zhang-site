@@ -8,9 +8,9 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2406" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2406" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2406" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2407" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2407" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2407" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -75,26 +75,48 @@
       color: rgba(10, 10, 10, 0.72);
     }
 
+    /* Match .case-study-demo-btn: burgundy fill, white text, inline width */
     .page-premortem .premortem-facts-demo {
-      display: inline-block;
-      margin: 0 0 0.3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      width: auto;
+      max-width: 100%;
+      margin: 0 0 0.35rem;
+      padding: 0.42em 0.78em;
+      color: #fafafb;
+      background: #722b42;
+      border: 0;
+      border-radius: 0;
       font-family: var(--font-body);
       font-weight: 700;
-      font-size: 0.78rem;
-      line-height: 1.35;
+      font-size: 0.9rem;
+      line-height: 1.25;
       letter-spacing: -0.01em;
-      color: #722b42;
       text-decoration: none;
-    }
-
-    .page-premortem .premortem-facts-demo:hover,
-    .page-premortem .premortem-facts-demo:focus-visible {
-      opacity: 0.75;
+      white-space: nowrap;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
     }
 
     .page-premortem .premortem-facts-demo:focus-visible {
       outline: 2px solid #722b42;
       outline-offset: 3px;
+      color: #fafafb;
+    }
+
+    .page-premortem .premortem-facts-demo:active {
+      color: #fafafb;
+      opacity: 0.75;
+      transform: translateY(-1px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .page-premortem .premortem-facts-demo:hover {
+        color: #fafafb;
+        text-decoration: none;
+        opacity: 0.75;
+        transform: translateY(-1px);
+      }
     }
 
     .page-premortem .premortem-facts-note {
@@ -323,8 +345,9 @@
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Try the live Premortem campaign simulator demo (opens in new tab)"
-              >Try the live demo →</a
             >
+              Try the live demo <span aria-hidden="true">→</span>
+            </a>
             <span class="premortem-facts-note">Best viewed on desktop</span>
           </div>
         </aside>
@@ -852,8 +875,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2406" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2406" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2406" defer></script>
+  <script src="js/main.js?v=20261210-2407" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2407" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2407" defer></script>
 </body>
 </html>
