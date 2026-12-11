@@ -1611,15 +1611,16 @@ a {
 }
 
 /*
-  Hobby photo stage — empty right of About panel, vertically centered with
-  the portrait + paragraph. Photos keep their native aspect ratio (no cover).
-  Shared height ≈ prior 3:4 frame; wide images cap width and shrink height.
+  Hobby photo stage — just right of the About paragraph (desktop left set in
+  js/about-hobbies.js from the copy’s right edge + a viewport-scaled gap).
+  Vertically centered; native aspect; shared height; wide shots cap width.
 */
 .about-hobby-stage {
   --hobby-photo-h: 18rem; /* matches prior min(13.5rem,22vw) × 4/3 height */
-  --hobby-photo-max-w: min(16rem, 28vw); /* clear of copy + Mini Lynn */
+  --hobby-photo-max-w: min(16rem, 28vw); /* JS tightens vs Mini Lynn */
   position: absolute;
-  right: clamp(7.5rem, 12vw, 10rem); /* leave lane for About Mini Lynn */
+  left: 0; /* desktop: overwritten by about-hobbies.js */
+  right: auto;
   top: 50%;
   transform: translateY(-50%);
   width: max-content;
@@ -1639,13 +1640,14 @@ a {
   display: block;
   position: absolute;
   top: 0;
-  right: 0;
+  left: 0;
+  right: auto;
   width: auto;
   height: auto;
   max-height: var(--hobby-photo-h);
   max-width: var(--hobby-photo-max-w);
   object-fit: contain;
-  object-position: right center;
+  object-position: left center;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s var(--ease);
@@ -1656,7 +1658,7 @@ a {
 .about-hobby-photo.is-on {
   position: relative;
   top: auto;
-  right: auto;
+  left: auto;
   opacity: 1;
 }
 
@@ -1669,7 +1671,8 @@ a {
     --hobby-photo-h: none;
     --hobby-photo-max-w: min(100%, 14rem);
     position: relative;
-    right: auto;
+    left: auto !important;
+    right: auto !important;
     top: auto;
     transform: none;
     width: min(100%, 14rem);

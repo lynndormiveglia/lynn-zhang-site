@@ -1,6 +1,7 @@
 /**
  * Homepage About me — hobby word underlines show activity photos.
  * Hover/focus uses the shared hover-revert contract: leave/blur hides immediately.
+ * Desktop: stage sits just right of the paragraph (viewport-scaled gap), clear of Mini Lynn.
  * Phone tap toggles (not a hover).
  */
 import {
@@ -14,13 +15,52 @@ function initAboutHobbies() {
   if (!stage || !words.length) return;
 
   const photos = Array.from(stage.querySelectorAll(".about-hobby-photo"));
+  const copy = document.querySelector(".about-copy");
+  const inner = document.querySelector(".about-inner");
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)")
     .matches;
+  const phoneMq = window.matchMedia("(max-width: 560px)");
   let active = "";
+
+  /**
+   * Desktop: left = paragraph right edge + ~40–60px gap (scales with viewport).
+   * Cap width so the photo stays clear of Mini Lynn.
+   */
+  const placeStage = () => {
+    if (phoneMq.matches || !copy || !inner) {
+      stage.style.removeProperty("left");
+      stage.style.removeProperty("right");
+      stage.style.removeProperty("--hobby-photo-max-w");
+      return;
+    }
+
+    const copyR = copy.getBoundingClientRect();
+    const innerR = inner.getBoundingClientRect();
+    const mascot = document.getElementById("about-mascot");
+
+    // ~5% of inner width, clamped to 40–60px
+    const gap = Math.round(
+      Math.min(60, Math.max(40, innerR.width * 0.048))
+    );
+    let left = copyR.right - innerR.left + gap;
+
+    let maxRight = innerR.width - 8;
+    if (mascot && !mascot.hidden) {
+      const m = mascot.getBoundingClientRect();
+      // Keep a small clear lane before Mini Lynn
+      maxRight = Math.min(maxRight, m.left - innerR.left - 16);
+    }
+
+    const maxW = Math.max(72, maxRight - left);
+    stage.style.left = `${Math.round(left)}px`;
+    stage.style.right = "auto";
+    stage.style.setProperty("--hobby-photo-max-w", `${Math.round(maxW)}px`);
+  };
 
   const show = (id) => {
     if (!id) return;
     active = id;
+    placeStage();
     stage.classList.add("is-on");
     stage.setAttribute("aria-hidden", "false");
     words.forEach((w) =>
@@ -38,6 +78,16 @@ function initAboutHobbies() {
     words.forEach((w) => w.classList.remove("is-active"));
     photos.forEach((img) => img.classList.remove("is-on"));
   };
+
+  placeStage();
+  window.addEventListener("resize", placeStage, { passive: true });
+  window.addEventListener("scroll", placeStage, { passive: true });
+  if (phoneMq.addEventListener) {
+    phoneMq.addEventListener("change", placeStage);
+  } else if (phoneMq.addListener) {
+    phoneMq.addListener(placeStage);
+  }
+  if (document.fonts?.ready) document.fonts.ready.then(placeStage);
 
   if (canHover) {
     words.forEach((word) => {
