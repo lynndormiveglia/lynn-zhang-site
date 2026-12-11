@@ -2891,9 +2891,23 @@ html:has(body.page-blog-post--dual) {
   object-position: center;
 }
 
+/* All case heroes: native aspect, no object-fit cover crop */
 .case-study-media--hero {
   width: 100%;
-  aspect-ratio: 2.96 / 1;
+  aspect-ratio: auto;
+  height: auto;
+  background: transparent;
+  overflow: visible;
+}
+
+.case-study-media--hero img {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .case-study-media--idea {
@@ -3530,23 +3544,7 @@ html:has(body.page-blog-post--dual) {
   padding: 0 0.15rem;
 }
 
-/* Premortem hero: full native aspect, no cover crop (other case heroes unchanged) */
-.case-study-media--premortem-hero {
-  aspect-ratio: auto;
-  height: auto;
-  background: transparent;
-  overflow: visible;
-}
-
-.case-study-media--premortem-hero img {
-  position: static;
-  inset: auto;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-}
+/* Premortem/Clinique keep modifier classes for markup compatibility; shared --hero is uncropped */
 
 .case-study-cta-row {
   display: flex;
