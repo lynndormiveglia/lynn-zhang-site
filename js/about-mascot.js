@@ -1,13 +1,19 @@
 /**
  * About Mini Lynn — fixed companion.
  * Idle: single looping clip (no auto Idle_3 ↔ Idle_15 rotation).
- * Hover: Curious_Look_Around once; leave returns immediately to the current idle.
- * Homepage: Idle_3 loop. Click / Contact link hover|focus → Gentlemans_Bow, then Idle_3.
+ * Hover look: Curious_Look_Around; leave → current idle immediately (hover-revert).
+ * Homepage: Idle_3 loop. Click → Gentlemans_Bow (plays to end).
+ * Homepage Contact link hover|focus → bow; leave/blur cancels bow → Idle_3.
  * about.html: starts Idle_3; click/tap toggles Idle_3 ↔ Idle_15 with a short crossfade.
  * Does not touch the hero walk.
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import {
+  HOVER_CROSSFADE_SEC,
+  createHoverController,
+  bindHoverAction,
+} from "./hover-revert.js";
 
 const isAboutPage = document.body.classList.contains("page-about");
 
@@ -29,7 +35,7 @@ const CONFIG = {
   idlePlayback: 1,
   lookPlayback: 1,
   bowPlayback: 1,
-  idleCrossfade: 0.25,
+  idleCrossfade: HOVER_CROSSFADE_SEC,
   flatShading: true,
   roughness: 1,
   metalness: 0,
@@ -54,6 +60,9 @@ async function boot() {
     .matches;
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)")
     .matches;
+
+  const lookHover = createHoverController();
+  const bowHover = createHoverController();
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -93,7 +102,6 @@ async function boot() {
   let phase = "idle"; // idle | look | bow
   // Homepage stays on Idle_3; about.html click toggles 0 ↔ 1
   let idleIndex = 0;
-  let hoverLookPlayed = false;
   let returnTimer = 0;
   let visible = true;
 
@@ -220,42 +228,57 @@ async function boot() {
     playClip(idleName(), fade, CONFIG.idlePlayback, false);
   }
 
-  /** about.html only: Idle_3 ↔ Idle_15 */
+  /** about.html only: Idle_3 ↔ Idle_15 (click — not a hover) */
   function toggleAboutIdle() {
     if (reduceMotion) return;
     if (phase === "bow") return;
+    lookHover.clear();
     idleIndex = idleIndex === 0 ? 1 : 0;
     startIdle(CONFIG.idleCrossfade);
   }
 
-  function playLook() {
+  function playLookFromHover() {
     if (reduceMotion) return;
-    if (phase === "bow" || phase === "look") return;
-    if (hoverLookPlayed) return;
+    if (phase === "bow") return; // click/hover bow owns the stage
+    if (phase === "look") return;
     const look = getAction(CONFIG.clips.look);
     if (!look) return;
-    hoverLookPlayed = true;
     phase = "look";
     clearReturnTimer();
     playClip(CONFIG.clips.look, 0.2, CONFIG.lookPlayback, true);
+    // If pointer stays over for the whole clip, settle back to idle while hovering
     const dur =
       look.getClip().duration / Math.max(0.01, CONFIG.lookPlayback);
     returnTimer = window.setTimeout(() => {
       returnTimer = 0;
-      if (phase === "look") startIdle(0.25);
+      if (phase === "look" && lookHover.active) {
+        // Still hovering — settle to pre-hover idle without ending the session
+        startIdle(HOVER_CROSSFADE_SEC);
+        phase = "idle";
+      } else if (phase === "look") {
+        startIdle(HOVER_CROSSFADE_SEC);
+      }
     }, Math.ceil(dur * 1000) + 80);
   }
 
   /**
-   * @param {{ requireVisible?: boolean }} [opts]
-   * requireVisible: homepage Contact link triggers skip when she's off-screen.
+   * @param {{ requireVisible?: boolean, fromHover?: boolean }} [opts]
    */
   function playBow(opts) {
     if (reduceMotion) return;
-    if (phase === "bow") return; // don't restart mid-bow
+    const fromHover = !!(opts && opts.fromHover);
+    if (phase === "bow" && !fromHover && !bowHover.active) return; // mid click-bow
+    if (phase === "bow" && fromHover && bowHover.active) return; // mid hover-bow
     if (opts && opts.requireVisible && !visible) return;
     const bow = getAction(CONFIG.clips.bow);
     if (!bow) return;
+
+    if (!fromHover) {
+      // Click owns the bow — hover leave must not cancel it
+      bowHover.clear();
+      lookHover.clear();
+    }
+
     phase = "bow";
     clearReturnTimer();
     playClip(CONFIG.clips.bow, 0.15, CONFIG.bowPlayback, true);
@@ -263,13 +286,22 @@ async function boot() {
       bow.getClip().duration / Math.max(0.01, CONFIG.bowPlayback);
     returnTimer = window.setTimeout(() => {
       returnTimer = 0;
-      if (phase === "bow") startIdle(0.25);
+      if (phase !== "bow") return;
+      if (fromHover && bowHover.active) {
+        // Still over the link when clip ends — settle to Idle_3
+        bowHover.clear();
+        startIdle(HOVER_CROSSFADE_SEC);
+      } else if (!fromHover) {
+        startIdle(HOVER_CROSSFADE_SEC);
+      } else {
+        startIdle(HOVER_CROSSFADE_SEC);
+      }
     }, Math.ceil(dur * 1000) + 80);
   }
 
   function playClickAction() {
     if (isAboutPage) toggleAboutIdle();
-    else playBow();
+    else playBow({ fromHover: false });
   }
 
   function updateVisibility() {
@@ -351,27 +383,65 @@ async function boot() {
     }
   });
 
-  if (canHover && !reduceMotion) {
-    hit.addEventListener("pointerenter", () => {
-      playLook();
-    });
-    hit.addEventListener("pointerleave", () => {
-      hoverLookPlayed = false;
-      // Stop look-around immediately; bow still finishes to the end
-      if (phase === "look") startIdle(0.25);
-    });
-  }
+  // Hover look — leave restores the exact pre-hover idle
+  bindHoverAction(hit, {
+    enabled: canHover && !reduceMotion,
+    onEnter: () => {
+      lookHover.begin(
+        () => ({ idleIndex, name: idleName() }),
+        () => {
+          if (phase === "bow") {
+            lookHover.clear();
+            return;
+          }
+          playLookFromHover();
+        }
+      );
+    },
+    onLeave: () => {
+      lookHover.end((snap, fade) => {
+        if (phase === "look" || currentName === CONFIG.clips.look) {
+          if (snap && typeof snap.idleIndex === "number") {
+            idleIndex = snap.idleIndex;
+          }
+          startIdle(fade);
+        }
+      });
+    },
+  });
 
-  // Homepage: Resume / LinkedIn / Email → bow (no restart mid-bow; skip if off-screen)
+  // Homepage Contact links — hover/focus bow; leave/blur cancels immediately
   if (!isAboutPage && !reduceMotion) {
     const contactLinks = document.querySelectorAll(
       ".site-footer-link, a[href^='mailto:'], a[href*='linkedin.com'], a.site-footer-link--resume, a[href$='resume.pdf']"
     );
-    const onLinkActivate = () => playBow({ requireVisible: true });
-    contactLinks.forEach((el) => {
-      el.addEventListener("pointerenter", onLinkActivate);
-      el.addEventListener("mouseenter", onLinkActivate);
-      el.addEventListener("focus", onLinkActivate);
+    bindHoverAction(contactLinks, {
+      focus: true,
+      onEnter: () => {
+        // Cancel look if any; start hover-owned bow
+        lookHover.clear();
+        bowHover.begin(
+          () => ({ idleIndex: 0, name: CONFIG.clips.idleA }),
+          () => {
+            idleIndex = 0;
+            playBow({ requireVisible: true, fromHover: true });
+            if (phase !== "bow") bowHover.clear();
+          }
+        );
+      },
+      onLeave: () => {
+        bowHover.end((snap, fade) => {
+          if (phase === "bow" || currentName === CONFIG.clips.bow) {
+            idleIndex = 0;
+            startIdle(fade);
+          } else if (snap) {
+            idleIndex = 0;
+            if (phase === "idle" && currentName !== CONFIG.clips.idleA) {
+              startIdle(fade);
+            }
+          }
+        });
+      },
     });
   }
 
@@ -414,9 +484,15 @@ async function boot() {
     get isAboutPage() {
       return isAboutPage;
     },
+    get lookHoverActive() {
+      return lookHover.active;
+    },
+    get bowHoverActive() {
+      return bowHover.active;
+    },
     config: CONFIG,
-    bow: playBow,
-    look: playLook,
+    bow: () => playBow({ fromHover: false }),
+    look: playLookFromHover,
     toggleIdle: toggleAboutIdle,
   };
 }

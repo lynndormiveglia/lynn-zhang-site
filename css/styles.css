@@ -1603,7 +1603,7 @@ a {
   z-index: 3;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s var(--ease);
+  transition: opacity 0.25s var(--ease);
 }
 
 .about-hobby-stage.is-on {
@@ -1619,7 +1619,7 @@ a {
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  transition: opacity 0.35s var(--ease);
+  transition: opacity 0.25s var(--ease);
   background: #e8e8e8;
 }
 
@@ -1643,9 +1643,9 @@ a {
     overflow: hidden;
     opacity: 0;
     transition:
-      opacity 0.35s var(--ease),
-      max-height 0.35s var(--ease),
-      margin 0.35s var(--ease);
+      opacity 0.25s var(--ease),
+      max-height 0.25s var(--ease),
+      margin 0.25s var(--ease);
   }
 
   .about-hobby-stage.is-on {

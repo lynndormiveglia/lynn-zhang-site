@@ -1,11 +1,15 @@
 /**
  * Work Mini Lynn — fixed bottom-right, seated chin-rest loop.
- * Hover (pointer devices): Curious_Look_Around once, then ALWAYS back to sit
- * (on clip end or pointer leave). Never left standing.
- * Does not change the homepage hero walk.
+ * Hover: Curious_Look_Around; leave restores chin-rest immediately (hover-revert).
+ * Never left standing. Does not change the homepage hero walk.
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import {
+  HOVER_CROSSFADE_SEC,
+  createHoverController,
+  bindHoverAction,
+} from "./hover-revert.js";
 
 const CONFIG = {
   modelUrl: "models/lynn-mascot-walk.glb",
@@ -22,7 +26,7 @@ const CONFIG = {
   faceViewerYawDeg: -45,
   sitPlayback: 1,
   lookPlayback: 1,
-  sitCrossfade: 0.28,
+  sitCrossfade: HOVER_CROSSFADE_SEC,
   lookCrossfade: 0.22,
   flatShading: true,
   roughness: 1,
@@ -90,9 +94,8 @@ async function boot() {
   let currentName = "";
   let currentAction = null;
   let phase = "sit"; // sit | look
-  let hoverLookPlayed = false;
   let returnTimer = 0;
-  let pointerOver = false;
+  const lookHover = createHoverController({ crossfade: CONFIG.sitCrossfade });
 
   function resize() {
     const w = Math.max(1, canvas.clientWidth);
@@ -243,11 +246,10 @@ async function boot() {
     startSit(fade == null ? CONFIG.sitCrossfade : fade);
   }
 
-  function playLook() {
-    if (reduceMotion || phase === "look" || hoverLookPlayed) return;
+  function playLookFromHover() {
+    if (reduceMotion || phase === "look") return;
     const look = getAction(CONFIG.clips.look);
     if (!look) return;
-    hoverLookPlayed = true;
     phase = "look";
     clearReturnTimer();
     playClip(CONFIG.clips.look, CONFIG.lookCrossfade, CONFIG.lookPlayback, true);
@@ -258,13 +260,10 @@ async function boot() {
     const finishLook = () => {
       if (phase !== "look") return;
       clearReturnTimer();
-      // Always sit again when the look finishes — even if pointer still over
+      // Still hovering when the clip ends — settle to sit; leave will clear session
       returnToSit(CONFIG.sitCrossfade);
-      // Allow another look only after leave+reenter
-      if (!pointerOver) hoverLookPlayed = false;
     };
     returnTimer = window.setTimeout(finishLook, Math.ceil(dur * 1000) + 80);
-    // Backup if the timeout races with a long frame hitch
     const onFinished = (e) => {
       if (e.action !== look) return;
       mixer.removeEventListener("finished", onFinished);
@@ -327,22 +326,21 @@ async function boot() {
     return;
   }
 
-  if (canHover && !reduceMotion) {
-    const onEnter = () => {
-      pointerOver = true;
-      playLook();
-    };
-    const onLeave = () => {
-      pointerOver = false;
-      hoverLookPlayed = false;
-      // Must sit again when the pointer leaves — never left standing
-      returnToSit(CONFIG.sitCrossfade);
-    };
-    hit.addEventListener("pointerenter", onEnter);
-    hit.addEventListener("mouseenter", onEnter);
-    hit.addEventListener("pointerleave", onLeave);
-    hit.addEventListener("mouseleave", onLeave);
-  }
+  bindHoverAction(hit, {
+    enabled: canHover && !reduceMotion,
+    onEnter: () => {
+      lookHover.begin(
+        () => ({ clip: CONFIG.clips.sit }),
+        () => playLookFromHover()
+      );
+    },
+    onLeave: () => {
+      lookHover.end((_snap, fade) => {
+        // Immediate sit restore — never let look play out after leave
+        returnToSit(fade);
+      });
+    },
+  });
 
   window.addEventListener("resize", resize, { passive: true });
 
@@ -369,7 +367,7 @@ async function boot() {
       return root && mixer ? "Playing" : "Loading";
     },
     config: CONFIG,
-    look: playLook,
+    look: playLookFromHover,
     sit: () => returnToSit(CONFIG.sitCrossfade),
   };
 }
