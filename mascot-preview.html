@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mascot Preview Studio — Lynn Zhang</title>
   <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/mascot-preview.css" />
   <script type="importmap">
   {
@@ -104,27 +105,58 @@
             <div class="compare-pane"><span>Flat shaded</span><canvas id="compare-b"></canvas></div>
           </div>
           <div class="sim-root" id="sim-root" aria-hidden="true">
-            <div class="sim-site">
-              <div class="sim-nav">
-                <div>LYNN ZHANG</div>
-                <nav><span>work</span><span>about</span><span>blog</span><span>contact</span></nav>
-              </div>
-              <div class="sim-hero">
-                <h2>Mock homepage surface</h2>
-                <p>Desktop-pet sandbox. The character walks on an overlay above this mock page content.</p>
-              </div>
-              <div class="sim-cards">
-                <article class="sim-card">Card one — project tease</article>
-                <article class="sim-card">Card two — case study shelf</article>
-                <article class="sim-card">Card three — writing ledge</article>
-              </div>
-              <div class="sim-ledge" title="ledge"></div>
-              <div class="sim-cards">
-                <article class="sim-card">Lower shelf A</article>
-                <article class="sim-card">Lower shelf B</article>
-                <article class="sim-card">Lower shelf C</article>
-              </div>
-              <footer class="sim-footer">Mock footer · not the live site</footer>
+            <div class="sim-page">
+              <header class="hanging-nav is-in" data-reveal="nav">
+                <a class="brand" href="#sim-top">LYNN ZHANG</a>
+                <nav id="sim-primary-nav" aria-label="Preview primary">
+                  <a href="work.html">work</a>
+                  <a href="about.html">about</a>
+                  <a href="blog.html">blog</a>
+                  <a href="#sim-contact">contact</a>
+                </nav>
+              </header>
+
+              <section class="hero" id="sim-top" aria-label="Hero preview">
+                <div class="hero-media is-in" data-reveal="photo">
+                  <img
+                    class="hero-portrait"
+                    src="img/hero-portrait-lowpoly.png"
+                    alt="Portrait of Lynn Zhang"
+                  />
+                  <p class="hero-signature" aria-hidden="true">Lynn Zhang</p>
+                  <div class="hero-mascot-lane" id="sim-mascot-lane" aria-hidden="true">
+                    <div class="sim-walker" id="sim-walker">
+                      <canvas id="sim-mascot-canvas"></canvas>
+                      <div id="pet-hit" class="sim-hit" title="Drag Mini Lynn"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="value is-in" data-reveal="value">
+                  <div class="value-inner">
+                    <div class="pillars" aria-label="Practice pillars">
+                      <p class="pillar">
+                        <span>Art</span><span class="x">⨯</span><span>Science</span>
+                      </p>
+                      <p class="pillar">
+                        <span>Insight</span><span class="x">⨯</span><span>Action</span>
+                      </p>
+                      <p class="pillar">
+                        <span>Curiosity</span><span class="x">⨯</span><span>Commercial Thinking</span>
+                      </p>
+                    </div>
+                    <div class="divider" aria-hidden="true"></div>
+                    <div class="focus-lines-slot" aria-hidden="true"></div>
+                    <ul class="focus-lines" aria-label="Focus areas">
+                      <li>Brand Strategy</li>
+                      <li>Creator &amp; Social Marketing</li>
+                      <li>Growth &amp; E-commerce</li>
+                      <li>Consumer Insights</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+              <p class="sim-footnote" id="sim-contact">Preview surface · not the live homepage walker</p>
             </div>
           </div>
         </div>
@@ -249,10 +281,7 @@
     </footer>
   </div>
 
-  <!-- Desktop-pet overlay: fixed under body, pointer-events none except hit area -->
-  <div id="pet-overlay" hidden>
-    <canvas id="pet-canvas"></canvas>
-    <div id="pet-hit" title="Mascot hit area"></div>
+  <div id="pet-overlay" hidden aria-hidden="true">
     <div class="marker feet" id="mk-el-feet" hidden></div>
     <div class="marker hips" id="mk-el-hips" hidden></div>
     <div class="marker box" id="mk-el-box" hidden></div>

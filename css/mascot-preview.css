@@ -341,106 +341,125 @@ label.toggle {
   overflow: auto;
   background: var(--paper);
   color: var(--ink);
+  z-index: 5;
 }
 
 .sim-root.is-on {
   display: block;
 }
 
-.sim-site {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 1rem 1.1rem 4rem;
+/* Real homepage hero surface, scaled to the studio viewport */
+.sim-page {
+  min-height: 100%;
+  background: var(--paper);
 }
 
-.sim-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--paper-line);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.sim-root .hanging-nav,
+.sim-root .hero-media,
+.sim-root .value,
+.sim-root .value-inner {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
-.sim-nav nav {
-  display: flex;
-  gap: 0.9rem;
-  font-weight: 500;
-  font-size: 0.85rem;
+.sim-root .hero {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
 }
 
-.sim-hero {
-  margin: 1.4rem 0 1.1rem;
+.sim-root .hero-media {
+  height: clamp(160px, 34vh, 280px);
+  max-height: none;
+  min-height: 140px;
+  opacity: 1;
+  transform: none;
 }
 
-.sim-hero h2 {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
+.sim-root .hero-signature {
+  font-size: clamp(2.4rem, 8vh, 4.8rem);
+  transform: translateY(8%);
 }
 
-.sim-hero p {
+.sim-root .value {
+  min-height: 0;
+  padding-bottom: 0.5rem;
+}
+
+.sim-root .value-inner {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  height: auto;
+}
+
+.sim-root .pillars {
+  gap: 0.45rem;
+}
+
+.sim-root .pillar {
+  font-size: clamp(1rem, 1.8vw + 0.4rem, 1.55rem);
+}
+
+.sim-footnote {
   margin: 0;
-  max-width: 36rem;
-  color: #55565f;
+  padding: 0.55rem 1rem 1rem;
+  color: #777;
+  font-size: 11px;
 }
 
-.sim-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 1.1rem 0;
+/* In-hero walker: normal canvas (no full-window scissor overlay) */
+.sim-root .hero-mascot-lane {
+  position: absolute;
+  left: 33.333%;
+  right: 0;
+  /* Clear Amalfi descenders in the compact preview hero */
+  top: calc(60% + 1.15em);
+  bottom: -0.35rem;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+  padding: 0 clamp(0.75rem, 2vw, 1.75rem);
+  box-sizing: border-box;
 }
 
-.sim-card {
-  border: 1px solid var(--paper-line);
-  border-radius: 12px;
-  padding: 0.9rem;
-  background: #fffefb;
-  min-height: 7.5rem;
+.sim-walker {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 96px;
+  height: 110px;
+  pointer-events: auto;
+  transform-origin: center bottom;
 }
 
-.sim-ledge {
-  height: 14px;
-  margin: 1.4rem 0 0.4rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, rgba(114, 43, 66, 0.35), transparent);
-}
-
-.sim-footer {
-  margin-top: 2rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--paper-line);
-  color: #666;
-  font-size: 0.85rem;
-}
-
-/* Desktop-pet overlay lives under body; page also hosts a local preview layer */
-#pet-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
+#sim-mascot-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
   pointer-events: none;
 }
 
+.sim-hit,
 #pet-hit {
   position: absolute;
-  width: 72px;
-  height: 96px;
+  inset: 0;
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
+  background: transparent;
 }
 
 #pet-hit:active {
   cursor: grabbing;
 }
 
-#pet-canvas {
-  position: absolute;
+#pet-overlay {
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 99999;
   pointer-events: none;
 }
 

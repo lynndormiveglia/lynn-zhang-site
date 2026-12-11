@@ -8,7 +8,7 @@ const { SkeletonHelper } = THREE;
 
 const MODEL_URL = "models/lynn-mascot-preview.glb";
 const MODEL_ALT = "Meshy_AI_Mini_Lynn_Mascot_20261210_animate.glb";
-const STORAGE_KEY = "lynn-mascot-preview-v2";
+const STORAGE_KEY = "lynn-mascot-preview-v3";
 const MAX_PIXEL_RATIO = 1.75;
 
 const CLIP_META = [
@@ -117,12 +117,12 @@ const DEFAULTS = {
   },
   pet: {
     visible: true,
-    x: 72,
-    y: 78,
-    height: 110,
+    x: 42,
+    y: 4,
+    height: 120,
     speed: 40,
     facing: 1,
-    pad: 24,
+    pad: 8,
     ledge: 14,
     sit: 18,
     click: true,
@@ -819,7 +819,7 @@ function initThree() {
   studioRenderer = createRenderer($("#studio-canvas"), true);
   compareRendererA = createRenderer($("#compare-a"), true);
   compareRendererB = createRenderer($("#compare-b"), true);
-  petRenderer = createRenderer($("#pet-canvas"), true);
+  petRenderer = createRenderer($("#sim-mascot-canvas"), true);
 
   studioScene = makeScene();
   compareSceneA = makeScene();
@@ -870,24 +870,29 @@ function resizeAll() {
   compareRendererB.setPixelRatio(pr);
   compareRendererB.setSize(w / 2, h, false);
 
-  const overlay = $("#pet-overlay");
-  const pw = window.innerWidth || 1;
-  const ph = window.innerHeight || 1;
-  petRenderer.setPixelRatio(pr);
-  petRenderer.setSize(pw, ph, false);
+  resizeSimCanvas();
+  syncCameraFromState();
+}
 
-  // Pet camera framed to character height in overlay pixels roughly
-  const petH = state.pet.height;
-  const worldH = 1.8;
-  const viewH = worldH * (ph / petH);
-  const aspect = pw / ph;
+function resizeSimCanvas() {
+  if (!petRenderer) return;
+  const canvas = $("#sim-mascot-canvas");
+  const walker = $("#sim-walker");
+  if (!canvas || !walker) return;
+  const pr = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+  const w = Math.max(1, Math.floor(walker.clientWidth));
+  const h = Math.max(1, Math.floor(walker.clientHeight));
+  petRenderer.setPixelRatio(pr);
+  petRenderer.setSize(w, h, false);
+  const viewH = 1.95;
+  const aspect = w / h;
   petCamera.left = (-viewH * aspect) / 2;
   petCamera.right = (viewH * aspect) / 2;
   petCamera.top = viewH / 2;
   petCamera.bottom = -viewH / 2;
+  petCamera.position.set(0.12 * state.pet.facing, 0.95, 2.6);
+  petCamera.lookAt(0, 0.9, 0);
   petCamera.updateProjectionMatrix();
-
-  syncCameraFromState();
 }
 
 function renderFrame() {
@@ -916,45 +921,28 @@ function renderFrame() {
   }
 
   if (state.mode === "sim" && state.pet.visible) {
-    // Render pet into overlay; position camera relative to character in NDC-ish space via CSS hit box — simpler: render character centered in a small FBO-like region by clearing full overlay transparent and drawing character at hit location using scissor
-    renderPetOverlay();
+    renderSimMascot();
   }
 
   raf = requestAnimationFrame(renderFrame);
 }
 
-function renderPetOverlay() {
-  const overlay = $("#pet-overlay");
-  if (!overlay || overlay.hidden) return;
-  const hit = $("#pet-hit");
-  const rect = hit.getBoundingClientRect();
-  const pr = petRenderer.getPixelRatio();
-  const x = Math.floor(rect.left * pr);
-  const y = Math.floor((window.innerHeight - rect.bottom) * pr);
-  const w = Math.max(1, Math.floor(rect.width * pr));
-  const h = Math.max(1, Math.floor(rect.height * pr));
+function renderSimMascot() {
+  const walker = $("#sim-walker");
+  if (!walker || !petRenderer || !rootPet) return;
+  if (walker.style.display === "none") return;
 
+  resizeSimCanvas();
+  if (rootPet) {
+    const s = Math.abs(rootPet.scale.y);
+    rootPet.scale.x = s * (state.pet.facing >= 0 ? 1 : -1);
+  }
+  petCamera.position.set(0.12 * (state.pet.facing >= 0 ? 1 : -1), 0.95, 2.6);
+  petCamera.lookAt(0, 0.9, 0);
   petRenderer.setClearColor(0x000000, 0);
   petRenderer.clear();
-  petRenderer.setScissorTest(true);
-  petRenderer.setScissor(x, y, w, h);
-  petRenderer.setViewport(x, y, w, h);
-
-  // Frame character in scissor
-  const viewH = 1.95;
-  const aspect = rect.width / Math.max(rect.height, 1);
-  petCamera.left = (-viewH * aspect) / 2;
-  petCamera.right = (viewH * aspect) / 2;
-  petCamera.top = viewH / 2;
-  petCamera.bottom = -viewH / 2;
-  petCamera.position.set(0.15 * state.pet.facing, 0.95, 2.6);
-  petCamera.lookAt(0, 0.9, 0);
-  petCamera.updateProjectionMatrix();
-  if (rootPet) rootPet.scale.x = Math.abs(rootPet.scale.y) * state.pet.facing;
-
   petRenderer.render(petScene, petCamera);
-  petRenderer.setScissorTest(false);
-  updateMarkers(rect);
+  updateMarkers(walker.getBoundingClientRect());
 }
 
 function updateMarkers(hitRect) {
@@ -989,28 +977,53 @@ function updateMarkers(hitRect) {
 }
 
 function placePet() {
-  const hit = $("#pet-hit");
-  const overlay = $("#pet-overlay");
-  const pad = state.pet.pad;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  const walker = $("#sim-walker");
+  const lane = $("#sim-mascot-lane");
+  if (!walker || !lane) return;
+
+  const show = state.mode === "sim" && state.pet.visible;
+  walker.style.display = show ? "block" : "none";
+  if (!show) return;
+
   const height = state.pet.height;
-  const width = height * 0.72;
-  hit.style.width = `${width}px`;
-  hit.style.height = `${height}px`;
-  const x = THREE.MathUtils.clamp(
-    (state.pet.x / 100) * w - width / 2,
+  const width = Math.max(48, height * 0.72);
+  walker.style.width = `${width}px`;
+  walker.style.height = `${height}px`;
+
+  const laneW = lane.clientWidth || 1;
+  const laneH = lane.clientHeight || 1;
+  const pad = Math.min(state.pet.pad, laneW / 4);
+  const maxLeft = Math.max(0, laneW - width - pad);
+  const left = THREE.MathUtils.clamp(
+    (state.pet.x / 100) * (laneW - width),
     pad,
-    w - width - pad
+    maxLeft
   );
-  const y = THREE.MathUtils.clamp(
-    (state.pet.y / 100) * h - height,
-    pad,
-    h - height - pad
+  // Y% lifts the walker from the lane floor (0 = on floor, 100 = top of lane)
+  const lift = THREE.MathUtils.clamp(
+    (state.pet.y / 100) * Math.max(0, laneH - height),
+    0,
+    Math.max(0, laneH - height)
   );
-  hit.style.left = `${x}px`;
-  hit.style.top = `${y}px`;
-  overlay.hidden = !(state.mode === "sim" && state.pet.visible);
+  walker.style.left = `${left}px`;
+  walker.style.bottom = `${lift + state.pet.ledge * 0.15}px`;
+  walker.style.transform = "none";
+}
+
+function lanePointToPetPercent(clientX, clientY) {
+  const lane = $("#sim-mascot-lane");
+  const walker = $("#sim-walker");
+  if (!lane) return null;
+  const lr = lane.getBoundingClientRect();
+  const width = walker ? walker.offsetWidth : state.pet.height * 0.72;
+  const height = walker ? walker.offsetHeight : state.pet.height;
+  const x = ((clientX - lr.left - width / 2) / Math.max(1, lr.width - width)) * 100;
+  const fromBottom = lr.bottom - clientY;
+  const y = (fromBottom / Math.max(1, lr.height - height)) * 100;
+  return {
+    x: THREE.MathUtils.clamp(x, 0, 100),
+    y: THREE.MathUtils.clamp(y, 0, 100),
+  };
 }
 
 function updatePet(dt) {
@@ -1018,32 +1031,27 @@ function updatePet(dt) {
   placePet();
 
   if (petDragging || !petTarget) {
-    // optional cursor track
     if (state.pet.cursor && !petDragging) {
-      petTarget = { x: cursorPos.x, y: cursorPos.y };
+      const p = lanePointToPetPercent(cursorPos.x, cursorPos.y);
+      if (p) petTarget = p;
     } else {
       return;
     }
   }
 
-  const hit = $("#pet-hit");
-  const rect = hit.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.bottom;
-  const dx = petTarget.x - cx;
-  const dy = petTarget.y - cy;
+  const dx = petTarget.x - state.pet.x;
+  const dy = petTarget.y - state.pet.y;
   const dist = Math.hypot(dx, dy);
-  if (dist < 4) {
+  if (dist < 0.6) {
     petTarget = null;
     if (petCurrent && petCurrent.getClip().name !== "Idle_15")
       playPetClip("Idle_15", 0.3);
     return;
   }
-  const step = state.pet.speed * dt;
-  const nx = cx + (dx / dist) * Math.min(step, dist);
-  const ny = cy + (dy / dist) * Math.min(step, dist);
-  state.pet.x = (nx / window.innerWidth) * 100;
-  state.pet.y = (ny / window.innerHeight) * 100;
+  const step = (state.pet.speed / 8) * dt;
+  const t = Math.min(1, step / dist);
+  state.pet.x += dx * t;
+  state.pet.y += dy * t;
   state.pet.facing = dx >= 0 ? 1 : -1;
   $("#pet-x").value = state.pet.x;
   $("#pet-y").value = state.pet.y;
@@ -1070,10 +1078,9 @@ function updateRandomBehavior(dt) {
   // Calm: mostly still
   if (Math.random() > state.sequences.actionFreq * 0.35) return;
   if (Math.random() < state.sequences.moveProb) {
-    const pad = state.pet.pad + 40;
     petTarget = {
-      x: pad + Math.random() * (window.innerWidth - pad * 2),
-      y: pad + Math.random() * (window.innerHeight - pad * 2),
+      x: 8 + Math.random() * 84,
+      y: Math.random() * 18,
     };
   } else {
     const gestures = [
@@ -1113,6 +1120,17 @@ function setMode(mode) {
         : "Website Simulator";
   placePet();
   resizeAll();
+  if (mode === "sim") {
+    // Prefer a walk clip so motion is obvious under the signature
+    const walkName = petActions.has("Walking")
+      ? "Walking"
+      : petActions.has("Red_Carpet_Walk")
+        ? "Red_Carpet_Walk"
+        : null;
+    if (walkName) playPetClip(walkName, 0.15);
+    resizeSimCanvas();
+    setStatus(`Website Simulator · ${MODEL_URL}`);
+  }
   persistSoon();
 }
 
@@ -1356,11 +1374,12 @@ function bindUI() {
     importJSON(text);
   });
 
-  // Pet interaction
+  // Pet interaction — within hero mascot lane
   const hit = $("#pet-hit");
   hit.addEventListener("pointerdown", (e) => {
     if (state.mode !== "sim" || !state.pet.drag) return;
     petDragging = true;
+    petTarget = null;
     hit.setPointerCapture(e.pointerId);
     const r = hit.getBoundingClientRect();
     dragOffset.x = e.clientX - r.left;
@@ -1368,14 +1387,17 @@ function bindUI() {
   });
   hit.addEventListener("pointermove", (e) => {
     if (!petDragging) return;
-    const width = hit.offsetWidth;
-    const height = hit.offsetHeight;
-    const x = e.clientX - dragOffset.x + width / 2;
-    const y = e.clientY - dragOffset.y + height;
-    state.pet.x = (x / window.innerWidth) * 100;
-    state.pet.y = (y / window.innerHeight) * 100;
+    const p = lanePointToPetPercent(
+      e.clientX - dragOffset.x + hit.offsetWidth / 2,
+      e.clientY - dragOffset.y + hit.offsetHeight
+    );
+    if (!p) return;
+    state.pet.x = p.x;
+    state.pet.y = p.y;
     $("#pet-x").value = state.pet.x;
     $("#pet-y").value = state.pet.y;
+    $("#pet-x-val").textContent = state.pet.x.toFixed(0);
+    $("#pet-y-val").textContent = state.pet.y.toFixed(0);
     placePet();
   });
   hit.addEventListener("pointerup", () => {
@@ -1389,11 +1411,13 @@ function bindUI() {
   });
   window.addEventListener("click", (e) => {
     if (state.mode !== "sim" || !state.pet.click) return;
-    if (e.target.closest("#pet-hit")) return;
+    if (e.target.closest("#pet-hit") || e.target.closest(".sim-walker")) return;
     if (e.target.closest(".panel") || e.target.closest(".topbar") || e.target.closest(".timeline"))
       return;
     if (!$("#sim-root").classList.contains("is-on")) return;
-    petTarget = { x: e.clientX, y: e.clientY };
+    if (!e.target.closest("#sim-root")) return;
+    const p = lanePointToPetPercent(e.clientX, e.clientY);
+    if (p) petTarget = p;
   });
 
   window.addEventListener("resize", () => {
