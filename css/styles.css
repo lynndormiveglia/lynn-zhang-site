@@ -1980,11 +1980,19 @@ a {
     font-size: 0.78rem;
   }
 
-  /* Phone: narrower portrait so signature + mascot have a clear lane */
+  /*
+    Phone: keep the portrait inside hero-media (no overhang into .value).
+    Value lines must sit fully below portrait + mascot.
+  */
+  .hero-media {
+    overflow: hidden;
+  }
+
   .hero-portrait {
-    bottom: -36%;
+    bottom: 0;
     max-width: min(46%, 11.5rem);
-    height: 96%;
+    height: 100%;
+    z-index: 3;
   }
 
   /* Phone: signature clear of portrait, full name visible (no clip) */
@@ -3571,18 +3579,40 @@ html:has(body.page-blog-post--dual) {
 
   /* Do not re-expand inline nav here — it clips “contact” at ~390px */
 
+  /*
+    Phone hero: size to content so Selected Work can appear under the value
+    band — no huge empty paper under Consumer Insights.
+  */
+  .hero {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .hero-media {
+    flex: 0 0 auto;
+    overflow: hidden;
+  }
+
   /* Compact phone vertical rhythm — readable, less empty air */
+  .value {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+  }
+
   .value-inner {
     height: auto; /* don't stretch grid rows across leftover hero space */
     align-content: start;
     align-items: start;
     gap: 0.55rem;
-    padding-top: 0.7rem;
-    padding-bottom: 0.85rem;
+    /* Small gap under media; mascot may peek slightly — text stays clear */
+    padding-top: 0.65rem;
+    padding-bottom: 0.45rem;
   }
 
-  .value {
-    justify-content: flex-start;
+  .focus-lines {
+    margin-bottom: 0;
   }
 
   .divider {
@@ -3594,16 +3624,16 @@ html:has(body.page-blog-post--dual) {
   }
 
   .selected-work-inner {
-    --work-head-gap: 0.75rem;
+    --work-head-gap: 0.55rem;
     --work-gutter: 0.85rem;
     --work-row-gap: 0.85rem;
-    gap: 0.75rem;
-    padding-top: 2.75rem;
+    gap: 0.55rem;
+    padding-top: 1.15rem;
     padding-bottom: 1rem;
   }
 
   .work-layout {
-    margin-top: 0.65rem;
+    margin-top: 0.45rem;
     row-gap: 0.85rem;
   }
 

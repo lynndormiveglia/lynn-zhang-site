@@ -24,17 +24,18 @@ const CONFIG = {
    * Horizontal slide locked at 48.6 px/s. Red_Carpet_Walk playback locked at 1.526.
    * Loop: start on the right facing left (R→L), then face right (L→R), repeat.
    *
-   * Phone (≤560px): multiply BOTH slide + playback by phoneSpeedFactor so feet
-   * still match, then further scale slide by (pathDist / desktopPathRefPx) so a
-   * crossing takes a similar wall-clock time as desktop (factor still applied).
+   * Phone (≤560px): phoneSpeedFactor scales BOTH playback and slide together.
+   * Slide is further matched to on-screen stride: desktop 48.6 px/s at walker
+   * width desktopWalkerRefPx implies a stride length; at phone walker width the
+   * slide is walkSpeedPx * phoneSpeedFactor * (walkerW / desktopWalkerRefPx).
    */
   walkSpeedPx: 48.6,
-  stridePx: 95, // unused; slide stays at walkSpeedPx
-  walkPlaybackSpeed: 1.526, // locked; do not retune with slide
+  stridePx: 95, // legacy; phone slide uses measured walker scale instead
+  walkPlaybackSpeed: 1.526, // locked on desktop; phone = this × phoneSpeedFactor
   /** Tunable phone-only multiplier for slide + Red_Carpet_Walk playback. */
   phoneSpeedFactor: 0.6,
-  /** Desktop signature path width (px) used to scale phone px/s. Updated live. */
-  desktopPathRefPx: 920,
+  /** Desktop walker CSS width (px). Updated live on desktop; scales phone stride. */
+  desktopWalkerRefPx: 166.4,
   idleHoldSec: 0,
 
   accelSec: 0,
@@ -341,8 +342,12 @@ async function boot() {
   }
 
   function recalcPath() {
-    const halfW = Math.max(1, walker.getBoundingClientRect().width / 2);
-    const margin = CONFIG.edgeMarginPx;
+    const walkerW = Math.max(1, walker.getBoundingClientRect().width);
+    const halfW = walkerW / 2;
+    const phone = isPhoneViewport();
+    // Phone: use full signature width for the center path (figure may overhang ends).
+    // Desktop: keep inset margins so she stays inside the signature box.
+    const margin = phone ? 2 : CONFIG.edgeMarginPx;
     const saved = screenX;
 
     screenX = 0;
@@ -354,11 +359,20 @@ async function boot() {
     let rightCenter = window.innerWidth - margin - halfW;
     if (signature) {
       const sig = signature.getBoundingClientRect();
-      leftCenter = sig.left + margin + halfW;
-      rightCenter = sig.right - margin - halfW;
+      if (phone) {
+        // Center travels the full signature span (~sig width), not sig − 2×halfW.
+        leftCenter = sig.left;
+        rightCenter = sig.right;
+      } else {
+        leftCenter = sig.left + margin + halfW;
+        rightCenter = sig.right - margin - halfW;
+      }
     }
-    leftCenter = Math.max(leftCenter, margin + halfW);
-    rightCenter = Math.min(rightCenter, window.innerWidth - margin - halfW);
+    leftCenter = Math.max(leftCenter, halfW * (phone ? 0.35 : 1) + (phone ? 0 : margin));
+    rightCenter = Math.min(
+      rightCenter,
+      window.innerWidth - halfW * (phone ? 0.35 : 1) - (phone ? 0 : margin)
+    );
     if (rightCenter < leftCenter + 48) {
       const mid = (leftCenter + rightCenter) / 2;
       leftCenter = mid - 24;
@@ -369,6 +383,10 @@ async function boot() {
     pathMax = rightCenter - baseCenter;
     CONFIG.minXPx = pathMin;
     CONFIG.maxXPx = pathMax;
+
+    if (!phone) {
+      CONFIG.desktopWalkerRefPx = walkerW;
+    }
 
     screenX = THREE.MathUtils.clamp(saved, pathMin, pathMax);
     applyScreenX();
@@ -393,18 +411,19 @@ async function boot() {
 
   function syncLegCruise() {
     const pathDist = Math.max(1, pathMax - pathMin);
-    if (!isPhoneViewport()) {
-      CONFIG.desktopPathRefPx = pathDist;
-    }
+    const phone = isPhoneViewport();
+    const phoneFactor = phone ? CONFIG.phoneSpeedFactor : 1;
 
-    const phoneFactor = isPhoneViewport() ? CONFIG.phoneSpeedFactor : 1;
-    // Phone: scale px/s to signature width so crossing time ≈ desktop / factor
-    const widthScale = isPhoneViewport()
-      ? pathDist / Math.max(1, CONFIG.desktopPathRefPx)
+    // Match on-screen stride: desktop 48.6 px/s at desktopWalkerRefPx.
+    // Phone walker is smaller → scale slide by walkerW / desktopWalkerRefPx so
+    // feet don't skate when playback is phoneSpeedFactor × desktop.
+    const walkerW = Math.max(1, walker.getBoundingClientRect().width);
+    const strideScale = phone
+      ? walkerW / Math.max(1, CONFIG.desktopWalkerRefPx)
       : 1;
 
     walkPlayback = CONFIG.walkPlaybackSpeed * phoneFactor;
-    cruiseSpeedPx = CONFIG.walkSpeedPx * phoneFactor * widthScale;
+    cruiseSpeedPx = CONFIG.walkSpeedPx * phoneFactor * strideScale;
 
     const loopDurSec = walkClipDuration / Math.max(0.01, walkPlayback);
     const nominal =
