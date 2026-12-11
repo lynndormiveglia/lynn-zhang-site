@@ -85,12 +85,12 @@ body:not(.page-about) .about-mascot.site-footer-mascot {
   position: absolute;
   left: auto;
   /*
-    Above © 2026: +5vh then +3vh more.
+    Above © 2026: net +3vh (was +8vh; lowered 5vh).
     Shift right toward the viewport edge by up to 3vw; cap so she stays on-screen
     (desktop 3vw would clip — max(~1.75rem) keeps ~0.5rem from the edge).
   */
   right: max(-3vw, -1.75rem);
-  bottom: calc(100% + 0.12rem + 8vh);
+  bottom: calc(100% + 0.12rem + 3vh);
   z-index: 5;
   /* Same 0.85× size as about.html corner companion */
   width: 8.075rem;
@@ -110,7 +110,7 @@ body:not(.page-about) .about-mascot.site-footer-mascot {
     height: 6.109375rem;
     /* Phone: full 3vw fits; keep the same right formula */
     right: max(-3vw, -1.75rem);
-    bottom: calc(100% + 0.08rem + 8vh);
+    bottom: calc(100% + 0.08rem + 3vh);
   }
 
   .page-about .about-mascot {
