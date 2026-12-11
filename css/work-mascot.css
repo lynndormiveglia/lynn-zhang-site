@@ -3,7 +3,7 @@
 .work-mascot {
   position: fixed;
   right: clamp(0.35rem, 1.2vw, 0.85rem);
-  bottom: 0;
+  bottom: 1.5rem; /* 24px — raised from floor so she clears the page edge */
   z-index: 35;
   width: 9.5rem; /* 152px — same as about.html */
   height: 12rem; /* 192px */
@@ -66,7 +66,7 @@
     width: 5.625rem; /* 90px */
     height: 7.1875rem; /* 115px */
     right: 0.25rem;
-    bottom: 0;
+    bottom: 0.875rem; /* 14px */
   }
 }
 
