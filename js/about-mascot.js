@@ -1,7 +1,7 @@
 /**
- * About Mini Lynn — fixed bottom-right companion (idle loop + click bow).
- * Pointer-events only on her hit target; never blocks page links/scroll/text.
- * Does not touch the homepage hero walk.
+ * About Mini Lynn — fixed companion.
+ * Idle rotates Idle_3 ↔ Idle_15; hover = Curious_Look_Around once;
+ * click = Gentlemans_Bow (wins over look). Does not touch the hero walk.
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -9,14 +9,25 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 const CONFIG = {
   modelUrl: "models/lynn-mascot-walk.glb",
   clips: {
-    idle: "Idle_3", // calmer subtle idle (vs Idle_15)
+    idleA: "Idle_3",
+    idleB: "Idle_15",
+    look: "Curious_Look_Around",
     bow: "Gentlemans_Bow",
-    allowed: ["Idle_3", "Idle_15", "Gentlemans_Bow"],
+    allowed: [
+      "Idle_3",
+      "Idle_15",
+      "Curious_Look_Around",
+      "Gentlemans_Bow",
+    ],
   },
-  // Face the viewer (model forward is −Z; camera sits on +Z)
   faceViewerYawDeg: 0,
   idlePlayback: 1,
+  lookPlayback: 1,
   bowPlayback: 1,
+  idleCrossfade: 0.35,
+  /** Switch idles after a full loop, clamped into this window (sec). */
+  idleSwitchMinSec: 6,
+  idleSwitchMaxSec: 10,
   flatShading: true,
   roughness: 1,
   metalness: 0,
@@ -38,6 +49,8 @@ if (!host || !canvas || !hit) {
 
 async function boot() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    .matches;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)")
     .matches;
 
   const renderer = new THREE.WebGLRenderer({
@@ -75,8 +88,26 @@ async function boot() {
   const actions = new Map();
   let currentName = "";
   let currentAction = null;
-  let bowBusy = false;
+  let phase = "idle"; // idle | look | bow
+  let idleIndex = 0; // 0 = Idle_3, 1 = Idle_15
+  let idleStartedAt = 0;
+  let idleSwitchAt = 0;
+  let hoverLookPlayed = false;
+  let returnTimer = 0;
   let visible = true;
+
+  function idleName() {
+    return idleIndex === 0 ? CONFIG.clips.idleA : CONFIG.clips.idleB;
+  }
+
+  function nextIdleSwitchDelay(clipDur) {
+    const loopSec = clipDur / Math.max(0.01, CONFIG.idlePlayback);
+    return THREE.MathUtils.clamp(
+      loopSec,
+      CONFIG.idleSwitchMinSec,
+      CONFIG.idleSwitchMaxSec
+    );
+  }
 
   function resize() {
     const w = Math.max(1, canvas.clientWidth);
@@ -91,7 +122,10 @@ async function boot() {
     _box.getSize(_size);
     _box.getCenter(_center);
     const viewH = Math.max(_size.y * CONFIG.cameraPad, 0.4);
-    const aspect = Math.max(0.01, canvas.clientWidth / Math.max(1, canvas.clientHeight));
+    const aspect = Math.max(
+      0.01,
+      canvas.clientWidth / Math.max(1, canvas.clientHeight)
+    );
     const viewW = viewH * aspect;
     camera.left = -viewW / 2;
     camera.right = viewW / 2;
@@ -180,29 +214,69 @@ async function boot() {
     return next;
   }
 
-  function startIdle() {
-    bowBusy = false;
-    playClip(CONFIG.clips.idle, 0.2, CONFIG.idlePlayback, false);
+  function clearReturnTimer() {
+    if (returnTimer) {
+      window.clearTimeout(returnTimer);
+      returnTimer = 0;
+    }
+  }
+
+  function armIdleSwitch() {
+    const act = getAction(idleName());
+    const dur = act ? act.getClip().duration : 8;
+    idleStartedAt = performance.now();
+    idleSwitchAt = idleStartedAt + nextIdleSwitchDelay(dur) * 1000;
+  }
+
+  function startIdle(crossfade) {
+    phase = "idle";
+    clearReturnTimer();
+    const fade =
+      crossfade == null ? CONFIG.idleCrossfade : crossfade;
+    playClip(idleName(), fade, CONFIG.idlePlayback, false);
+    armIdleSwitch();
+  }
+
+  function flipIdle() {
+    if (phase !== "idle" || reduceMotion) return;
+    idleIndex = idleIndex === 0 ? 1 : 0;
+    startIdle(CONFIG.idleCrossfade);
+  }
+
+  function playLook() {
+    if (reduceMotion || phase === "bow" || phase === "look") return;
+    if (hoverLookPlayed) return;
+    const look = getAction(CONFIG.clips.look);
+    if (!look) return;
+    hoverLookPlayed = true;
+    phase = "look";
+    clearReturnTimer();
+    playClip(CONFIG.clips.look, 0.2, CONFIG.lookPlayback, true);
+    const dur =
+      look.getClip().duration / Math.max(0.01, CONFIG.lookPlayback);
+    returnTimer = window.setTimeout(() => {
+      returnTimer = 0;
+      if (phase === "look") startIdle(0.25);
+    }, Math.ceil(dur * 1000) + 80);
   }
 
   function playBow() {
-    if (bowBusy || reduceMotion) return;
+    if (reduceMotion) return;
     const bow = getAction(CONFIG.clips.bow);
     if (!bow) return;
-    bowBusy = true;
+    // Bow wins over look-around
+    phase = "bow";
+    clearReturnTimer();
     playClip(CONFIG.clips.bow, 0.15, CONFIG.bowPlayback, true);
     const dur =
       bow.getClip().duration / Math.max(0.01, CONFIG.bowPlayback);
-    // Mixer "finished" can miss after crossfade; schedule idle return by duration
-    window.setTimeout(() => {
-      if (currentName === CONFIG.clips.bow) startIdle();
-      else bowBusy = false;
+    returnTimer = window.setTimeout(() => {
+      returnTimer = 0;
+      if (phase === "bow") startIdle(0.25);
     }, Math.ceil(dur * 1000) + 80);
   }
 
   function updateVisibility() {
-    // Homepage: only show while the About snap panel is on screen.
-    // Dedicated about.html: always show.
     const aboutPanel = document.querySelector("section.about");
     const wasVisible = visible;
     if (!aboutPanel) {
@@ -218,7 +292,6 @@ async function boot() {
     visible = onscreen;
     host.hidden = !onscreen;
     host.setAttribute("aria-hidden", onscreen ? "false" : "true");
-    // Canvas is 0×0 while [hidden]; resize once she becomes visible
     if (onscreen && !wasVisible) requestAnimationFrame(resize);
   }
 
@@ -233,33 +306,32 @@ async function boot() {
 
     mixer = new THREE.AnimationMixer(root);
     for (const clip of gltf.animations || []) {
-      if (
-        clip.name === CONFIG.clips.idle ||
-        clip.name === CONFIG.clips.bow ||
-        CONFIG.clips.allowed.includes(clip.name)
-      ) {
+      if (CONFIG.clips.allowed.includes(clip.name)) {
         actions.set(clip.name, mixer.clipAction(clip));
       }
     }
 
-    if (!actions.has(CONFIG.clips.idle)) {
-      throw new Error(`Missing idle clip ${CONFIG.clips.idle}`);
-    }
-    if (!actions.has(CONFIG.clips.bow)) {
-      throw new Error(`Missing bow clip ${CONFIG.clips.bow}`);
+    for (const need of [
+      CONFIG.clips.idleA,
+      CONFIG.clips.idleB,
+      CONFIG.clips.look,
+      CONFIG.clips.bow,
+    ]) {
+      if (!actions.has(need)) throw new Error(`Missing clip ${need}`);
     }
 
     if (reduceMotion) {
-      const idle = getAction(CONFIG.clips.idle);
+      const idle = getAction(CONFIG.clips.idleA);
       if (idle) {
         idle.reset();
         idle.timeScale = 0;
         idle.play();
         currentAction = idle;
-        currentName = CONFIG.clips.idle;
+        currentName = CONFIG.clips.idleA;
+        phase = "idle";
       }
     } else {
-      startIdle();
+      startIdle(0);
     }
 
     resize();
@@ -282,9 +354,17 @@ async function boot() {
     }
   });
 
+  if (canHover && !reduceMotion) {
+    hit.addEventListener("pointerenter", () => {
+      playLook();
+    });
+    hit.addEventListener("pointerleave", () => {
+      hoverLookPlayed = false;
+    });
+  }
+
   window.addEventListener("resize", resize, { passive: true });
   window.addEventListener("scroll", updateVisibility, { passive: true });
-  // Snap panels may use programmatic scroll
   document.addEventListener("scroll", updateVisibility, {
     passive: true,
     capture: true,
@@ -293,8 +373,14 @@ async function boot() {
   const clock = new THREE.Clock();
   function frame() {
     const dt = Math.min(0.05, clock.getDelta());
-    if (mixer && visible && !reduceMotion) mixer.update(dt);
-    else if (mixer && visible && reduceMotion) mixer.update(0);
+    if (mixer && visible && !reduceMotion) {
+      mixer.update(dt);
+      if (phase === "idle" && performance.now() >= idleSwitchAt) {
+        flipIdle();
+      }
+    } else if (mixer && visible && reduceMotion) {
+      mixer.update(0);
+    }
     if (visible) renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -304,6 +390,9 @@ async function boot() {
     get playing() {
       return currentName;
     },
+    get phase() {
+      return phase;
+    },
     get status() {
       return root && mixer ? "Playing" : "Loading";
     },
@@ -312,5 +401,6 @@ async function boot() {
     },
     config: CONFIG,
     bow: playBow,
+    look: playLook,
   };
 }

@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Work — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2235" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2240" />
+  <link rel="stylesheet" href="css/work-mascot.css?v=20261210-2240" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body class="page-work">
   <header class="hanging-nav" data-reveal="nav">
@@ -142,6 +151,26 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2235" defer></script>
+  <aside
+    class="work-mascot"
+    id="work-mascot"
+    aria-label="Mini Lynn"
+  >
+    <button
+      type="button"
+      class="work-mascot-hit"
+      id="work-mascot-hit"
+      aria-label="Mini Lynn"
+    >
+      <canvas
+        class="work-mascot-canvas"
+        id="work-mascot-canvas"
+        aria-hidden="true"
+      ></canvas>
+    </button>
+  </aside>
+
+  <script src="js/main.js?v=20261210-2240" defer></script>
+  <script type="module" src="js/work-mascot.js?v=20261210-2240"></script>
 </body>
 </html>
