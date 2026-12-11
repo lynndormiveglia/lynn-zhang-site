@@ -421,6 +421,23 @@ async function boot() {
     get phase() {
       return phase;
     },
+    get walkYaw() {
+      return CONFIG.walkYawDeg;
+    },
+    get idleYaw() {
+      return CONFIG.idleYawDeg;
+    },
+    get faceLeft() {
+      return !!CONFIG.faceLeft;
+    },
+    get scaleX() {
+      return root ? root.scale.x : null;
+    },
+    get status() {
+      return root && mixer ? "Playing" : "Loading";
+    },
     config: CONFIG,
   };
+  // Alias used by earlier screenshot harnesses
+  window.__heroMascotStatus = window.__heroMascot;
 }
