@@ -1215,11 +1215,16 @@ a {
   margin: 0 0 1.1rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2rem, 4.25vw, 3.55rem);
+  /* Cap so “Strategic by choice.” stays one line in the ~467px desktop copy column */
+  font-size: clamp(2rem, 4vw, 3.25rem);
   letter-spacing: -0.045em;
   line-height: 1.08;
   color: var(--ink);
-  text-wrap: balance;
+}
+
+.about-page-hero-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .about-page-intro {
@@ -1492,8 +1497,20 @@ a {
     padding-bottom: 1.5rem;
   }
 
+  .about-page-hero h1 {
+    font-size: clamp(1.55rem, 7.5vw, 2rem);
+  }
+
   .about-page-hero-image {
     max-width: 31rem;
+  }
+
+  /* Very narrow phones: allow wrap, keep no single-word widow via nbsp in HTML */
+  @media (max-width: 340px) {
+    .about-page-hero-line {
+      white-space: normal;
+      text-wrap: pretty;
+    }
   }
 
   .about-page-timeline {
