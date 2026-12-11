@@ -1981,25 +1981,22 @@ a {
   }
 
   /*
-    Phone: keep the portrait inside hero-media (no overhang into .value).
-    Value lines must sit fully below portrait + mascot.
+    Phone portrait: clear the fixed nav (whole head visible), stay inside
+    the media box so value lines stay below with no overlap.
   */
-  .hero-media {
-    overflow: hidden;
-  }
-
   .hero-portrait {
     bottom: 0;
-    max-width: min(46%, 11.5rem);
-    height: 100%;
-    z-index: 3;
+    max-width: min(40%, 9.75rem);
+    height: 82%;
+    z-index: 5;
+    object-position: left bottom;
   }
 
   /* Phone: signature clear of portrait, full name visible (no clip) */
   .hero-signature {
     left: 50%;
     right: 0.5rem;
-    top: 78%;
+    top: 58%;
     bottom: auto;
     height: auto;
     z-index: 6;
@@ -3582,17 +3579,19 @@ html:has(body.page-blog-post--dual) {
   /*
     Phone hero: size to content so Selected Work can appear under the value
     band — no huge empty paper under Consumer Insights.
+    padding-top clears the fixed nav so the portrait head isn't covered.
   */
   .hero {
     height: auto;
     min-height: 0;
     max-height: none;
-    overflow: hidden;
+    overflow: visible;
+    padding-top: 3.5rem; /* ≈ hanging-nav height + hair clearance */
   }
 
   .hero-media {
     flex: 0 0 auto;
-    overflow: hidden;
+    overflow: visible; /* mascot may sit under the signature / peek slightly */
   }
 
   /* Compact phone vertical rhythm — readable, less empty air */
@@ -3606,8 +3605,8 @@ html:has(body.page-blog-post--dual) {
     align-content: start;
     align-items: start;
     gap: 0.55rem;
-    /* Small gap under media; mascot may peek slightly — text stays clear */
-    padding-top: 0.65rem;
+    /* Clear Mini Lynn if she hangs under the signature into .value */
+    padding-top: clamp(2.75rem, 12vw, 3.5rem);
     padding-bottom: 0.45rem;
   }
 

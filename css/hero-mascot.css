@@ -51,26 +51,24 @@
 }
 
 @media (max-width: 560px) {
-  /* Override desktop overflow:visible — clip portrait/mascot to media on phone */
-  .hero,
-  .hero-media {
-    overflow: hidden;
-  }
-
-  /* Phone media clips overflow — keep the walk lane inside the media box */
+  /*
+    Phone: sit under / partly in front of the signature (like desktop on the
+    descending strokes), not up beside the “g”.
+  */
   .hero-mascot-lane {
     left: 50%;
     right: 0.25rem;
-    top: auto;
-    bottom: 0;
-    height: clamp(4.4rem, 18vw, 5.6rem);
+    /* Under / in front of the signature strokes (not up beside the “g”) */
+    top: calc(58% + 1.35em);
+    bottom: auto;
+    height: clamp(5rem, 22vw, 6.2rem);
     z-index: 7;
     padding: 0 0.2rem;
     font-size: clamp(1.1rem, 5.5vw, 1.6rem);
   }
 
   .hero-mascot-walker {
-    left: 55%;
+    left: 52%;
     width: clamp(3.4rem, 20vw, 4.6rem);
     height: 100%;
   }
