@@ -26,7 +26,8 @@ const CONFIG = {
     punch: "Punch_Pose",
     allowed: ["Idle_3", "Curious_Look_Around", "Punch_Pose"],
   },
-  faceViewerYawDeg: 0, // same facing as About
+  // Resting pose: 45° CCW around Y (from above). Hover/punch return to this yaw.
+  faceViewerYawDeg: 45,
   idlePlayback: 1,
   lookPlayback: 1,
   punchPlayback: 1,
