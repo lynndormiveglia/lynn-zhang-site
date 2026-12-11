@@ -3405,6 +3405,18 @@ html:has(body.page-blog-post--dual) {
   outline-offset: 3px;
 }
 
+/* Next project with no case page yet — visible name, not interactive */
+.case-study-footer-next--muted {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.05vw, 0.95rem);
+  color: rgba(10, 10, 10, 0.38);
+  letter-spacing: -0.01em;
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+}
+
 @media (max-width: 740px) {
   .case-study-hero-grid,
   .case-study-challenge-grid,
