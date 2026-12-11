@@ -32,23 +32,23 @@ const CONFIG = {
   edgeMarginPx: 14,
 
   /**
-   * Horizontal cruise is derived from measured foot travel so the planted foot
-   * stays put. Believable feet beat a fixed px/s.
+   * Target cruise ≈ prior 13.5 + 20%. Playback is nudged from stride so feet
+   * stay planted (fewer cycles per trip at the higher speed).
    */
-  walkSpeedPx: 14, // seeded; overwritten by stride calibration
+  walkSpeedPx: 16.2,
   stridePx: 95, // measured foot-travel × pxPerUnit for Red_Carpet_Walk
-  walkPlaybackSpeed: 0.85,
-  turnPlaybackSpeed: 0.5, // ~2–2.5s per Idle_Turn_*
+  walkPlaybackSpeed: 0.85, // seed; calibrateStride nudges with speed
+  turnPlaybackSpeed: 0.5, // Idle_Turn_* unchanged
   idleSpeed: 1.0,
 
-  idleHoldSec: 2.5, // 2–3s breathing only at each end
+  idleHoldSec: 0, // no idle between walks
 
-  accelSec: 0.4,
-  decelSec: 0.55,
+  accelSec: 0.35,
+  decelSec: 0.45,
   leftoverYawSec: 0.2, // footstep-sync only; never during turn clip
-  crossfadeToWalk: 0.4,
-  crossfadeToIdle: 0.5,
-  crossfadeToTurn: 0.35,
+  crossfadeToWalk: 0.3, // 0.25–0.35s turn → walk
+  crossfadeToIdle: 0.4, // off-screen pause only
+  crossfadeToTurn: 0.3,
 
   // Slightly more side-on to reduce slide; still some face visible
   walkYawRightDeg: 70,
@@ -137,6 +137,8 @@ async function boot() {
   let cruiseSpeedPx = CONFIG.walkSpeedPx;
   let walkPlayback = CONFIG.walkPlaybackSpeed;
   let arriving = false;
+  let pausedOffscreen = false;
+  let resumePhase = "walk";
 
   function resize() {
     const w = Math.max(1, canvas.clientWidth);
@@ -232,7 +234,11 @@ async function boot() {
     return actions.get(name) || null;
   }
 
-  function playClip(name, fade, speed, loopOnce) {
+  /**
+   * @param {number} [startTime] - optional clip time (sec); avoids restarting at 0
+   *   when blending out of a turn into a matching foot/hip pose.
+   */
+  function playClip(name, fade, speed, loopOnce, startTime) {
     const next = getAction(name);
     if (!next) {
       console.warn("[hero-mascot] missing clip", name);
@@ -242,7 +248,8 @@ async function boot() {
       currentAction === next &&
       next.isRunning() &&
       !next.paused &&
-      currentName === name
+      currentName === name &&
+      startTime == null
     ) {
       next.timeScale = speed;
       return next;
@@ -257,9 +264,16 @@ async function boot() {
     );
     next.clampWhenFinished = !!loopOnce;
 
+    const dur = next.getClip().duration;
+    const t0 =
+      startTime != null
+        ? ((startTime % dur) + dur) % dur
+        : 0;
+
     if (currentAction && currentAction !== next && fade > 0) {
       currentAction.enabled = true;
       next.reset();
+      next.time = t0;
       next.setEffectiveWeight(1);
       next.play();
       currentAction.crossFadeTo(next, fade, false);
@@ -268,6 +282,7 @@ async function boot() {
         currentAction.fadeOut(fade || 0.01);
       }
       next.reset();
+      next.time = t0;
       next.play();
     }
 
@@ -371,15 +386,22 @@ async function boot() {
     applyScreenX();
   }
 
-  /** Match screen cruise to stride × playback so planted feet stay put. */
+  /**
+   * Raise cruise ~20% from the prior ~13.5 px/s, then nudge playback so one
+   * stride cycle covers stridePx at that speed (fewer cycles per trip).
+   */
   function calibrateStride() {
     const walk = getAction(CONFIG.clips.walk);
     walkClipDuration = walk ? Math.max(0.01, walk.getClip().duration) : 1;
-    walkPlayback = CONFIG.walkPlaybackSpeed;
-    const cycleSec = walkClipDuration / walkPlayback;
     const stride = CONFIG.stridePx > 0 ? CONFIG.stridePx : 95;
-    cruiseSpeedPx = stride / cycleSec;
-    CONFIG.walkSpeedPx = cruiseSpeedPx;
+    cruiseSpeedPx = Math.max(1, CONFIG.walkSpeedPx);
+    const idealCycleSec = stride / cruiseSpeedPx;
+    const idealPlayback = walkClipDuration / Math.max(0.01, idealCycleSec);
+    walkPlayback = THREE.MathUtils.clamp(
+      idealPlayback,
+      Math.max(0.7, CONFIG.walkPlaybackSpeed - 0.05),
+      Math.min(1.15, CONFIG.walkPlaybackSpeed + 0.25)
+    );
   }
 
   function nearFootPlant(walk) {
@@ -413,16 +435,15 @@ async function boot() {
   function beginSequence() {
     recalcPath();
     calibrateStride();
-    screenX = pathMax;
-    travelDir = -1;
+    screenX = pathMin; // start at signature left
+    travelDir = 1; // walk right → turn → walk left → turn → …
     arriving = false;
     yawLocked = false;
+    pausedOffscreen = false;
     applyScreenX();
-    // Face the first travel direction; idle is breathing only (no viewer spin)
     setYawImmediate(travelYawForDir(travelDir));
-    playClip(CONFIG.clips.idle, 0, CONFIG.idleSpeed, false);
-    phase = "idle";
-    phaseAge = 0;
+    // Continuous patrol: no idle between legs — start walking immediately
+    startWalk(false);
   }
 
   function startTurnTowardDestination() {
@@ -463,29 +484,33 @@ async function boot() {
     const target = travelYawForDir(travelDir);
     const leftover = shortestDeltaDeg(ended, target);
     if (Math.abs(leftover) > 2) {
-      // Footstep-sync leftover only — short, no spin
       blendYaw(target, CONFIG.leftoverYawSec);
     } else {
       setYawImmediate(target);
     }
-    startWalk();
+    // Start moving as the turn finishes — blend into walk from a plant frame
+    startWalk(/* fromTurn */ true);
   }
 
-  function startWalk() {
+  function startWalk(fromTurn) {
     arriving = false;
     calibrateStride();
-    // Facing already set from turn end / leftover; ensure travel match
     if (!yawLocked) {
       const target = travelYawForDir(travelDir);
       if (Math.abs(shortestDeltaDeg(currentYawDeg(), target)) > 1) {
         blendYaw(target, CONFIG.leftoverYawSec);
       }
     }
+    // Match foot/hip: enter walk on a plant pose, not clip frame 0
+    const walk = getAction(CONFIG.clips.walk);
+    const dur = walk ? walk.getClip().duration : 1;
+    const plantT = dur * 0.12;
     playClip(
       CONFIG.clips.walk,
-      CONFIG.crossfadeToWalk,
+      fromTurn ? CONFIG.crossfadeToWalk : 0.2,
       walkPlayback,
-      false
+      false,
+      plantT
     );
     phase = "walk";
     phaseAge = 0;
@@ -496,21 +521,41 @@ async function boot() {
     arriving = true;
   }
 
+  /** Arrive at endpoint → reverse → turn immediately (no idle between walks). */
   function finishArrive() {
     const target = travelDir < 0 ? pathMin : pathMax;
     screenX = target;
     applyScreenX();
     arriving = false;
-    // Idle breathing only — keep current travel facing (no viewer turn)
+    travelDir *= -1;
+    startTurnTowardDestination();
+  }
+
+  function pauseOffscreen() {
+    if (pausedOffscreen || reduceMotion) return;
+    pausedOffscreen = true;
+    resumePhase = phase === "turn" ? "turn" : "walk";
+    yawLocked = false;
+    // Ease into idle without resetting position
     playClip(
       CONFIG.clips.idle,
       CONFIG.crossfadeToIdle,
       CONFIG.idleSpeed,
       false
     );
-    travelDir *= -1;
-    phase = "idle";
+    phase = "paused";
     phaseAge = 0;
+  }
+
+  function resumeOnscreen() {
+    if (!pausedOffscreen) return;
+    pausedOffscreen = false;
+    // Resume cycle in place — turn toward current travel, then walk
+    if (resumePhase === "turn" || phase === "paused") {
+      startTurnTowardDestination();
+    } else {
+      startWalk(false);
+    }
   }
 
   function updateSequence(dt) {
@@ -522,17 +567,14 @@ async function boot() {
       return;
     }
 
+    if (pausedOffscreen || phase === "paused") {
+      applyScreenX();
+      return;
+    }
+
     phaseAge += dt;
 
-    if (phase === "idle") {
-      // No walk clip while stopped; no facing changes
-      if (currentName !== CONFIG.clips.idle) {
-        playClip(CONFIG.clips.idle, 0.2, CONFIG.idleSpeed, false);
-      }
-      if (phaseAge >= CONFIG.idleHoldSec) {
-        startTurnTowardDestination();
-      }
-    } else if (phase === "turn") {
+    if (phase === "turn") {
       const turn = pendingTurnClip ? getAction(pendingTurnClip) : null;
       const dur = turn
         ? turn.getClip().duration / CONFIG.turnPlaybackSpeed
@@ -551,6 +593,7 @@ async function boot() {
       if (remaining < stopDist) beginArrive();
 
       let speedScale = 1;
+      // Ease in as the turn finishes / walk begins
       if (!arriving && phaseAge < CONFIG.accelSec) {
         speedScale = smoothstep(phaseAge / CONFIG.accelSec);
       }
@@ -566,26 +609,21 @@ async function boot() {
         screenX = THREE.MathUtils.clamp(screenX, pathMin, pathMax);
         applyScreenX();
       } else {
-        // Prefer easing stop on a foot contact
         const walk = getAction(CONFIG.clips.walk);
-        if (nearFootPlant(walk) || phaseAge > 0.05) {
+        if (nearFootPlant(walk) || arriving) {
           finishArrive();
         } else {
-          // Hold last pixel until plant — do not keep scrubbing walk in place
           screenX = target;
           applyScreenX();
-          playClip(
-            CONFIG.clips.idle,
-            CONFIG.crossfadeToIdle,
-            CONFIG.idleSpeed,
-            false
-          );
+          // Hold on plant then turn — do not idle between walks
           phase = "plant-wait";
           phaseAge = 0;
         }
       }
     } else if (phase === "plant-wait") {
-      if (phaseAge > 0.2) finishArrive();
+      if (phaseAge > 0.12 || nearFootPlant(getAction(CONFIG.clips.walk))) {
+        finishArrive();
+      }
     }
   }
 
@@ -655,6 +693,27 @@ async function boot() {
     if (hidden) clock.getDelta();
   });
   window.addEventListener("resize", resize);
+
+  // Stop patrol while the hero is off screen; resume in place when visible
+  const heroEl =
+    document.querySelector(".hero") ||
+    document.querySelector(".hero-media") ||
+    lane;
+  if (typeof IntersectionObserver !== "undefined" && heroEl) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting && entry.intersectionRatio > 0.05) {
+          resumeOnscreen();
+        } else {
+          pauseOffscreen();
+        }
+      },
+      { threshold: [0, 0.05, 0.15] }
+    );
+    io.observe(heroEl);
+  }
 
   function frame() {
     requestAnimationFrame(frame);
