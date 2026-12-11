@@ -8,8 +8,9 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2402" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2402" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2403" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2403" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2403" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -57,19 +58,26 @@
       max-width: 46rem;
     }
 
-    /* How it works gallery: product-shot tiles, full screenshot visible */
+    /* How it works: single row of four equal lightbox tiles */
     .page-premortem .case-study-gallery {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem 1rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem 0.75rem;
+      overflow: visible;
+    }
+
+    .page-premortem .case-study-gallery > .case-study-figure {
+      margin: 0;
+      min-width: 0;
     }
 
     .page-premortem .case-study-media--gallery {
       height: auto;
       aspect-ratio: 4 / 3;
       background: #f4eeec;
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(20, 12, 14, 0.1);
+      box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
       border: 1px solid rgba(114, 43, 66, 0.06);
     }
 
@@ -79,14 +87,94 @@
       background: #f4eeec;
     }
 
+    /* Approach 02: centered product-shot persona panel */
+    .page-premortem .premortem-personas-slot {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .page-premortem .premortem-personas-slot .case-study-media--process {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #f4eeec;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
+      border: 1px solid rgba(114, 43, 66, 0.06);
+    }
+
+    .page-premortem .premortem-personas-slot .case-study-media--process img {
+      object-fit: contain;
+      object-position: center;
+      background: #f4eeec;
+    }
+
+    /* Approach 05: large early/current pair stacked under copy */
+    .page-premortem .case-study-process-row--a05 {
+      grid-template-columns: 3.5rem 1fr;
+      align-items: start;
+    }
+
+    .page-premortem .case-study-process-row--a05 .case-study-process-compare {
+      grid-column: 1 / -1;
+      margin-top: 0.55rem;
+      gap: 0.85rem 1rem;
+    }
+
+    .page-premortem .case-study-process-row--a05 .case-study-media--process {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #f4eeec;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
+      border: 1px solid rgba(114, 43, 66, 0.06);
+    }
+
+    .page-premortem .case-study-process-row--a05 .case-study-media--process img {
+      position: static;
+      inset: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #f4eeec;
+    }
+
+    @media (max-width: 900px) {
+      .page-premortem .case-study-process-row--a05 {
+        grid-template-columns: 3rem 1fr;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .page-premortem .case-study-gallery {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+      }
+
+      .page-premortem .case-study-gallery > .case-study-figure {
+        flex: 0 0 min(72vw, 16.5rem);
+        scroll-snap-align: start;
+      }
+
+      .page-premortem .case-study-process-row--a05 .case-study-process-compare {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 600px) {
       .page-premortem .premortem-role-grid {
         grid-template-columns: 1fr;
         gap: 1rem;
-      }
-
-      .page-premortem .case-study-gallery {
-        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -285,53 +373,89 @@
           </div>
         </div>
 
-        <div class="case-study-gallery">
+        <div class="case-study-gallery" data-lightbox-gallery="premortem-how">
           <figure class="case-study-figure">
-            <div class="case-study-media case-study-media--gallery">
-              <img
-                src="img/work/premortem/simulate-campaign-plan-display.jpg"
-                alt="Premortem detailed campaign plan form fields including name, timeline, key message, hashtag, and slogan"
-                width="1600"
-                height="1200"
-                loading="lazy"
-              />
-            </div>
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/premortem/simulate-campaign-plan.jpg"
+              data-lightbox-caption="Campaign plan"
+              data-lightbox-alt="Premortem detailed campaign plan form fields including name, timeline, key message, hashtag, and slogan"
+              aria-label="Open Campaign plan image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/premortem/simulate-campaign-plan-display.jpg"
+                  alt=""
+                  width="1488"
+                  height="900"
+                  loading="lazy"
+                />
+              </div>
+            </button>
             <figcaption class="case-study-shot-caption">Campaign plan</figcaption>
           </figure>
           <figure class="case-study-figure">
-            <div class="case-study-media case-study-media--gallery">
-              <img
-                src="img/work/premortem/results-audience-segments-display.jpg"
-                alt="Full Premortem audience segments panel with engaged, skeptical, and hostile persona reactions"
-                width="1600"
-                height="1200"
-                loading="lazy"
-              />
-            </div>
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/premortem/results-audience-segments.jpg"
+              data-lightbox-caption="Persona reactions"
+              data-lightbox-alt="Full Premortem audience segments panel with engaged, skeptical, and hostile persona reactions"
+              aria-label="Open Persona reactions image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/premortem/results-audience-segments-display.jpg"
+                  alt=""
+                  width="733"
+                  height="1136"
+                  loading="lazy"
+                />
+              </div>
+            </button>
             <figcaption class="case-study-shot-caption">Persona reactions</figcaption>
           </figure>
           <figure class="case-study-figure">
-            <div class="case-study-media case-study-media--gallery">
-              <img
-                src="img/work/premortem/results-backlash-risk-display.jpg"
-                alt="Full Premortem backlash risk card with risk meter, notification, and reasoning"
-                width="1600"
-                height="1200"
-                loading="lazy"
-              />
-            </div>
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/premortem/results-backlash-risk.jpg"
+              data-lightbox-caption="Risk breakdown"
+              data-lightbox-alt="Full Premortem backlash risk card with risk meter, notification, and reasoning"
+              aria-label="Open Risk breakdown image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/premortem/results-backlash-risk-display.jpg"
+                  alt=""
+                  width="1241"
+                  height="451"
+                  loading="lazy"
+                />
+              </div>
+            </button>
             <figcaption class="case-study-shot-caption">Risk breakdown</figcaption>
           </figure>
           <figure class="case-study-figure">
-            <div class="case-study-media case-study-media--gallery">
-              <img
-                src="img/work/premortem/results-before-after-copy-display.jpg"
-                alt="Full Premortem original versus optimized campaign copy comparison"
-                width="1600"
-                height="1200"
-                loading="lazy"
-              />
-            </div>
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/premortem/results-before-after-copy.jpg"
+              data-lightbox-caption="Before / after"
+              data-lightbox-alt="Full Premortem original versus optimized campaign copy comparison"
+              aria-label="Open Before / after image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/premortem/results-before-after-copy-display.jpg"
+                  alt=""
+                  width="1322"
+                  height="920"
+                  loading="lazy"
+                />
+              </div>
+            </button>
             <figcaption class="case-study-shot-caption">Before / after</figcaption>
           </figure>
         </div>
@@ -392,16 +516,30 @@
               from editing words to testing strategy.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process case-study-media--featured"
-          >
-            <img
-              src="img/work/premortem/focus-group-personas.jpg"
-              alt="Premortem audience simulator with multiple persona cards and distinct reactions"
-              width="2560"
-              height="1307"
-              loading="lazy"
-            />
+          <div class="premortem-personas-slot" data-lightbox-gallery="premortem-personas">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/premortem/focus-group-personas.jpg"
+                data-lightbox-caption="Focus group"
+                data-lightbox-alt="Premortem focus group personas with distinct reactions and sentiment"
+                aria-label="Open Focus group image"
+              >
+                <div
+                  class="case-study-media case-study-media--process case-study-media--featured"
+                >
+                  <img
+                    src="img/work/premortem/focus-group-personas-display.jpg"
+                    alt=""
+                    width="2000"
+                    height="696"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Focus group</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -446,7 +584,7 @@
           </div>
         </div>
 
-        <div class="case-study-process-row">
+        <div class="case-study-process-row case-study-process-row--a05">
           <div class="case-study-process-num">05</div>
           <div class="case-study-process-copy">
             <h4>Ship it like a product.</h4>
@@ -456,25 +594,25 @@
             </p>
           </div>
           <div class="case-study-process-compare" aria-label="Early concept versus current design">
-            <figure>
+            <figure class="case-study-figure">
               <div class="case-study-media case-study-media--process">
                 <img
-                  src="img/work/premortem/launch-no-pretesting.jpg"
+                  src="img/work/premortem/launch-no-pretesting-display.jpg"
                   alt="Early Premortem concept: CampaignIQ launch screen with no pretesting warning"
-                  width="2560"
-                  height="1307"
+                  width="1957"
+                  height="999"
                   loading="lazy"
                 />
               </div>
               <figcaption class="case-study-shot-caption">Early concept</figcaption>
             </figure>
-            <figure>
+            <figure class="case-study-figure">
               <div class="case-study-media case-study-media--process">
                 <img
-                  src="img/work/premortem/simulate-campaign-plan-display.jpg"
-                  alt="Current Premortem AI product: detailed campaign plan form with clearer field layout"
-                  width="1600"
-                  height="1200"
+                  src="img/work/premortem/simulate-campaign-plan-wide-display.jpg"
+                  alt="Current Premortem AI product: Campaign Plan simulator with risk brief panel"
+                  width="1957"
+                  height="892"
                   loading="lazy"
                 />
               </div>
@@ -589,7 +727,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2402" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2402" defer></script>
+  <script src="js/main.js?v=20261210-2403" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2403" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2403" defer></script>
 </body>
 </html>

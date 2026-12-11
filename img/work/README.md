@@ -78,19 +78,19 @@ Recommended sizes assume 2× retina. Prefer JPG for photos, PNG for logos/UI scr
 |---|---|---|
 | `launch-no-pretesting.jpg` | Approach 05 (Early concept) | 2560×1307 |
 | `simulate-campaign-plan.jpg` | Source for display crop (kept) | 2560×1307 |
-| `simulate-campaign-plan-display.jpg` | How it works gallery · Approach 05 (Current design) | 1600×1200 product shot |
-| `results-audience-segments.jpg` | Source (kept) | 645×1000 |
-| `results-audience-segments-display.jpg` | How it works gallery | 1600×1200 product shot |
-| `results-backlash-risk.jpg` | Source (kept) | 1092×397 |
-| `results-backlash-risk-display.jpg` | How it works gallery | 1600×1200 product shot |
-| `results-before-after-copy.jpg` | Source (kept) | 1163×810 |
-| `results-before-after-copy-display.jpg` | How it works gallery | 1600×1200 product shot |
+| `simulate-campaign-plan-display.jpg` | How it works gallery (4-up row) | product shot |
+| `simulate-campaign-plan-wide-display.jpg` | Approach 05 (Current design) | product shot |
+| `launch-no-pretesting-display.jpg` | Approach 05 (Early concept) | product shot |
+| `results-audience-segments-display.jpg` | How it works gallery | product shot |
+| `results-backlash-risk-display.jpg` | How it works gallery | product shot |
+| `results-before-after-copy-display.jpg` | How it works gallery | product shot |
 | `focus-group.jpg` | How it works · focus group note | 1672×941 |
 | `crisis-media-backlash.jpg` | Approach 01 | 2560×1307 |
-| `focus-group-personas.jpg` | Approach 02 | 2560×1307 |
+| `focus-group-personas.jpg` | Source (kept) | 2560×1307 |
+| `focus-group-personas-display.jpg` | Approach 02 | product shot |
 | `results-risk-brief.jpg` | Approach 03 | 629×947 |
 
-Gallery uses `*-display.jpg` product-shot frames (contain, no cover crop). **Placeholders: 0**
+Gallery is a 4-across lightbox row (`css/case-lightbox.css`, `js/case-lightbox.js`). **Placeholders: 0**
 
 ---
 
