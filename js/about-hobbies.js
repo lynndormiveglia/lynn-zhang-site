@@ -24,7 +24,7 @@ function initAboutHobbies() {
   let active = "";
 
   /**
-   * Desktop: left = paragraph right edge + ~130px gap @1024 (scales with viewport).
+   * Desktop: left = paragraph right edge + ~169px gap @1024 (scales with viewport).
    * Cap width only against the viewport’s right edge — Mini Lynn may overlap.
    */
   const placeStage = () => {
@@ -38,9 +38,9 @@ function initAboutHobbies() {
     const copyR = copy.getBoundingClientRect();
     const innerR = inner.getBoundingClientRect();
 
-    // ~12.7% of viewport → ~120–140px at 1024px; scales with viewport
+    // ~16.5% of viewport → ~169px at 1024px (30% above the prior ~130px gap)
     const gap = Math.round(
-      Math.min(180, Math.max(100, window.innerWidth * 0.127))
+      Math.min(234, Math.max(130, window.innerWidth * 0.165))
     );
     const left = copyR.right - innerR.left + gap;
     const stageLeftViewport = copyR.right + gap;

@@ -35,7 +35,8 @@ html {
   scroll-behavior: auto; /* custom JS snap owns motion */
   overflow-x: hidden;
   overflow-y: scroll; /* keep vertical scrollbar visible */
-  scrollbar-gutter: stable;
+  /* both-edges: reserve the same gutter on left + right so content stays centered */
+  scrollbar-gutter: stable both-edges;
   scrollbar-width: thin; /* Firefox */
   scrollbar-color: #661b2e transparent; /* thumb track */
 }
@@ -2099,19 +2100,22 @@ a {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.55rem 1rem;
+    /* Keep closed-bar height at the pre-1fed155 size; larger taps use negative margin */
     padding: 0.75rem 1rem 0.85rem;
+    min-height: 3.15rem;
   }
 
   .nav-toggle {
     display: inline-flex;
     margin-left: auto;
-    width: 2.75rem; /* 44px */
+    /* 44×44 tap target without growing the closed bar */
+    width: 2.75rem;
     height: 2.75rem;
     min-width: 44px;
     min-height: 44px;
-    margin-top: 0;
-    margin-bottom: 0;
-    margin-right: 0;
+    margin-top: -0.35rem;
+    margin-bottom: -0.35rem;
+    margin-right: -0.15rem;
   }
 
   .hanging-nav nav {
@@ -2428,6 +2432,12 @@ html:has(body.page-blog-post) {
     var(--nav-inline)
     clamp(0.85rem, 2vh, 1.35rem);
   box-sizing: border-box;
+}
+
+/* Same chrome as case-study back link; sit above the post grid */
+.blog-article > .case-study-back {
+  flex: 0 0 auto;
+  align-self: flex-start;
 }
 
 /* Title + body stacked in the text column (right of carousel) */
