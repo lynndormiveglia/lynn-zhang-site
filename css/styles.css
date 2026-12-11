@@ -3006,10 +3006,11 @@ html:has(body.page-blog-post--dual) {
   margin: 0 0 0.95rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  /* ~20% smaller than prior clamp(1.25rem, 2vw, 1.45rem); phone floor scales with clamp */
+  font-size: clamp(1rem, 1.6vw, 1.16rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
-  color: var(--ink);
+  color: #722b42;
 }
 
 .case-study-h2::before {
@@ -3521,8 +3522,22 @@ html:has(body.page-blog-post--dual) {
   padding: 0 0.15rem;
 }
 
+/* Premortem hero: full native aspect, no cover crop (other case heroes unchanged) */
 .case-study-media--premortem-hero {
-  aspect-ratio: 2.25 / 1;
+  aspect-ratio: auto;
+  height: auto;
+  background: transparent;
+  overflow: visible;
+}
+
+.case-study-media--premortem-hero img {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .case-study-cta-row {

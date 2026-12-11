@@ -8,8 +8,8 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2400" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2400" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2401" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2401" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -57,10 +57,36 @@
       max-width: 46rem;
     }
 
+    /* How it works gallery: product-shot tiles, full screenshot visible */
+    .page-premortem .case-study-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+    }
+
+    .page-premortem .case-study-media--gallery {
+      height: auto;
+      aspect-ratio: 4 / 3;
+      background: #f4eeec;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(20, 12, 14, 0.1);
+      border: 1px solid rgba(114, 43, 66, 0.06);
+    }
+
+    .page-premortem .case-study-media--gallery img {
+      object-fit: contain;
+      object-position: center;
+      background: #f4eeec;
+    }
+
     @media (max-width: 600px) {
       .page-premortem .premortem-role-grid {
         grid-template-columns: 1fr;
         gap: 1rem;
+      }
+
+      .page-premortem .case-study-gallery {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -103,8 +129,8 @@
             <img
               src="img/work/premortem/hero.jpg"
               alt="Premortem launch screen reading Ship your campaign. Or stress-test it first."
-              width="1600"
-              height="711"
+              width="1672"
+              height="941"
             />
           </div>
           <p class="case-study-intro">
@@ -273,10 +299,10 @@
           <div>
             <div class="case-study-media case-study-media--gallery">
               <img
-                src="img/work/premortem/simulate-campaign-plan.jpg"
-                alt="Premortem campaign plan form with program name, timeline, key message, hashtags, and slogan"
-                width="2560"
-                height="1307"
+                src="img/work/premortem/simulate-campaign-plan-display.jpg"
+                alt="Premortem detailed campaign plan form fields including name, timeline, key message, hashtag, and slogan"
+                width="1600"
+                height="1200"
                 loading="lazy"
               />
             </div>
@@ -285,10 +311,10 @@
           <div>
             <div class="case-study-media case-study-media--gallery">
               <img
-                src="img/work/premortem/results-audience-segments.jpg"
-                alt="Premortem persona reaction tabs showing audience segments with risk levels and sample comments"
-                width="645"
-                height="1000"
+                src="img/work/premortem/results-audience-segments-display.jpg"
+                alt="Full Premortem audience segments panel with engaged, skeptical, and hostile persona reactions"
+                width="1600"
+                height="1200"
                 loading="lazy"
               />
             </div>
@@ -297,10 +323,10 @@
           <div>
             <div class="case-study-media case-study-media--gallery">
               <img
-                src="img/work/premortem/results-backlash-risk.jpg"
-                alt="Premortem risk breakdown chart highlighting backlash risk across categories"
-                width="1092"
-                height="397"
+                src="img/work/premortem/results-backlash-risk-display.jpg"
+                alt="Full Premortem backlash risk card with risk meter, notification, and reasoning"
+                width="1600"
+                height="1200"
                 loading="lazy"
               />
             </div>
@@ -309,10 +335,10 @@
           <div>
             <div class="case-study-media case-study-media--gallery">
               <img
-                src="img/work/premortem/results-before-after-copy.jpg"
-                alt="Premortem side-by-side comparison of original campaign copy versus revised copy"
-                width="1163"
-                height="810"
+                src="img/work/premortem/results-before-after-copy-display.jpg"
+                alt="Full Premortem original versus optimized campaign copy comparison"
+                width="1600"
+                height="1200"
                 loading="lazy"
               />
             </div>
@@ -452,10 +478,10 @@
             <figure>
               <div class="case-study-media case-study-media--process">
                 <img
-                  src="img/work/premortem/simulate-campaign-plan.jpg"
-                  alt="Current Premortem AI product: Campaign Plan simulator with risk brief panel"
-                  width="2560"
-                  height="1307"
+                  src="img/work/premortem/simulate-campaign-plan-display.jpg"
+                  alt="Current Premortem AI product: detailed campaign plan form with clearer field layout"
+                  width="1600"
+                  height="1200"
                   loading="lazy"
                 />
               </div>
@@ -570,7 +596,7 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2400" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2400" defer></script>
+  <script src="js/main.js?v=20261210-2401" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2401" defer></script>
 </body>
 </html>

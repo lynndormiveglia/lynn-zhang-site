@@ -76,18 +76,21 @@ Recommended sizes assume 2× retina. Prefer JPG for photos, PNG for logos/UI scr
 
 | File | Section | Native size |
 |---|---|---|
-| `launch-no-pretesting.jpg` | The challenge | 2560×1307 |
-| `simulate-campaign-plan.jpg` | How it works gallery · Campaign plan | 2560×1307 |
-| `results-audience-segments.jpg` | How it works gallery · Persona tabs | 645×1000 |
-| `results-backlash-risk.jpg` | How it works gallery · Risk breakdown | 1092×397 |
-| `results-before-after-copy.jpg` | How it works gallery · Original vs revised | 1163×810 |
+| `launch-no-pretesting.jpg` | The challenge · Approach 05 (Early concept) | 2560×1307 |
+| `simulate-campaign-plan.jpg` | Source for display crop (kept) | 2560×1307 |
+| `simulate-campaign-plan-display.jpg` | How it works gallery · Approach 05 (Current design) | 1600×1200 product shot |
+| `results-audience-segments.jpg` | Source (kept) | 645×1000 |
+| `results-audience-segments-display.jpg` | How it works gallery | 1600×1200 product shot |
+| `results-backlash-risk.jpg` | Source (kept) | 1092×397 |
+| `results-backlash-risk-display.jpg` | How it works gallery | 1600×1200 product shot |
+| `results-before-after-copy.jpg` | Source (kept) | 1163×810 |
+| `results-before-after-copy-display.jpg` | How it works gallery | 1600×1200 product shot |
 | `focus-group.jpg` | How it works · focus group note | 1672×941 |
 | `crisis-media-backlash.jpg` | Approach 01 | 2560×1307 |
 | `focus-group-personas.jpg` | Approach 02 | 2560×1307 |
 | `results-risk-brief.jpg` | Approach 03 | 629×947 |
-| `launch-no-pretesting.jpg` + `simulate-campaign-plan.jpg` | Approach 05 early vs current | both 2560×1307 |
 
-`launch-no-pretesting.jpg` also appears in The challenge. **Placeholders: 0**
+Gallery uses `*-display.jpg` product-shot frames (contain, no cover crop). **Placeholders: 0**
 
 ---
 
