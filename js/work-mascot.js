@@ -1,7 +1,8 @@
 /**
  * Work Mini Lynn — fixed bottom-right, seated chin-rest loop.
- * Hover (pointer devices): Curious_Look_Around once, then back to sit.
- * Framed to read as sitting on the page edge; does not block links/cards.
+ * Hover (pointer devices): Curious_Look_Around once, then ALWAYS back to sit
+ * (on clip end or pointer leave). Never left standing.
+ * Does not change the homepage hero walk.
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -13,20 +14,26 @@ const CONFIG = {
     look: "Curious_Look_Around",
     allowed: ["Sitting_with_Chin_Resting_on_Hand", "Curious_Look_Around"],
   },
-  faceViewerYawDeg: 0,
+  /**
+   * Yaw around +Y. Positive = counterclockwise when viewed from above
+   * (same sense as the earlier hero facing tweak). 45° faces her more toward
+   * the viewer from the seated bind.
+   */
+  faceViewerYawDeg: 45,
   sitPlayback: 1,
   lookPlayback: 1,
+  sitCrossfade: 0.28,
+  lookCrossfade: 0.22,
   flatShading: true,
   roughness: 1,
   metalness: 0,
   dirLight: 1.45,
   ambient: 0.38,
   exposure: 1.2,
-  // Crop slightly tight; bias framing so the seat reads on the page edge
-  cameraPad: 1.04,
-  cameraElevationDeg: 4,
-  /** Look slightly below center so the seat reads on the page edge */
-  seatBiasY: -0.06,
+  /** Generous pad so seated + standing look-around stay inside the ortho frustum */
+  cameraPad: 1.32,
+  cameraElevationDeg: 8,
+  seatBiasY: 0.02,
 };
 
 const host = document.getElementById("work-mascot");
@@ -57,6 +64,8 @@ async function boot() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = CONFIG.exposure;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // Avoid accidental scissor/crop from CSS size mismatches
+  renderer.setScissorTest(false);
 
   const scene = new THREE.Scene();
   scene.background = null;
@@ -68,7 +77,8 @@ async function boot() {
   fill.position.set(-2.0, 2.5, 1.5);
   scene.add(amb, dir, fill);
 
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -20, 40);
+  // Wide near/far so standing look-around never clips in depth
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -40, 80);
   const _box = new THREE.Box3();
   const _size = new THREE.Vector3();
   const _center = new THREE.Vector3();
@@ -82,6 +92,7 @@ async function boot() {
   let phase = "sit"; // sit | look
   let hoverLookPlayed = false;
   let returnTimer = 0;
+  let pointerOver = false;
 
   function resize() {
     const w = Math.max(1, canvas.clientWidth);
@@ -93,27 +104,29 @@ async function boot() {
   function frameCameraToModel() {
     if (!root) return;
     _box.setFromObject(root);
+    if (_box.isEmpty()) return;
     _box.getSize(_size);
     _box.getCenter(_center);
-    // Seat framing: slightly shorter vertical pad + look a bit above center
-    // so she reads perched on the bottom edge rather than floating mid-frame.
-    const viewH = Math.max(_size.y * CONFIG.cameraPad, 0.35);
+    const pad = CONFIG.cameraPad;
+    const viewH = Math.max(Math.max(_size.y, _size.x * 0.85) * pad, 0.5);
     const aspect = Math.max(
       0.01,
       canvas.clientWidth / Math.max(1, canvas.clientHeight)
     );
-    const viewW = viewH * aspect;
+    const viewW = Math.max(viewH * aspect, _size.x * pad);
     camera.left = -viewW / 2;
     camera.right = viewW / 2;
     camera.top = viewH / 2;
     camera.bottom = -viewH / 2;
+    camera.near = -40;
+    camera.far = 80;
     camera.updateProjectionMatrix();
     const elev = THREE.MathUtils.degToRad(CONFIG.cameraElevationDeg);
-    const dist = viewH * 1.3;
+    const dist = viewH * 1.45;
     const lookY = _center.y + _size.y * CONFIG.seatBiasY;
     camera.position.set(
       _center.x,
-      lookY + Math.sin(elev) * dist * 0.3,
+      lookY + Math.sin(elev) * dist * 0.28,
       _center.z + Math.cos(elev) * dist
     );
     camera.lookAt(_center.x, lookY, _center.z);
@@ -133,6 +146,8 @@ async function boot() {
         }
         if ("roughness" in m) m.roughness = CONFIG.roughness;
         if ("metalness" in m) m.metalness = CONFIG.metalness;
+        // Ensure skinned meshes aren't frustum-culled mid-dance/look
+        child.frustumCulled = false;
       }
     });
   }
@@ -142,8 +157,8 @@ async function boot() {
     _box.getSize(_size);
     _box.getCenter(_center);
     obj.position.sub(_center);
-    // Keep the seat near the bottom edge of the canvas (not floating mid-frame)
-    obj.position.y += _size.y * 0.22;
+    // Seat near the lower third — leave headroom for standing look-around
+    obj.position.y += _size.y * 0.12;
   }
 
   function getAction(name) {
@@ -202,7 +217,30 @@ async function boot() {
   function startSit(fade) {
     phase = "sit";
     clearReturnTimer();
-    playClip(CONFIG.clips.sit, fade == null ? 0.25 : fade, CONFIG.sitPlayback, false);
+    const sit = getAction(CONFIG.clips.sit);
+    if (sit) {
+      // Force a clean seated restart so she never freezes mid-stand
+      sit.reset();
+      sit.setEffectiveWeight(1);
+      sit.enabled = true;
+    }
+    playClip(
+      CONFIG.clips.sit,
+      fade == null ? CONFIG.sitCrossfade : fade,
+      CONFIG.sitPlayback,
+      false
+    );
+    requestAnimationFrame(frameCameraToModel);
+  }
+
+  function returnToSit(fade) {
+    if (phase === "sit" && currentName === CONFIG.clips.sit) {
+      // Already seated — still ensure sit is looping
+      const sit = getAction(CONFIG.clips.sit);
+      if (sit && (!sit.isRunning() || sit.paused)) startSit(fade);
+      return;
+    }
+    startSit(fade == null ? CONFIG.sitCrossfade : fade);
   }
 
   function playLook() {
@@ -212,20 +250,33 @@ async function boot() {
     hoverLookPlayed = true;
     phase = "look";
     clearReturnTimer();
-    playClip(CONFIG.clips.look, 0.2, CONFIG.lookPlayback, true);
+    playClip(CONFIG.clips.look, CONFIG.lookCrossfade, CONFIG.lookPlayback, true);
+    requestAnimationFrame(frameCameraToModel);
+
     const dur =
       look.getClip().duration / Math.max(0.01, CONFIG.lookPlayback);
-    returnTimer = window.setTimeout(() => {
-      returnTimer = 0;
-      if (phase === "look") startSit(0.25);
-    }, Math.ceil(dur * 1000) + 80);
+    const finishLook = () => {
+      if (phase !== "look") return;
+      clearReturnTimer();
+      // Always sit again when the look finishes — even if pointer still over
+      returnToSit(CONFIG.sitCrossfade);
+      // Allow another look only after leave+reenter
+      if (!pointerOver) hoverLookPlayed = false;
+    };
+    returnTimer = window.setTimeout(finishLook, Math.ceil(dur * 1000) + 80);
+    // Backup if the timeout races with a long frame hitch
+    const onFinished = (e) => {
+      if (e.action !== look) return;
+      mixer.removeEventListener("finished", onFinished);
+      finishLook();
+    };
+    mixer.addEventListener("finished", onFinished);
   }
 
   try {
     const loader = new GLTFLoader();
     const gltf = await loader.loadAsync(CONFIG.modelUrl);
     root = gltf.scene;
-    fitModel(root);
     applyMaterials(root);
     root.rotation.y = THREE.MathUtils.degToRad(CONFIG.faceViewerYawDeg);
     scene.add(root);
@@ -249,8 +300,10 @@ async function boot() {
     if (sit) {
       sit.reset();
       sit.play();
-      mixer.update(0.05);
+      mixer.update(0.08);
       sit.stop();
+      fitModel(root);
+    } else {
       fitModel(root);
     }
 
@@ -275,9 +328,15 @@ async function boot() {
   }
 
   if (canHover && !reduceMotion) {
-    const onEnter = () => playLook();
+    const onEnter = () => {
+      pointerOver = true;
+      playLook();
+    };
     const onLeave = () => {
+      pointerOver = false;
       hoverLookPlayed = false;
+      // Must sit again when the pointer leaves — never left standing
+      returnToSit(CONFIG.sitCrossfade);
     };
     hit.addEventListener("pointerenter", onEnter);
     hit.addEventListener("mouseenter", onEnter);
@@ -292,6 +351,8 @@ async function boot() {
     const dt = Math.min(0.05, clock.getDelta());
     if (mixer && !reduceMotion) mixer.update(dt);
     else if (mixer && reduceMotion) mixer.update(0);
+    // Reframe while looking around so standing limbs stay inside the frustum
+    if (phase === "look") frameCameraToModel();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -309,5 +370,6 @@ async function boot() {
     },
     config: CONFIG,
     look: playLook,
+    sit: () => returnToSit(CONFIG.sitCrossfade),
   };
 }
