@@ -1,5 +1,6 @@
 /**
- * Homepage hero mascot — left→right signature walk loop (Red_Carpet_Walk only).
+ * Homepage hero mascot — signature walk loop (Red_Carpet_Walk only).
+ * Starts right→left, then left→right, repeat. No turn clip / idle.
  * Overlay only: pointer-events none; does not block scroll/nav/clicks.
  */
 import * as THREE from "three";
@@ -21,7 +22,7 @@ const CONFIG = {
 
   /**
    * Horizontal slide locked at 48.6 px/s. Red_Carpet_Walk playback locked at 1.526.
-   * Left→right only; at the right end she snaps back to the left start.
+   * Loop: start on the right facing left (R→L), then face right (L→R), repeat.
    */
   walkSpeedPx: 48.6,
   stridePx: 95, // unused; slide stays at walkSpeedPx
@@ -33,8 +34,9 @@ const CONFIG = {
   leftoverYawSec: 0,
   crossfadeToWalk: 0,
 
-  // Face screen-right for the whole L→R loop; never yaw-change after start
-  walkYawDeg: 70,
+  // Face the way she walks — set only when travelDir flips (no turn clip / spin)
+  walkYawLeftDeg: 300, // screen-left while walking right→left
+  walkYawRightDeg: 70, // screen-right while walking left→right
 
   cameraElevationDeg: 15,
   flatShading: true,
@@ -100,8 +102,8 @@ async function boot() {
   let currentAction = null;
   let phase = "boot";
   let phaseAge = 0;
-  let yawFrom = CONFIG.walkYawDeg;
-  let yawTo = CONFIG.walkYawDeg;
+  let yawFrom = CONFIG.walkYawLeftDeg;
+  let yawTo = CONFIG.walkYawLeftDeg;
   let yawT = 1;
   let yawBlend = 0.01;
   let yawLocked = false;
@@ -109,7 +111,7 @@ async function boot() {
   let playingLabel = "";
 
   let screenX = 0;
-  let travelDir = 1; // left → right only
+  let travelDir = -1; // start right → left; then flip each end
   let walkClipDuration = 1;
   let cruiseSpeedPx = CONFIG.walkSpeedPx;
   let walkPlayback = CONFIG.walkPlaybackSpeed;
@@ -389,32 +391,42 @@ async function boot() {
     return t <= window || t >= dur - window;
   }
 
+  function walkYawForDir(dir) {
+    return dir < 0 ? CONFIG.walkYawLeftDeg : CONFIG.walkYawRightDeg;
+  }
+
   function beginSequence() {
     recalcPath();
     calibrateStride();
-    travelDir = 1; // left → right only
-    screenX = pathMin; // start at signature left
+    travelDir = -1; // right → left first
+    screenX = pathMax; // start on the right end of the signature
     arriving = false;
     yawLocked = false;
     pausedOffscreen = false;
     applyScreenX();
-    setYawImmediate(CONFIG.walkYawDeg); // face right; never change after this
+    setYawImmediate(walkYawForDir(travelDir)); // face left
     startWalk();
   }
 
   function startWalk() {
     arriving = false;
     calibrateStride();
-    // Keep facing right — no yaw change on loop reset
+    // Keep Red_Carpet_Walk playing; facing already set for travelDir
     playClip(CONFIG.clips.walk, 0, walkPlayback, false, 0);
     phase = "walk";
     phaseAge = 0;
   }
 
-  /** Hit the right end → snap back to left and keep walking (no turn/idle/yaw). */
-  function loopCrossing() {
-    screenX = pathMin;
+  /**
+   * Hit an end → flip travelDir, set facing to the new walk direction only.
+   * No turn clip, idle, or extra spin — keep Red_Carpet_Walk.
+   */
+  function reverseAtEnd() {
+    const target = travelDir < 0 ? pathMin : pathMax;
+    screenX = target;
     applyScreenX();
+    travelDir *= -1;
+    setYawImmediate(walkYawForDir(travelDir));
     arriving = false;
     phase = "walk";
     phaseAge = 0;
@@ -451,9 +463,15 @@ async function boot() {
     phaseAge += dt;
 
     if (phase === "walk") {
-      screenX += CONFIG.walkSpeedPx * dt;
-      if (screenX >= pathMax) screenX = pathMin;
-      applyScreenX();
+      const target = travelDir < 0 ? pathMin : pathMax;
+      const remaining = (target - screenX) * travelDir;
+      if (remaining > 0.75) {
+        screenX += cruiseSpeedPx * dt * travelDir;
+        screenX = THREE.MathUtils.clamp(screenX, pathMin, pathMax);
+        applyScreenX();
+      } else {
+        reverseAtEnd();
+      }
     }
   }
 
