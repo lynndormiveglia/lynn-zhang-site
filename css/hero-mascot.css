@@ -14,13 +14,13 @@
   left: 33.333%;
   right: 0;
   /*
-    Signature center ≈ 60%. Clear Amalfi descenders, park a large readable
-    figure under the name (fills its canvas via JS bbox framing).
+    Overlap the Amalfi strokes (z-index above signature). Size is 80% of the
+    prior ~281px figure so she stays readable without dominating the name.
   */
-  top: calc(60% + (100vh / 7.5) * 0.95);
-  top: calc(60% + (100dvh / 7.5) * 0.95);
+  top: calc(52% + (100vh / 7.5) * 0.12);
+  top: calc(52% + (100dvh / 7.5) * 0.12);
   bottom: auto;
-  height: clamp(14rem, 34vh, 20rem);
+  height: clamp(11.2rem, 27.2vh, 16rem);
   z-index: 7; /* above portrait (5) and signature (1 / phone 6) */
   box-sizing: border-box;
   padding: 0 clamp(0.75rem, 2vw, 1.75rem);
@@ -30,10 +30,10 @@
 
 .hero-mascot-walker {
   position: absolute;
-  /* Park under the signature; no horizontal screen travel */
-  left: 42%;
+  /* Park into the signature; no horizontal screen travel */
+  left: 40%;
   bottom: 0;
-  width: clamp(9rem, 18vw, 13rem);
+  width: clamp(7.2rem, 14.4vw, 10.4rem);
   height: 100%;
   transform: translateX(-50%);
   transform-origin: center bottom;
@@ -55,7 +55,7 @@
     right: 0;
     top: calc(81% + 0.72em);
     bottom: auto;
-    height: clamp(8.5rem, 36vw, 11rem);
+    height: clamp(6.8rem, 28.8vw, 8.8rem);
     z-index: 7;
     padding: 0 clamp(0.35rem, 2.5vw, 0.85rem);
     font-size: clamp(1.25rem, 6.4vw, 1.95rem);
@@ -63,7 +63,7 @@
 
   .hero-mascot-walker {
     left: 50%;
-    width: clamp(5.5rem, 32vw, 7.5rem);
+    width: clamp(4.4rem, 25.6vw, 6rem);
     height: 100%;
   }
 }

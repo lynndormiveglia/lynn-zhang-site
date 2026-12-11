@@ -28,8 +28,8 @@ const CONFIG = {
   crossfadeToWalk: 0.45,
   crossfadeToIdle: 0.6,
   yawBlendSec: 0.45,
-  idleYawDeg: 45, // three-quarter front
-  walkYawDeg: 65, // side, facing screen-right
+  idleYawDeg: -45, // three-quarter front, toward screen-left
+  walkYawDeg: -65, // side, facing screen-left (walk reads right → left)
   cameraElevationDeg: 15,
   flatShading: true,
   roughness: 1,
