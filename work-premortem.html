@@ -8,9 +8,9 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2407" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2407" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2407" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2408" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2408" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2408" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -163,13 +163,22 @@
       background: #f4eeec;
     }
 
+    /* Approach rows: ~25% narrower media column on desktop; phone keeps stacked layout */
+    @media (min-width: 741px) {
+      .page-premortem .case-study-process-row {
+        grid-template-columns: 3.5rem 1.26fr 0.77fr;
+        align-items: center;
+      }
+    }
+
     /* Approach media slots: centered product-shot frames (01–03, 05) */
     .page-premortem .premortem-shot-slot {
-      align-self: stretch;
+      align-self: center;
       display: flex;
       flex-direction: column;
       justify-content: center;
       min-width: 0;
+      width: 100%;
     }
 
     .page-premortem .premortem-shot-slot .case-study-media--process {
@@ -219,7 +228,8 @@
     /* Approach 05: Early/Current pair stays in the media column */
     .page-premortem .case-study-process-row--a05 .case-study-process-compare {
       gap: 0.55rem;
-      align-self: stretch;
+      align-self: center;
+      width: 100%;
     }
 
     .page-premortem .case-study-process-row--a05 .case-study-media--process {
@@ -875,8 +885,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2407" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2407" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2407" defer></script>
+  <script src="js/main.js?v=20261210-2408" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2408" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2408" defer></script>
 </body>
 </html>
