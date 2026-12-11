@@ -4373,22 +4373,26 @@ html:has(body.page-blog-post--dual) {
   bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   display: none;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.65rem;
-  max-width: calc(100vw - 1.5rem);
+  gap: 0.35rem;
+  width: max-content;
+  max-width: calc(100vw - 1rem);
   margin: 0;
-  padding: 0.55rem 0.55rem 0.55rem 0.85rem;
+  padding: 0.2rem 0.25rem 0.2rem 0.7rem;
   border: 1px solid #722b42;
   border-radius: 0;
   background: #0a0a0a;
   color: #fff;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.2;
   letter-spacing: -0.01em;
   box-shadow: 0 10px 28px rgba(10, 10, 10, 0.28);
   pointer-events: auto;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .desktop-view-note.is-visible {
@@ -4397,27 +4401,40 @@ html:has(body.page-blog-post--dual) {
 
 .desktop-view-note p {
   margin: 0;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
+  white-space: nowrap;
 }
 
 .desktop-view-note-dismiss {
+  position: relative;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.7rem;
-  height: 1.7rem;
+  /* Visual chip stays compact; ::before expands the tap target to ≥44px */
+  width: 1.55rem;
+  height: 1.55rem;
   margin: 0;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: transparent;
   color: #fff;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+.desktop-view-note-dismiss::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 .desktop-view-note-dismiss:focus-visible {
