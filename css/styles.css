@@ -3737,8 +3737,8 @@ html:has(body.page-blog-post--dual) {
   max-width: 100%;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: clamp(0.36rem, 3.15cqi, 0.68rem);
-  letter-spacing: clamp(-0.035em, 0.15cqi, 0);
+  font-size: clamp(0.48rem, 4.2cqi, 0.68rem);
+  letter-spacing: clamp(-0.03em, 0.15cqi, 0);
   color: var(--maroon);
   white-space: nowrap;
 }
