@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mascot walk preview — Lynn Zhang</title>
+  <title>Mascot Preview Studio — Lynn Zhang</title>
   <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="css/mascot-preview.css" />
   <script type="importmap">
@@ -16,104 +16,248 @@
   </script>
 </head>
 <body>
-  <div class="app">
-    <main class="preview-pane" id="preview-pane">
-      <div class="sim-site">
-        <div class="sim-nav">
-          <div>LYNN ZHANG</div>
-          <nav><span>work</span><span>about</span><span>blog</span><span>contact</span></nav>
-        </div>
-        <div class="sim-hero">
-          <h1>Website walk preview</h1>
-          <p>
-            Mini Lynn on a mock homepage. Click to move, drag her, or tweak the walk controls on the right.
-          </p>
-        </div>
-        <div class="sim-cards">
-          <article class="sim-card">Project card — Poppi</article>
-          <article class="sim-card">Project card — DoorDash</article>
-          <article class="sim-card">Project card — Premortem</article>
-        </div>
-        <div class="sim-ledge" id="sim-ledge" title="ledge"></div>
-        <div class="sim-cards">
-          <article class="sim-card">Shelf card A</article>
-          <article class="sim-card">Shelf card B</article>
-          <article class="sim-card">Shelf card C</article>
-        </div>
-        <footer class="sim-footer">Mock footer · preview only · not the live site</footer>
+  <div class="app" id="app">
+    <header class="topbar">
+      <h1>Mascot Preview <em>Studio</em></h1>
+      <div class="mode-tabs" role="tablist" aria-label="Studio modes">
+        <button type="button" data-mode="studio" class="is-active" aria-pressed="true">Model Studio</button>
+        <button type="button" data-mode="compare" aria-pressed="false">Comparison View</button>
+        <button type="button" data-mode="sim" aria-pressed="false">Website Simulator</button>
       </div>
-    </main>
+      <div class="btn-row" style="margin:0">
+        <button type="button" id="btn-export">Export JSON</button>
+        <button type="button" id="btn-import">Import JSON</button>
+        <button type="button" id="btn-copy">Copy JSON</button>
+        <button type="button" id="btn-reset-all">Reset all</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden />
+      </div>
+    </header>
 
-    <aside class="controls">
-      <h2>Walk controls</h2>
-      <p class="sub" id="model-label">Loading model…</p>
+    <div class="workspace">
+      <aside class="panel left">
+        <div class="panel-inner">
+          <details class="section" open>
+            <summary>Model info</summary>
+            <div class="body">
+              <dl class="kv" id="model-info">
+                <dt>Source</dt><dd>loading…</dd>
+              </dl>
+              <p class="note" id="model-notes"></p>
+            </div>
+          </details>
 
-      <details class="section" open>
-        <summary>Position &amp; size</summary>
-        <div class="body">
-          <label class="row"><span>X %</span><span id="pet-x-val">72</span></label>
-          <input type="range" id="pet-x" min="0" max="100" step="0.5" value="72" />
-          <label class="row"><span>Y %</span><span id="pet-y-val">78</span></label>
-          <input type="range" id="pet-y" min="0" max="100" step="0.5" value="78" />
-          <label class="row"><span>Display height px</span><span id="pet-h-val">110</span></label>
-          <input type="range" id="pet-h" min="48" max="220" step="1" value="110" />
-          <label class="row"><span>Facing</span><span id="pet-face-val">1</span></label>
-          <input type="range" id="pet-face" min="-1" max="1" step="2" value="1" />
+          <details class="section" open>
+            <summary>Animation library</summary>
+            <div class="body">
+              <div class="btn-row">
+                <button type="button" id="anim-play">Play</button>
+                <button type="button" id="anim-pause">Pause</button>
+                <button type="button" id="anim-restart">Restart</button>
+              </div>
+              <label class="toggle"><input type="checkbox" id="anim-loop" checked /> Loop</label>
+              <label class="row"><span>Speed</span><span id="anim-speed-val">1.00</span></label>
+              <input type="range" id="anim-speed" min="0.25" max="2" step="0.05" value="1" />
+              <label class="row"><span>Crossfade (s)</span><span id="anim-fade-val">0.25</span></label>
+              <input type="range" id="anim-fade" min="0" max="1.5" step="0.05" value="0.25" />
+              <label class="toggle"><input type="checkbox" id="anim-root" checked /> Root motion</label>
+              <label class="toggle"><input type="checkbox" id="anim-skeleton" /> Skeleton</label>
+              <label class="toggle"><input type="checkbox" id="anim-wire" /> Wireframe</label>
+              <p class="note">Transition test: pick A, then B, then run.</p>
+              <div class="btn-row">
+                <select id="trans-a"></select>
+                <select id="trans-b"></select>
+              </div>
+              <button type="button" id="anim-transition">Test A → B</button>
+              <div class="clip-groups" id="clip-groups"></div>
+              <p class="note warn" id="anim-issues"></p>
+            </div>
+          </details>
+
+          <details class="section">
+            <summary>Sequences (existing clips only)</summary>
+            <div class="body">
+              <div class="btn-row" id="seq-buttons"></div>
+              <label class="row"><span>Transition</span><span id="seq-fade-val">0.35</span></label>
+              <input type="range" id="seq-fade" min="0" max="1.5" step="0.05" value="0.35" />
+              <label class="row"><span>Idle time (s)</span><span id="seq-idle-val">2.5</span></label>
+              <input type="range" id="seq-idle" min="0.5" max="8" step="0.1" value="2.5" />
+              <label class="row"><span>Action freq</span><span id="seq-freq-val">0.35</span></label>
+              <input type="range" id="seq-freq" min="0" max="1" step="0.05" value="0.35" />
+              <label class="row"><span>Move probability</span><span id="seq-move-val">0.2</span></label>
+              <input type="range" id="seq-move" min="0" max="1" step="0.05" value="0.2" />
+              <label class="toggle"><input type="checkbox" id="seq-random" /> Random actions</label>
+              <p class="note">Calm personality: mostly still when random is on.</p>
+            </div>
+          </details>
         </div>
-      </details>
+      </aside>
 
-      <details class="section" open>
-        <summary>Motion</summary>
-        <div class="body">
-          <label class="row"><span>Walk clip</span></label>
-          <select id="walk-clip"></select>
-          <label class="row"><span>Move speed</span><span id="pet-speed-val">40</span></label>
-          <input type="range" id="pet-speed" min="5" max="160" step="1" value="40" />
-          <label class="row"><span>Playback speed</span><span id="anim-speed-val">1.00</span></label>
-          <input type="range" id="anim-speed" min="0.25" max="2" step="0.05" value="1" />
-          <label class="toggle"><input type="checkbox" id="anim-loop" checked /> Loop clip</label>
-          <label class="toggle"><input type="checkbox" id="pet-click" checked /> Click-to-move</label>
-          <label class="toggle"><input type="checkbox" id="pet-drag" checked /> Drag</label>
+      <main class="viewport-wrap">
+        <div class="viewport-toolbar">
+          <span class="pill" id="mode-pill">Model Studio</span>
+          <span class="note" id="status-line">Booting…</span>
         </div>
-      </details>
-
-      <details class="section" open>
-        <summary>Ground &amp; bounds</summary>
-        <div class="body">
-          <label class="row"><span>Bounds pad</span><span id="pet-pad-val">24</span></label>
-          <input type="range" id="pet-pad" min="0" max="120" step="1" value="24" />
-          <label class="row"><span>Ledge / ground height</span><span id="pet-ledge-val">14</span></label>
-          <input type="range" id="pet-ledge" min="0" max="80" step="1" value="14" />
-          <div id="sit-controls" hidden>
-            <label class="row"><span>Sit offset</span><span id="pet-sit-val">18</span></label>
-            <input type="range" id="pet-sit" min="0" max="80" step="1" value="18" />
+        <div class="viewport-stage" id="viewport-stage">
+          <canvas id="studio-canvas"></canvas>
+          <div class="compare-grid" id="compare-grid" aria-hidden="true">
+            <div class="compare-pane"><span>Original GLB shading</span><canvas id="compare-a"></canvas></div>
+            <div class="compare-pane"><span>Flat shaded</span><canvas id="compare-b"></canvas></div>
+          </div>
+          <div class="sim-root" id="sim-root" aria-hidden="true">
+            <div class="sim-site">
+              <div class="sim-nav">
+                <div>LYNN ZHANG</div>
+                <nav><span>work</span><span>about</span><span>blog</span><span>contact</span></nav>
+              </div>
+              <div class="sim-hero">
+                <h2>Mock homepage surface</h2>
+                <p>Desktop-pet sandbox. The character walks on an overlay above this mock page content.</p>
+              </div>
+              <div class="sim-cards">
+                <article class="sim-card">Card one — project tease</article>
+                <article class="sim-card">Card two — case study shelf</article>
+                <article class="sim-card">Card three — writing ledge</article>
+              </div>
+              <div class="sim-ledge" title="ledge"></div>
+              <div class="sim-cards">
+                <article class="sim-card">Lower shelf A</article>
+                <article class="sim-card">Lower shelf B</article>
+                <article class="sim-card">Lower shelf C</article>
+              </div>
+              <footer class="sim-footer">Mock footer · not the live site</footer>
+            </div>
           </div>
         </div>
-      </details>
+      </main>
 
-      <details class="section">
-        <summary>More</summary>
-        <div class="body">
-          <label class="row"><span>Camera zoom</span><span id="cam-zoom-val">1.00</span></label>
-          <input type="range" id="cam-zoom" min="0.6" max="2.2" step="0.01" value="1" />
-          <label class="toggle"><input type="checkbox" id="mat-flat" checked /> Flat shading</label>
-          <p class="note" id="status-line">Booting…</p>
-        </div>
-      </details>
+      <aside class="panel right">
+        <div class="panel-inner">
+          <details class="section" open>
+            <summary>Camera</summary>
+            <div class="body">
+              <div class="presets" id="camera-presets"></div>
+              <label class="row"><span>Azimuth</span><span id="cam-az-val">45°</span></label>
+              <input type="range" id="cam-az" min="0" max="360" step="1" value="45" />
+              <label class="row"><span>Elevation</span><span id="cam-el-val">15°</span></label>
+              <input type="range" id="cam-el" min="-30" max="60" step="1" value="15" />
+              <label class="row"><span>Zoom / size</span><span id="cam-zoom-val">1.00</span></label>
+              <input type="range" id="cam-zoom" min="0.4" max="3" step="0.01" value="1" />
+              <label class="row"><span>Target height</span><span id="cam-ty-val">0.90</span></label>
+              <input type="range" id="cam-ty" min="0" max="2" step="0.01" value="0.9" />
+              <label class="row"><span>Char rotation</span><span id="cam-yaw-val">0°</span></label>
+              <input type="range" id="cam-yaw" min="-180" max="180" step="1" value="0" />
+              <label class="toggle"><input type="radio" name="proj" id="cam-ortho" value="ortho" checked /> Orthographic</label>
+              <label class="toggle"><input type="radio" name="proj" id="cam-persp" value="persp" /> Perspective</label>
+              <div class="btn-row">
+                <button type="button" data-reset="camera">Reset camera</button>
+              </div>
+            </div>
+          </details>
 
-      <details class="section">
-        <summary>Clips in this GLB</summary>
-        <div class="body">
-          <pre class="clip-list" id="clip-list"></pre>
-          <p class="note warn" id="clip-notes"></p>
+          <details class="section" open>
+            <summary>Light &amp; materials</summary>
+            <div class="body">
+              <label class="toggle"><input type="checkbox" id="mat-flat" checked /> Flat shading</label>
+              <label class="toggle"><input type="checkbox" id="mat-base" checked /> Base-color texture</label>
+              <label class="toggle"><input type="checkbox" id="mat-normal" /> Normal maps</label>
+              <label class="toggle"><input type="checkbox" id="mat-pbr" /> PBR metal/rough map</label>
+              <label class="row"><span>Roughness</span><span id="mat-rough-val">1.00</span></label>
+              <input type="range" id="mat-rough" min="0" max="1" step="0.01" value="1" />
+              <label class="row"><span>Metalness</span><span id="mat-metal-val">0.00</span></label>
+              <input type="range" id="mat-metal" min="0" max="1" step="0.01" value="0" />
+              <label class="row"><span>Dir light</span><span id="light-dir-val">1.15</span></label>
+              <input type="range" id="light-dir" min="0" max="3" step="0.01" value="1.15" />
+              <label class="row"><span>Ambient</span><span id="light-amb-val">0.22</span></label>
+              <input type="range" id="light-amb" min="0" max="1.5" step="0.01" value="0.22" />
+              <label class="row"><span>Exposure</span><span id="light-exp-val">1.00</span></label>
+              <input type="range" id="light-exp" min="0.2" max="2.5" step="0.01" value="1" />
+              <label class="toggle"><input type="checkbox" id="light-tone" checked /> Tone mapping (ACES)</label>
+              <label class="toggle"><input type="checkbox" id="light-shadow" /> Shadows</label>
+              <label class="row"><span>Background</span></label>
+              <select id="bg-mode">
+                <option value="paper">Paper</option>
+                <option value="studio">Soft studio</option>
+                <option value="black">Soft black</option>
+                <option value="transparent">Transparent</option>
+              </select>
+              <div class="btn-row">
+                <button type="button" data-reset="materials">Reset materials</button>
+                <button type="button" data-reset="lights">Reset lights</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="section" open>
+            <summary>Behavior / pet overlay</summary>
+            <div class="body">
+              <label class="toggle"><input type="checkbox" id="pet-visible" checked /> Visible</label>
+              <label class="row"><span>X %</span><span id="pet-x-val">72</span></label>
+              <input type="range" id="pet-x" min="0" max="100" step="0.5" value="72" />
+              <label class="row"><span>Y %</span><span id="pet-y-val">78</span></label>
+              <input type="range" id="pet-y" min="0" max="100" step="0.5" value="78" />
+              <label class="row"><span>Height px</span><span id="pet-h-val">110</span></label>
+              <input type="range" id="pet-h" min="48" max="220" step="1" value="110" />
+              <label class="row"><span>Speed</span><span id="pet-speed-val">40</span></label>
+              <input type="range" id="pet-speed" min="5" max="160" step="1" value="40" />
+              <label class="row"><span>Facing</span><span id="pet-face-val">1</span></label>
+              <input type="range" id="pet-face" min="-1" max="1" step="2" value="1" />
+              <label class="row"><span>Bounds pad</span><span id="pet-pad-val">24</span></label>
+              <input type="range" id="pet-pad" min="0" max="120" step="1" value="24" />
+              <label class="row"><span>Ledge height</span><span id="pet-ledge-val">14</span></label>
+              <input type="range" id="pet-ledge" min="0" max="80" step="1" value="14" />
+              <label class="row"><span>Sit offset</span><span id="pet-sit-val">18</span></label>
+              <input type="range" id="pet-sit" min="0" max="80" step="1" value="18" />
+              <label class="toggle"><input type="checkbox" id="pet-click" checked /> Click-to-move</label>
+              <label class="toggle"><input type="checkbox" id="pet-drag" checked /> Drag</label>
+              <label class="toggle"><input type="checkbox" id="pet-random" /> Random move</label>
+              <label class="toggle"><input type="checkbox" id="pet-cursor" /> Cursor tracking</label>
+              <p class="note">Markers</p>
+              <label class="toggle"><input type="checkbox" id="mk-feet" /> Feet</label>
+              <label class="toggle"><input type="checkbox" id="mk-hips" /> Hips</label>
+              <label class="toggle"><input type="checkbox" id="mk-box" /> Box</label>
+              <label class="toggle"><input type="checkbox" id="mk-origin" /> Origin</label>
+              <label class="toggle"><input type="checkbox" id="mk-hit" /> Hit area</label>
+              <div class="btn-row">
+                <button type="button" data-reset="pet">Reset pet</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="section">
+            <summary>Presets &amp; persistence</summary>
+            <div class="body">
+              <div class="btn-row">
+                <button type="button" data-preset="default">Default studio</button>
+                <button type="button" data-preset="flat-hero">Flat hero look</button>
+                <button type="button" data-preset="soft-pbr">Soft PBR</button>
+                <button type="button" data-preset="pet-calm">Pet calm</button>
+              </div>
+              <p class="note">Settings auto-save to localStorage.</p>
+            </div>
+          </details>
         </div>
-      </details>
-    </aside>
+      </aside>
+    </div>
+
+    <footer class="timeline">
+      <div class="btn-row" style="margin:0">
+        <button type="button" id="tl-play">▶</button>
+        <button type="button" id="tl-pause">❚❚</button>
+      </div>
+      <input type="range" id="tl-scrub" min="0" max="1000" step="1" value="0" />
+      <div class="time"><span id="tl-time">0.00</span> / <span id="tl-dur">0.00</span>s · <span id="tl-clip">—</span></div>
+    </footer>
   </div>
 
-  <div id="pet-overlay">
+  <!-- Desktop-pet overlay: fixed under body, pointer-events none except hit area -->
+  <div id="pet-overlay" hidden>
     <canvas id="pet-canvas"></canvas>
-    <div id="pet-hit" title="Drag Mini Lynn"></div>
+    <div id="pet-hit" title="Mascot hit area"></div>
+    <div class="marker feet" id="mk-el-feet" hidden></div>
+    <div class="marker hips" id="mk-el-hips" hidden></div>
+    <div class="marker box" id="mk-el-box" hidden></div>
+    <div class="marker origin" id="mk-el-origin" hidden></div>
+    <div class="marker hit" id="mk-el-hit" hidden></div>
   </div>
 
   <script type="module" src="js/mascot-preview.js"></script>
