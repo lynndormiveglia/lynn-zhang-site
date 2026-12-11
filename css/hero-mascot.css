@@ -17,8 +17,9 @@
     Overlap the Amalfi strokes (z-index above signature). Size is 80% of the
     prior ~281px figure so she stays readable without dominating the name.
   */
-  top: calc(52% + (100vh / 7.5) * 0.12);
-  top: calc(52% + (100dvh / 7.5) * 0.12);
+  /* +15% of hero height down with portrait + signature */
+  top: calc(67% + (100vh / 7.5) * 0.12);
+  top: calc(67% + (100dvh / 7.5) * 0.12);
   bottom: auto;
   height: clamp(11.2rem, 27.2vh, 16rem);
   z-index: 7; /* above portrait (5) and signature (1 / phone 6) */
@@ -53,7 +54,7 @@
   .hero-mascot-lane {
     left: 38%;
     right: 0;
-    top: calc(81% + 0.72em);
+    top: calc(96% + 0.72em);
     bottom: auto;
     height: clamp(6.8rem, 28.8vw, 8.8rem);
     z-index: 7;

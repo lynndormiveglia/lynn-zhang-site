@@ -292,13 +292,13 @@ a {
 .hero-portrait {
   position: absolute;
   left: var(--page-pad);
-  bottom: -15%; /* was -5%; moved down 10% of hero height */
+  bottom: -30%; /* was -15%; +15% of hero height down */
   top: auto;
   z-index: 5; /* in front of signature + value band */
   display: block;
-  height: 88%;
+  height: 101.2%; /* was 88%; +15% bigger */
   width: auto;
-  max-width: min(38%, 25rem);
+  max-width: min(43.7%, 28.75rem);
   object-fit: contain;
   object-position: left bottom;
   pointer-events: none;
@@ -330,8 +330,8 @@ a {
   color: #722b42;
   pointer-events: none;
   user-select: none;
-  /* box height = hero height; was 20%, move up 10% → 10% */
-  transform: translateY(10%);
+  /* box height = hero height; was 10%, +15% of hero height down → 25% */
+  transform: translateY(25%);
 }
 
 /* —— Value band —— */
@@ -1942,15 +1942,15 @@ a {
 
   /* Phone: portrait down another 10% of hero height from desktop/shared seat */
   .hero-portrait {
-    bottom: -25%; /* was -15%; +10% of hero height */
+    bottom: -40%; /* was -25%; +15% of hero height down with desktop */
   }
 
   /* Phone: signature to the right of portrait, same vertical center */
   .hero-signature {
     left: 38%;
     right: 0;
-    /* Portrait: bottom -25%, height 88% → center at 81% of hero-media */
-    top: 81%;
+    /* Portrait seat shifted +15% hero; keep signature aligned */
+    top: 96%;
     bottom: auto;
     height: auto;
     z-index: 6;

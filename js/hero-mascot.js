@@ -28,8 +28,10 @@ const CONFIG = {
   crossfadeToWalk: 0.45,
   crossfadeToIdle: 0.6,
   yawBlendSec: 0.45,
-  idleYawDeg: 45, // three-quarter front, toward screen-right
-  walkYawDeg: 65, // side profile, facing screen-right
+  // +180° turns the known screen-right pose around so walk reads toward screen-left
+  idleYawDeg: 225,
+  walkYawDeg: 245,
+  faceLeft: false,
   cameraElevationDeg: 15,
   flatShading: true,
   roughness: 1,
@@ -267,7 +269,7 @@ async function boot() {
     const deg = THREE.MathUtils.lerp(yawFrom, yawTo, smoothstep(yawT));
     // Yaw around Y; forwardSign corrects Mixamo facing so 0° ≈ toward camera
     root.rotation.y = THREE.MathUtils.degToRad(deg) * forwardSign;
-    // Keep scale.x positive — face screen-right (no faceLeft mirror)
+    // Keep scale.x positive; yaw 225/245 turns the figure so walk reads screen-left
     root.scale.x = Math.abs(root.scale.y);
   }
 
@@ -426,7 +428,7 @@ async function boot() {
       return CONFIG.idleYawDeg;
     },
     get faceLeft() {
-      return false;
+      return !!CONFIG.faceLeft;
     },
     get scaleX() {
       return root ? root.scale.x : null;
