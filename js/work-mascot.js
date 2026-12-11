@@ -19,7 +19,7 @@ const CONFIG = {
    * (same sense as the earlier hero facing tweak). 45° faces her more toward
    * the viewer from the seated bind.
    */
-  faceViewerYawDeg: 45,
+  faceViewerYawDeg: -45,
   sitPlayback: 1,
   lookPlayback: 1,
   sitCrossfade: 0.28,
@@ -31,7 +31,7 @@ const CONFIG = {
   ambient: 0.38,
   exposure: 1.2,
   /** Generous pad so seated + standing look-around stay inside the ortho frustum */
-  cameraPad: 1.32,
+  cameraPad: 1.38,
   cameraElevationDeg: 8,
   seatBiasY: 0.02,
 };

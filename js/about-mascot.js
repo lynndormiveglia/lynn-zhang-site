@@ -1,9 +1,9 @@
 /**
  * About Mini Lynn — fixed companion.
- * Idle: Idle_3 ↔ Idle_15. Hover: Curious_Look_Around once.
- * Homepage click / Contact link hover|focus: Gentlemans_Bow (no restart mid-bow;
- *   skip if she's off-screen for link triggers).
- * about.html click/tap: Hip_Hop_Dance once (wins over look).
+ * Idle: single looping clip (no auto Idle_3 ↔ Idle_15 rotation).
+ * Hover: Curious_Look_Around once; leave returns immediately to the current idle.
+ * Homepage: Idle_3 loop. Click / Contact link hover|focus → Gentlemans_Bow, then Idle_3.
+ * about.html: starts Idle_3; click/tap toggles Idle_3 ↔ Idle_15 with a short crossfade.
  * Does not touch the hero walk.
  */
 import * as THREE from "three";
@@ -18,31 +18,25 @@ const CONFIG = {
     idleB: "Idle_15",
     look: "Curious_Look_Around",
     bow: "Gentlemans_Bow",
-    dance: "Hip_Hop_Dance",
     allowed: [
       "Idle_3",
       "Idle_15",
       "Curious_Look_Around",
       "Gentlemans_Bow",
-      "Hip_Hop_Dance",
     ],
   },
   faceViewerYawDeg: 0,
   idlePlayback: 1,
   lookPlayback: 1,
   bowPlayback: 1,
-  dancePlayback: 1,
-  idleCrossfade: 0.35,
-  idleSwitchMinSec: 6,
-  idleSwitchMaxSec: 10,
+  idleCrossfade: 0.25,
   flatShading: true,
   roughness: 1,
   metalness: 0,
   dirLight: 1.45,
   ambient: 0.38,
   exposure: 1.2,
-  // Extra pad on about.html so Hip_Hop_Dance arms/feet stay in frame
-  cameraPad: isAboutPage ? 1.22 : 1.08,
+  cameraPad: isAboutPage ? 1.12 : 1.08,
   cameraElevationDeg: 8,
 };
 
@@ -96,25 +90,15 @@ async function boot() {
   const actions = new Map();
   let currentName = "";
   let currentAction = null;
-  let phase = "idle"; // idle | look | bow | dance
+  let phase = "idle"; // idle | look | bow
+  // Homepage stays on Idle_3; about.html click toggles 0 ↔ 1
   let idleIndex = 0;
-  let idleStartedAt = 0;
-  let idleSwitchAt = 0;
   let hoverLookPlayed = false;
   let returnTimer = 0;
   let visible = true;
 
   function idleName() {
     return idleIndex === 0 ? CONFIG.clips.idleA : CONFIG.clips.idleB;
-  }
-
-  function nextIdleSwitchDelay(clipDur) {
-    const loopSec = clipDur / Math.max(0.01, CONFIG.idlePlayback);
-    return THREE.MathUtils.clamp(
-      loopSec,
-      CONFIG.idleSwitchMinSec,
-      CONFIG.idleSwitchMaxSec
-    );
   }
 
   function resize() {
@@ -229,30 +213,24 @@ async function boot() {
     }
   }
 
-  function armIdleSwitch() {
-    const act = getAction(idleName());
-    const dur = act ? act.getClip().duration : 8;
-    idleStartedAt = performance.now();
-    idleSwitchAt = idleStartedAt + nextIdleSwitchDelay(dur) * 1000;
-  }
-
   function startIdle(crossfade) {
     phase = "idle";
     clearReturnTimer();
     const fade = crossfade == null ? CONFIG.idleCrossfade : crossfade;
     playClip(idleName(), fade, CONFIG.idlePlayback, false);
-    armIdleSwitch();
   }
 
-  function flipIdle() {
-    if (phase !== "idle" || reduceMotion) return;
+  /** about.html only: Idle_3 ↔ Idle_15 */
+  function toggleAboutIdle() {
+    if (reduceMotion) return;
+    if (phase === "bow") return;
     idleIndex = idleIndex === 0 ? 1 : 0;
     startIdle(CONFIG.idleCrossfade);
   }
 
   function playLook() {
     if (reduceMotion) return;
-    if (phase === "bow" || phase === "dance" || phase === "look") return;
+    if (phase === "bow" || phase === "look") return;
     if (hoverLookPlayed) return;
     const look = getAction(CONFIG.clips.look);
     if (!look) return;
@@ -289,30 +267,8 @@ async function boot() {
     }, Math.ceil(dur * 1000) + 80);
   }
 
-  function playDance() {
-    if (reduceMotion) return;
-    if (phase === "dance") return;
-    const dance = getAction(CONFIG.clips.dance);
-    if (!dance) return;
-    // Dance wins over look-around
-    phase = "dance";
-    clearReturnTimer();
-    playClip(CONFIG.clips.dance, 0.18, CONFIG.dancePlayback, true);
-    // Reframe once the dance pose expands limbs
-    requestAnimationFrame(() => {
-      frameCameraToModel();
-      requestAnimationFrame(frameCameraToModel);
-    });
-    const dur =
-      dance.getClip().duration / Math.max(0.01, CONFIG.dancePlayback);
-    returnTimer = window.setTimeout(() => {
-      returnTimer = 0;
-      if (phase === "dance") startIdle(0.25);
-    }, Math.ceil(dur * 1000) + 80);
-  }
-
   function playClickAction() {
-    if (isAboutPage) playDance();
+    if (isAboutPage) toggleAboutIdle();
     else playBow();
   }
 
@@ -356,7 +312,6 @@ async function boot() {
       CONFIG.clips.idleB,
       CONFIG.clips.look,
       CONFIG.clips.bow,
-      CONFIG.clips.dance,
     ];
     for (const need of required) {
       if (!actions.has(need)) throw new Error(`Missing clip ${need}`);
@@ -402,7 +357,7 @@ async function boot() {
     });
     hit.addEventListener("pointerleave", () => {
       hoverLookPlayed = false;
-      // Stop look-around immediately; dance/bow still finish to the end
+      // Stop look-around immediately; bow still finishes to the end
       if (phase === "look") startIdle(0.25);
     });
   }
@@ -432,11 +387,6 @@ async function boot() {
     const dt = Math.min(0.05, clock.getDelta());
     if (mixer && visible && !reduceMotion) {
       mixer.update(dt);
-      if (phase === "idle" && performance.now() >= idleSwitchAt) {
-        flipIdle();
-      }
-      // Keep dance limbs framed as the clip moves
-      if (phase === "dance") frameCameraToModel();
     } else if (mixer && visible && reduceMotion) {
       mixer.update(0);
     }
@@ -452,6 +402,9 @@ async function boot() {
     get phase() {
       return phase;
     },
+    get idle() {
+      return idleName();
+    },
     get status() {
       return root && mixer ? "Playing" : "Loading";
     },
@@ -463,7 +416,7 @@ async function boot() {
     },
     config: CONFIG,
     bow: playBow,
-    dance: playDance,
     look: playLook,
+    toggleIdle: toggleAboutIdle,
   };
 }
