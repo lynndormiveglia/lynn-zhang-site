@@ -28,9 +28,9 @@ const CONFIG = {
   crossfadeToWalk: 0.45,
   crossfadeToIdle: 0.6,
   yawBlendSec: 0.45,
-  // 225/245 = screen-left walk; +45° CCW turns face toward camera
-  idleYawDeg: 270,
-  walkYawDeg: 290,
+  // screen-left walk; +45° CCW again toward camera (from 270/290)
+  idleYawDeg: 315,
+  walkYawDeg: 335,
   faceLeft: false,
   cameraElevationDeg: 15,
   flatShading: true,
