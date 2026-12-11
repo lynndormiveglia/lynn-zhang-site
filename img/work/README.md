@@ -68,17 +68,23 @@ Shared lightbox + phone scroll-snap carousel. **Placeholders: 0**
 ---
 
 ## `poppi/` — work-poppi.html
-**Existing:** `cover.png`, `thumb.png` (hero uses `cover.png`)
+**On disk:** `cover.png`, `thumb.png` (hero uses `cover.png`, uncropped),
+`approach-01-survey-methodology.jpg`,
+`approach-02-china-aesthetic-insights.jpg`,
+`approach-03-brand-voice-authenticity.jpg`,
+`approach-04-engagement-trial-funnel.jpg`,
+`approach-05-deck-review-illustration.png`
 
-| Expected file | Section | Aspect / size |
-|---|---|---|
-| `approach-01-survey.jpg` | Approach 01 | ~1000×700 |
-| `approach-02-focus-group.jpg` | Approach 02 | ~1000×700 |
-| `approach-03-data-story.jpg` | Approach 03 (featured) | ~1000×700 |
-| `approach-04-funnel.jpg` | Approach 04 (featured) | ~1000×700 |
-| `approach-05-pressure-test.jpg` | Approach 05 | ~1000×700 |
+| File | Section |
+|---|---|
+| `cover.png` | Hero |
+| `approach-01-survey-methodology.jpg` | Approach 01 |
+| `approach-02-china-aesthetic-insights.jpg` | Approach 02 |
+| `approach-03-brand-voice-authenticity.jpg` | Approach 03 |
+| `approach-04-engagement-trial-funnel.jpg` | Approach 04 |
+| `approach-05-deck-review-illustration.png` | Approach 05 |
 
-**Placeholders: 5**
+16/9 product-shot frames, captions, lightbox. **Placeholders: 0**
 
 ---
 

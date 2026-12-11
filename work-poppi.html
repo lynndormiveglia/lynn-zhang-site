@@ -4,10 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>poppi Case Study — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2418" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2418" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2421" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2421" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2421" />
+  <style>
+    /* Approach: shared product-shot frames (16/9 contain — no crop, no oversized portraits) */
+    @media (min-width: 741px) {
+      .page-poppi .case-study-process-row {
+        grid-template-columns: 3.5rem minmax(0, 1.1fr) 0.77fr;
+        gap: 1.55rem;
+        align-items: center;
+      }
+
+      .page-poppi .case-study-process-copy {
+        max-width: 88%;
+      }
+    }
+
+    .page-poppi .poppi-shot-slot {
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .page-poppi .poppi-shot-slot .case-study-media--process {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #f4eeec;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
+      border: 1px solid rgba(114, 43, 66, 0.06);
+    }
+
+    .page-poppi .poppi-shot-slot .case-study-media--process img {
+      object-fit: contain;
+      object-position: center;
+      background: #f4eeec;
+    }
+
+    @media (max-width: 740px) {
+      .page-poppi .poppi-shot-slot {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body class="page-work page-case-study">
+<body class="page-work page-case-study page-poppi">
   <header class="hanging-nav" data-reveal="nav">
     <a class="brand" href="index.html">LYNN ZHANG</a>
     <button
@@ -175,16 +222,28 @@
               industry insiders.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process"
-            role="img"
-            aria-label="Survey design visual placeholder"
-          >
-            <img
-              src="img/work/poppi/approach-01-survey.jpg"
-              alt="Survey design visual"
-              onerror="this.remove()"
-            />
+          <div class="poppi-shot-slot" data-lightbox-gallery="poppi-a01">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/poppi/approach-01-survey-methodology.jpg"
+                data-lightbox-caption="Survey methodology"
+                data-lightbox-alt="poppi deck slide outlining survey structure and Gen Z respondent demographics"
+                aria-label="Open Survey methodology image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/poppi/approach-01-survey-methodology.jpg"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Survey methodology</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -199,16 +258,28 @@
               so their first impressions were unfiltered.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process"
-            role="img"
-            aria-label="China focus group visual placeholder"
-          >
-            <img
-              src="img/work/poppi/approach-02-focus-group.jpg"
-              alt="China focus group visual"
-              onerror="this.remove()"
-            />
+          <div class="poppi-shot-slot" data-lightbox-gallery="poppi-a02">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/poppi/approach-02-china-aesthetic-insights.jpg"
+                data-lightbox-caption="China aesthetic insights"
+                data-lightbox-alt="poppi deck slide on Chinese Gen Z aesthetic preferences: visual simplicity signals quality"
+                aria-label="Open China aesthetic insights image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/poppi/approach-02-china-aesthetic-insights.jpg"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">China aesthetic insights</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -225,16 +296,28 @@
               client's question, and mapped how they connected.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process case-study-media--featured"
-            role="img"
-            aria-label="Data story visual placeholder"
-          >
-            <img
-              src="img/work/poppi/approach-03-data-story.jpg"
-              alt="Data story visual"
-              onerror="this.remove()"
-            />
+          <div class="poppi-shot-slot" data-lightbox-gallery="poppi-a03">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/poppi/approach-03-brand-voice-authenticity.jpg"
+                data-lightbox-caption="Brand voice vs authenticity"
+                data-lightbox-alt="Survey charts showing Gen Z wants authenticity while poppi reads as fun"
+                aria-label="Open Brand voice vs authenticity image"
+              >
+                <div class="case-study-media case-study-media--process case-study-media--featured">
+                  <img
+                    src="img/work/poppi/approach-03-brand-voice-authenticity.jpg"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Brand voice vs authenticity</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -253,16 +336,28 @@
               one clear answer.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process case-study-media--featured"
-            role="img"
-            aria-label="Funnel visual placeholder"
-          >
-            <img
-              src="img/work/poppi/approach-04-funnel.jpg"
-              alt="Funnel visual"
-              onerror="this.remove()"
-            />
+          <div class="poppi-shot-slot" data-lightbox-gallery="poppi-a04">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/poppi/approach-04-engagement-trial-funnel.jpg"
+                data-lightbox-caption="Engagement → trial funnel"
+                data-lightbox-alt="Conclusion slide: social virality drives engagement, taste decides trial"
+                aria-label="Open Engagement to trial funnel image"
+              >
+                <div class="case-study-media case-study-media--process case-study-media--featured">
+                  <img
+                    src="img/work/poppi/approach-04-engagement-trial-funnel.jpg"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Engagement → trial funnel</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -276,16 +371,28 @@
               presented to poppi's brand team and led a live Q&amp;A.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process"
-            role="img"
-            aria-label="Presentation pressure-test visual placeholder"
-          >
-            <img
-              src="img/work/poppi/approach-05-pressure-test.jpg"
-              alt="Presentation pressure-test visual"
-              onerror="this.remove()"
-            />
+          <div class="poppi-shot-slot" data-lightbox-gallery="poppi-a05">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/poppi/approach-05-deck-review-illustration.png"
+                data-lightbox-caption="Final deck review"
+                data-lightbox-alt="Illustration of final deck review checklist with before and after chart boards"
+                aria-label="Open Final deck review image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/poppi/approach-05-deck-review-illustration.png"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Final deck review</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -422,7 +529,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2418" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2418" defer></script>
+  <script src="js/main.js?v=20261210-2421" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2421" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2421" defer></script>
 </body>
 </html>
