@@ -421,8 +421,8 @@ async function boot() {
   function beginSequence() {
     recalcPath();
     calibrateStride();
-    screenX = pathMin; // start at signature left
-    travelDir = 1; // walk right → turn → walk left → turn → …
+    screenX = pathMax; // start at signature right
+    travelDir = -1; // walk left first → turn → walk right → …
     arriving = false;
     yawLocked = false;
     pausedOffscreen = false;
