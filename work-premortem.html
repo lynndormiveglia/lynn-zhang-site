@@ -8,9 +8,9 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2409" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2409" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2409" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2410" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2410" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2410" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -179,11 +179,16 @@
       background: #f4eeec;
     }
 
-    /* Approach rows: ~25% narrower media column on desktop; phone keeps stacked layout */
+    /* Approach rows: ~25% narrower media; text ~12% tighter; extra space to gap */
     @media (min-width: 741px) {
       .page-premortem .case-study-process-row {
-        grid-template-columns: 3.5rem 1.26fr 0.77fr;
+        grid-template-columns: 3.5rem minmax(0, 1.1fr) 0.77fr;
+        gap: 1.55rem;
         align-items: center;
+      }
+
+      .page-premortem .case-study-process-copy {
+        max-width: 88%;
       }
     }
 
@@ -901,8 +906,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2409" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2409" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2409" defer></script>
+  <script src="js/main.js?v=20261210-2410" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2410" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2410" defer></script>
 </body>
 </html>

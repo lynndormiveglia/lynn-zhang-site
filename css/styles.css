@@ -3712,27 +3712,38 @@ html:has(body.page-blog-post--dual) {
 
 .case-study-pipeline {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  height: 126px;
-  padding: 0.75rem;
+  gap: clamp(0.1rem, 0.55vw, 0.3rem);
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: clamp(3.75rem, 18vw, 126px);
+  padding: clamp(0.4rem, 1.6vw, 0.75rem) clamp(0.2rem, 1vw, 0.75rem);
   background: #fafafa;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.68rem;
+  font-size: clamp(0.42rem, 1.55vw + 0.18rem, 0.68rem);
+  letter-spacing: clamp(-0.02em, 0.1vw, 0);
   color: var(--maroon);
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .case-study-pipeline span {
+  flex: 0 0 auto;
   background: rgba(114, 43, 66, 0.08);
-  padding: 0.45em 0.4em;
+  padding: clamp(0.28em, 0.7vw, 0.45em) clamp(0.18em, 0.55vw, 0.4em);
+  white-space: nowrap;
 }
 
 .case-study-pipeline b {
+  flex: 0 0 auto;
   color: var(--maroon);
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .case-study-closing-grid {
