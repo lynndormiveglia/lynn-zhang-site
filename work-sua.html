@@ -8,9 +8,9 @@
     content="Lynn Zhang's Su A Pub marketing and small-business entrepreneurship case study, Nanjing, 2021–2022."
   />
   <title>Su A Pub Case Study — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261211-0535" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261211-0535" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261211-0535" />
+  <link rel="stylesheet" href="css/styles.css?v=20261211-0550" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261211-0550" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261211-0550" />
   <style>
     /* Su A only — shared case chrome stays in styles.css */
     .page-sua .sua-metrics {
@@ -105,15 +105,21 @@
       color: rgba(10, 10, 10, 0.62);
     }
 
-    /* Approach 03: KPIs under copy; two photos side-by-side on the right */
+    /* Approach 03: full-width KPI strip under text + photos (end-to-end of step) */
+    .page-sua .case-study-process-row--community {
+      align-items: start;
+    }
+
     .page-sua .sua-community-kpis {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: 0;
-      margin: 1.1rem 0 0;
-      padding: 0 1.15rem;
-      box-sizing: border-box;
+      grid-column: 1 / -1;
       width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 1rem 0 0;
+      padding: 0 1.15rem;
       border-top: 1px solid rgba(114, 43, 66, 0.22);
       border-bottom: 1px solid rgba(10, 10, 10, 0.1);
     }
@@ -163,14 +169,6 @@
       color: rgba(10, 10, 10, 0.55);
     }
 
-    @media (min-width: 741px) {
-      .page-sua .case-study-process-row--community .sua-community-kpis {
-        /* Break out past the copy column into the row gap / spare width */
-        width: calc(100% + clamp(4.5rem, 14vw, 11rem));
-        max-width: none;
-      }
-    }
-
     /* Approach 03 photo pair — shared .case-study-shot-slot frames; 2-up on desktop + phone */
     .page-sua .sua-community-gallery {
       display: grid;
@@ -199,8 +197,31 @@
     @media (min-width: 741px) {
       .page-sua .case-study-process-row--community {
         grid-template-columns: 3.5rem minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 1.45rem;
+        column-gap: 1.45rem;
+        row-gap: 0;
         align-items: start;
+      }
+
+      .page-sua .case-study-process-row--community > .case-study-process-num {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .page-sua .case-study-process-row--community > .case-study-process-copy {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .page-sua .case-study-process-row--community > .case-study-process-media {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .page-sua .case-study-process-row--community > .sua-community-kpis {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        max-width: none;
       }
     }
 
@@ -257,12 +278,16 @@
         min-width: 0;
       }
 
-      .page-sua .sua-community-kpis {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      .page-sua .case-study-process-row--community > .sua-community-kpis {
+        grid-column: 1 / -1;
         width: 100%;
         max-width: 100%;
         padding: 0 0.65rem;
         overflow-wrap: anywhere;
+      }
+
+      .page-sua .sua-community-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .page-sua .sua-community-kpis .sua-kpi {
@@ -535,24 +560,6 @@
               midnight, we served free congee or chicken soup. We wanted the pub
               to feel like coming home.
             </p>
-            <div
-              class="sua-community-kpis"
-              aria-label="Community Building metrics"
-            >
-              <div class="sua-kpi-eyebrow">Community Building</div>
-              <div class="sua-kpi">
-                <strong>4,000+</strong>
-                <span>WeChat Official Account followers</span>
-              </div>
-              <div class="sua-kpi">
-                <strong>2,000+</strong>
-                <span>WeChat community members</span>
-              </div>
-              <div class="sua-kpi">
-                <strong>700+</strong>
-                <span>Average reads per event post</span>
-              </div>
-            </div>
           </div>
           <div class="case-study-process-media">
             <div
@@ -604,6 +611,24 @@
             <p class="case-study-shot-caption">
               A few real moments from inside the pub. Original photographs.
             </p>
+          </div>
+          <div
+            class="sua-community-kpis"
+            aria-label="Community Building metrics"
+          >
+            <div class="sua-kpi-eyebrow">Community Building</div>
+            <div class="sua-kpi">
+              <strong>4,000+</strong>
+              <span>WeChat Official Account followers</span>
+            </div>
+            <div class="sua-kpi">
+              <strong>2,000+</strong>
+              <span>WeChat community members</span>
+            </div>
+            <div class="sua-kpi">
+              <strong>700+</strong>
+              <span>Average reads per event post</span>
+            </div>
           </div>
         </div>
       </section>
@@ -664,8 +689,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261211-0535" defer></script>
-  <script src="js/case-scrollspy.js?v=20261211-0535" defer></script>
-  <script src="js/case-lightbox.js?v=20261211-0535" defer></script>
+  <script src="js/main.js?v=20261211-0550" defer></script>
+  <script src="js/case-scrollspy.js?v=20261211-0550" defer></script>
+  <script src="js/case-lightbox.js?v=20261211-0550" defer></script>
 </body>
 </html>
