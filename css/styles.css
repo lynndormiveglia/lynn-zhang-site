@@ -1559,6 +1559,107 @@ a {
   color: var(--ink);
 }
 
+/* Inline hobby words — maroon underline hover/focus targets */
+.about-hobby {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  color: inherit; /* keep body text color */
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-color: #722b42;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-hobby:hover,
+.about-hobby:focus-visible,
+.about-hobby.is-active {
+  text-decoration-thickness: 2px;
+}
+
+.about-hobby:focus-visible {
+  outline: 2px solid #722b42;
+  outline-offset: 3px;
+}
+
+/*
+  Hobby photo stage — absolute in the About panel’s empty right space.
+  Does not affect document flow. Clear of Contact + About Mini Lynn.
+*/
+.about-hobby-stage {
+  position: absolute;
+  right: clamp(6.75rem, 11vw, 9rem); /* leave lane for About Mini Lynn */
+  top: clamp(4.5rem, 10vh, 6.5rem);
+  width: min(13.5rem, 22vw);
+  aspect-ratio: 3 / 4;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.about-hobby-stage.is-on {
+  opacity: 1;
+}
+
+.about-hobby-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+  background: #e8e8e8;
+}
+
+.about-hobby-photo.is-on {
+  opacity: 1;
+}
+
+@media (max-width: 560px) {
+  /*
+    Phone (no hover): photo sits below the paragraph when a word is tapped.
+    Still out of Contact / mascot; no layout shift when hidden (max-height).
+  */
+  .about-hobby-stage {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: min(100%, 14rem);
+    max-height: 0;
+    aspect-ratio: auto;
+    margin: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.35s var(--ease),
+      max-height 0.35s var(--ease),
+      margin 0.35s var(--ease);
+  }
+
+  .about-hobby-stage.is-on {
+    max-height: 18rem;
+    aspect-ratio: 3 / 4;
+    margin: 0.75rem 0 0.15rem;
+    opacity: 1;
+  }
+
+  .about-hobby-photo {
+    position: absolute;
+  }
+}
+
 /* Burgundy CTA button under bio — muted burgundy + white text */
 .about-more-arrow {
   display: inline-block;

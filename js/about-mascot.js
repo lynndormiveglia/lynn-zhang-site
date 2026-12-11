@@ -402,6 +402,8 @@ async function boot() {
     });
     hit.addEventListener("pointerleave", () => {
       hoverLookPlayed = false;
+      // Stop look-around immediately; dance/bow still finish to the end
+      if (phase === "look") startIdle(0.25);
     });
   }
 

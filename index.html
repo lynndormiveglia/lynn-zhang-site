@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2250" />
-  <link rel="stylesheet" href="css/hero-mascot.css?v=20261210-2250" />
-  <link rel="stylesheet" href="css/about-mascot.css?v=20261210-2250" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2255" />
+  <link rel="stylesheet" href="css/hero-mascot.css?v=20261210-2255" />
+  <link rel="stylesheet" href="css/about-mascot.css?v=20261210-2255" />
   <script type="importmap">
   {
     "imports": {
@@ -260,9 +260,40 @@
               U.S. I started out making films, then co-ran a bar where every
               marketing dollar had to earn its place. Working across cultures
               taught me that good marketing starts with truly understanding people.
-              Off the clock, I ski, scuba dive, ride horses, and I've skydived
+              Off the clock, I
+              <button type="button" class="about-hobby" data-hobby="ski">ski</button>,
+              <button type="button" class="about-hobby" data-hobby="scuba">scuba dive</button>,
+              <button type="button" class="about-hobby" data-hobby="horse">ride horses</button>,
+              and I've
+              <button type="button" class="about-hobby" data-hobby="skydive">skydived</button>
               from 13,000 feet.
             </p>
+            <div class="about-hobby-stage" aria-hidden="true">
+              <img
+                class="about-hobby-photo"
+                data-hobby="ski"
+                src="img/about-ski.jpg"
+                alt="Lynn skiing"
+              />
+              <img
+                class="about-hobby-photo"
+                data-hobby="scuba"
+                src="img/about-scuba.jpg"
+                alt="Lynn scuba diving"
+              />
+              <img
+                class="about-hobby-photo"
+                data-hobby="horse"
+                src="img/about-horse.jpg"
+                alt="Lynn riding horses"
+              />
+              <img
+                class="about-hobby-photo"
+                data-hobby="skydive"
+                src="img/about-skydive.jpg"
+                alt="Skydiving placeholder"
+              />
+            </div>
             <a
               class="about-more-arrow"
               href="about.html"
@@ -410,8 +441,8 @@
     </button>
   </aside>
 
-  <script src="js/main.js?v=20261210-2250"></script>
-  <script type="module" src="js/hero-mascot.js?v=20261210-2250"></script>
-  <script type="module" src="js/about-mascot.js?v=20261210-2250"></script>
+  <script src="js/main.js?v=20261210-2255"></script>
+  <script type="module" src="js/hero-mascot.js?v=20261210-2255"></script>
+  <script type="module" src="js/about-mascot.js?v=20261210-2255"></script>
 </body>
 </html>
