@@ -30,8 +30,8 @@
 
 .hero-mascot-walker {
   position: absolute;
-  /* Park into the signature; no horizontal screen travel */
-  left: 40%;
+  /* Park on the descending g in “Zhang”; no horizontal screen travel */
+  left: 92.5%;
   bottom: 0;
   width: clamp(7.2rem, 14.4vw, 10.4rem);
   height: 100%;

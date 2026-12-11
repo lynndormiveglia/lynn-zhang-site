@@ -28,9 +28,8 @@ const CONFIG = {
   crossfadeToWalk: 0.45,
   crossfadeToIdle: 0.6,
   yawBlendSec: 0.45,
-  idleYawDeg: 45, // three-quarter (mirrored left via faceLeft)
-  walkYawDeg: 65, // side profile (mirrored left via faceLeft)
-  faceLeft: true, // mirror so Red_Carpet_Walk reads toward screen-left
+  idleYawDeg: 45, // three-quarter front, toward screen-right
+  walkYawDeg: 65, // side profile, facing screen-right
   cameraElevationDeg: 15,
   flatShading: true,
   roughness: 1,
@@ -268,9 +267,8 @@ async function boot() {
     const deg = THREE.MathUtils.lerp(yawFrom, yawTo, smoothstep(yawT));
     // Yaw around Y; forwardSign corrects Mixamo facing so 0° ≈ toward camera
     root.rotation.y = THREE.MathUtils.degToRad(deg) * forwardSign;
-    // Mirror across Y so the walk reads toward screen-left without a double flip
-    const sx = Math.abs(root.scale.y) * (CONFIG.faceLeft ? -1 : 1);
-    root.scale.x = sx;
+    // Keep scale.x positive — face screen-right (no faceLeft mirror)
+    root.scale.x = Math.abs(root.scale.y);
   }
 
   function beginSequence() {
@@ -428,7 +426,7 @@ async function boot() {
       return CONFIG.idleYawDeg;
     },
     get faceLeft() {
-      return !!CONFIG.faceLeft;
+      return false;
     },
     get scaleX() {
       return root ? root.scale.x : null;
