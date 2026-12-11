@@ -579,17 +579,23 @@ a {
 
   .pillar-roll--art:hover,
   .pillar-roll--art.is-open {
+    align-self: flex-start; /* beat stretch so width can grow */
     overflow: visible;
     z-index: 4;
     /* Slightly wider than the Curiosity-sized column so the one-liner fits */
-    width: max(100%, min(51rem, calc(100vw - 22rem)));
+    width: max(100%, min(54rem, calc(100vw - 18rem)));
+    max-width: none;
   }
 
   .pillar-roll--art:hover .pillar-roll-panel,
-  .pillar-roll--art.is-open .pillar-roll-panel,
+  .pillar-roll--art.is-open .pillar-roll-panel {
+    width: 100%;
+  }
+
   .pillar-roll--art:hover .pillar-roll-desc,
   .pillar-roll--art.is-open .pillar-roll-desc {
     width: 100%;
+    overflow: visible;
   }
 }
 
