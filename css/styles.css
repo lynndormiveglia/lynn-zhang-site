@@ -3270,10 +3270,6 @@ html:has(body.page-blog-post--dual) {
   height: 110px;
 }
 
-.case-study-process-compare .case-study-shot-caption {
-  margin-top: 0.35rem;
-}
-
 .case-study-process-num {
   align-self: stretch;
   display: flex;
@@ -3631,11 +3627,22 @@ html:has(body.page-blog-post--dual) {
   grid-column: 1 / -1;
 }
 
+.case-study-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+/* Shared figure caption — Premortem Approach 05 “Early concept” / “Current design” look */
 .case-study-shot-caption {
-  margin: 0.4rem 0 0;
+  margin: 0.35rem 0 0;
+  padding: 0;
   font-family: var(--font-body);
   font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: rgba(10, 10, 10, 0.55);
+  text-transform: none; /* short title-style labels in HTML, not CSS uppercase */
 }
 
 .case-study-how-note {

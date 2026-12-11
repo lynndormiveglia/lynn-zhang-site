@@ -76,7 +76,7 @@ Recommended sizes assume 2× retina. Prefer JPG for photos, PNG for logos/UI scr
 
 | File | Section | Native size |
 |---|---|---|
-| `launch-no-pretesting.jpg` | The challenge · Approach 05 (Early concept) | 2560×1307 |
+| `launch-no-pretesting.jpg` | Approach 05 (Early concept) | 2560×1307 |
 | `simulate-campaign-plan.jpg` | Source for display crop (kept) | 2560×1307 |
 | `simulate-campaign-plan-display.jpg` | How it works gallery · Approach 05 (Current design) | 1600×1200 product shot |
 | `results-audience-segments.jpg` | Source (kept) | 645×1000 |
