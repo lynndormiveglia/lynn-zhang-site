@@ -5,8 +5,9 @@
   right: clamp(0.35rem, 1.2vw, 0.85rem);
   bottom: 1.5rem; /* 24px — raised from floor so she clears the page edge */
   z-index: 35;
-  width: 9.5rem; /* 152px — same as about.html */
-  height: 12rem; /* 192px */
+  /* 0.85× prior 9.5×12rem (152×192) — same as about.html */
+  width: 8.075rem;
+  height: 10.2rem;
   margin: 0;
   padding: 0;
   pointer-events: none;
@@ -63,8 +64,9 @@
 
 @media (max-width: 560px) {
   .work-mascot {
-    width: 5.625rem; /* 90px */
-    height: 7.1875rem; /* 115px */
+    /* 0.85× prior 5.625×7.1875rem (90×115) */
+    width: 4.78125rem;
+    height: 6.109375rem;
     right: 0.25rem;
     bottom: 0.875rem; /* 14px */
   }

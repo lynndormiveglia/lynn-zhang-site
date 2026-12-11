@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2428" />
-  <link rel="stylesheet" href="css/hero-mascot.css?v=20261210-2428" />
-  <link rel="stylesheet" href="css/about-mascot.css?v=20261210-2428" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2429" />
+  <link rel="stylesheet" href="css/about-mascot.css?v=20261210-2429" />
   <script type="importmap">
   {
     "imports": {
@@ -45,15 +44,6 @@
           alt="Portrait of Lynn Zhang"
         />
         <p class="hero-signature" aria-hidden="true">Lynn Zhang</p>
-        <div class="hero-mascot-lane" aria-hidden="true">
-          <div class="hero-mascot-walker">
-            <canvas
-              class="hero-mascot"
-              id="hero-mascot-canvas"
-              aria-hidden="true"
-            ></canvas>
-          </div>
-        </div>
       </div>
 
       <div class="value" data-reveal="value">
@@ -419,32 +409,33 @@
               </svg>
               Los Angeles, CA
             </p>
-            <p class="site-footer-year">© 2026</p>
+            <div class="site-footer-year-slot">
+              <aside
+                class="about-mascot site-footer-mascot is-offpanel"
+                id="about-mascot"
+                aria-hidden="true"
+                aria-label="Mini Lynn"
+              >
+                <button
+                  type="button"
+                  class="about-mascot-hit"
+                  id="about-mascot-hit"
+                  aria-label="Mini Lynn — tap for a bow"
+                >
+                  <canvas
+                    class="about-mascot-canvas"
+                    id="about-mascot-canvas"
+                    aria-hidden="true"
+                  ></canvas>
+                </button>
+              </aside>
+              <p class="site-footer-year">© 2026</p>
+            </div>
           </div>
         </div>
       </footer>
     </section>
   </main>
-
-  <aside
-    class="about-mascot is-offpanel"
-    id="about-mascot"
-    aria-hidden="true"
-    aria-label="Mini Lynn"
-  >
-    <button
-      type="button"
-      class="about-mascot-hit"
-      id="about-mascot-hit"
-      aria-label="Mini Lynn — tap for a bow"
-    >
-      <canvas
-        class="about-mascot-canvas"
-        id="about-mascot-canvas"
-        aria-hidden="true"
-      ></canvas>
-    </button>
-  </aside>
 
   <div
     class="desktop-view-note"
@@ -462,9 +453,8 @@
     </button>
   </div>
 
-  <script src="js/main.js?v=20261210-2428"></script>
-  <script type="module" src="js/about-hobbies.js?v=20261210-2428"></script>
-  <script type="module" src="js/hero-mascot.js?v=20261210-2428"></script>
-  <script type="module" src="js/about-mascot.js?v=20261210-2428"></script>
+  <script src="js/main.js?v=20261210-2429"></script>
+  <script type="module" src="js/about-hobbies.js?v=20261210-2429"></script>
+  <script type="module" src="js/about-mascot.js?v=20261210-2429"></script>
 </body>
 </html>

@@ -1795,6 +1795,7 @@ a {
   flex: 0 0 auto;
   background: #fafafb;
   color: #222327;
+  overflow: visible; /* Mini Lynn may stand above © 2026 */
 }
 
 .site-footer-inner {
@@ -1806,6 +1807,7 @@ a {
     var(--nav-inline)
     clamp(0.65rem, 1.4vh, 1rem);
   box-sizing: border-box;
+  overflow: visible;
 }
 
 .site-footer-main {
@@ -1938,12 +1940,23 @@ a {
 }
 
 .site-footer-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.55rem;
   border-top: 1px solid rgba(34, 35, 39, 0.2);
+  overflow: visible;
+}
+
+.site-footer-year-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  overflow: visible;
 }
 
 .site-footer-brand {

@@ -5,7 +5,7 @@
  * Homepage: Idle_3 loop. Click → Gentlemans_Bow (plays to end).
  * Homepage Contact link hover|focus → bow; leave/blur cancels bow → Idle_3.
  * about.html: starts Idle_3; click/tap toggles Idle_3 ↔ Idle_15 with a short crossfade.
- * Does not touch the hero walk.
+ * Homepage: docks in the footer year slot above © 2026 (no hero walk).
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -332,17 +332,26 @@ async function boot() {
   }
 
   function updateVisibility() {
-    const aboutPanel = document.querySelector("section.about");
     const wasVisible = visible;
-    if (!aboutPanel) {
+    // about.html: always on. Homepage: show when the Contact footer is onscreen.
+    if (isAboutPage) {
       visible = true;
       setMascotOnPanel(host, true);
       if (!wasVisible) revealWhenSized();
       return;
     }
-    const rect = aboutPanel.getBoundingClientRect();
+    const footer =
+      document.querySelector("#contact") ||
+      document.querySelector(".site-footer");
+    if (!footer) {
+      visible = true;
+      setMascotOnPanel(host, true);
+      if (!wasVisible) revealWhenSized();
+      return;
+    }
+    const rect = footer.getBoundingClientRect();
     const onscreen =
-      rect.bottom > 80 && rect.top < window.innerHeight - 40;
+      rect.bottom > 40 && rect.top < window.innerHeight - 20;
     visible = onscreen;
     setMascotOnPanel(host, onscreen);
     if (onscreen && (!wasVisible || canvas.width < 2 || canvas.height < 2)) {

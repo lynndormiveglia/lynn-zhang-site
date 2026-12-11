@@ -8,8 +8,9 @@
   right: clamp(0.65rem, 2vw, 1.35rem);
   bottom: clamp(0.55rem, 1.6vh, 1.1rem);
   z-index: 40;
-  width: 9.5rem; /* 152px @ 16px root — about.html reference */
-  height: 12rem; /* 192px */
+  /* 0.85× prior 9.5×12rem (152×192) */
+  width: 8.075rem;
+  height: 10.2rem;
   margin: 0;
   padding: 0;
   pointer-events: none; /* page scroll / links / text selection pass through */
@@ -75,23 +76,33 @@
 }
 
 /*
-  Homepage About+Contact snap: keep her in the About me band (above Contact).
-  Same canvas size as about.html. Overlay only — no page padding.
+  Homepage: docked in the footer year slot (absolute overlay above © 2026).
+  Does not add footer height; footer overflow must stay visible.
 */
-body:not(.page-about) .about-mascot {
-  right: clamp(0.45rem, 1.5vw, 1rem);
-  bottom: clamp(11.5rem, 28vh, 16rem);
+.site-footer-year-slot .about-mascot,
+body:not(.page-about) .about-mascot.site-footer-mascot {
+  position: absolute;
+  right: 0;
+  left: auto;
+  bottom: calc(100% + 0.12rem);
+  z-index: 5;
+  /* Same 0.85× size as about.html corner companion */
+  width: 8.075rem;
+  height: 10.2rem;
 }
 
 @media (max-width: 560px) {
   .about-mascot {
-    width: 5.625rem; /* 90px — about.html phone reference */
-    height: 7.1875rem; /* 115px */
+    /* 0.85× prior 5.625×7.1875rem (90×115) */
+    width: 4.78125rem;
+    height: 6.109375rem;
   }
 
-  body:not(.page-about) .about-mascot {
-    right: 0.35rem;
-    bottom: clamp(13.5rem, 42vh, 18rem); /* sit in About me, above Contact card */
+  .site-footer-year-slot .about-mascot,
+  body:not(.page-about) .about-mascot.site-footer-mascot {
+    width: 4.78125rem;
+    height: 6.109375rem;
+    bottom: calc(100% + 0.08rem);
   }
 
   .page-about .about-mascot {
