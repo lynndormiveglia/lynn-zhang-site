@@ -8,9 +8,9 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2405" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2405" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2405" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2406" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2406" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2406" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -56,6 +56,60 @@
 
     .page-premortem .premortem-challenge-copy {
       max-width: 46rem;
+    }
+
+    /* Demo CTA lives in the facts column under Tools */
+    .page-premortem .premortem-facts-cta {
+      margin-top: 0.15rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(10, 10, 10, 0.12);
+    }
+
+    .page-premortem .premortem-facts-tagline {
+      display: block;
+      margin: 0 0 0.45rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: rgba(10, 10, 10, 0.72);
+    }
+
+    .page-premortem .premortem-facts-demo {
+      display: inline-block;
+      margin: 0 0 0.3rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: #722b42;
+      text-decoration: none;
+    }
+
+    .page-premortem .premortem-facts-demo:hover,
+    .page-premortem .premortem-facts-demo:focus-visible {
+      opacity: 0.75;
+    }
+
+    .page-premortem .premortem-facts-demo:focus-visible {
+      outline: 2px solid #722b42;
+      outline-offset: 3px;
+    }
+
+    .page-premortem .premortem-facts-note {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-style: italic;
+      line-height: 1.35;
+      color: rgba(10, 10, 10, 0.45);
+    }
+
+    @media (max-width: 740px) {
+      .page-premortem .premortem-facts-cta {
+        grid-column: 1 / -1;
+      }
     }
 
     /* How it works: single row of four equal lightbox tiles */
@@ -234,21 +288,6 @@
             audience segments, so teams can catch risks before launch instead of
             managing backlash after.
           </p>
-          <p class="case-study-kicker">
-            Don't guess how a campaign will land. Simulate it first.
-          </p>
-          <div class="case-study-cta-row">
-            <a
-              class="case-study-demo-btn"
-              href="https://premortem-campaign-simulator.lovable.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Try the live Premortem campaign simulator demo (opens in new tab)"
-            >
-              Try the live demo <span aria-hidden="true">→</span>
-            </a>
-            <span class="case-study-cta-note">Best viewed on desktop</span>
-          </div>
         </div>
         <aside class="case-study-facts" aria-label="Project details">
           <div class="case-study-fact">
@@ -273,6 +312,20 @@
           <div class="case-study-fact">
             <strong>Tools</strong>
             <span>Lovable · Cursor · OpenAI and Gemini APIs · Claude</span>
+          </div>
+          <div class="case-study-fact premortem-facts-cta">
+            <span class="premortem-facts-tagline"
+              >Don't guess how a campaign will land. Simulate it first.</span
+            >
+            <a
+              class="premortem-facts-demo"
+              href="https://premortem-campaign-simulator.lovable.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Try the live Premortem campaign simulator demo (opens in new tab)"
+              >Try the live demo →</a
+            >
+            <span class="premortem-facts-note">Best viewed on desktop</span>
           </div>
         </aside>
       </div>
@@ -799,8 +852,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2405" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2405" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2405" defer></script>
+  <script src="js/main.js?v=20261210-2406" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2406" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2406" defer></script>
 </body>
 </html>
