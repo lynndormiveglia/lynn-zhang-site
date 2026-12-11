@@ -17,9 +17,9 @@
     Overlap the Amalfi strokes (z-index above signature). Size is 80% of the
     prior ~281px figure so she stays readable without dominating the name.
   */
-  /* +15% of hero height down with portrait + signature */
-  top: calc(67% + (100vh / 7.5) * 0.12);
-  top: calc(67% + (100dvh / 7.5) * 0.12);
+  /* +15% hero down earlier; then −3% hero up for this pass */
+  top: calc(64% + (100vh / 7.5) * 0.12);
+  top: calc(64% + (100dvh / 7.5) * 0.12);
   bottom: auto;
   height: clamp(11.2rem, 27.2vh, 16rem);
   z-index: 7; /* above portrait (5) and signature (1 / phone 6) */
@@ -55,7 +55,7 @@
     /* Match phone signature seat — clear of portrait */
     left: 58%;
     right: 0;
-    top: calc(86% + 0.72em);
+    top: calc(83% + 0.72em);
     bottom: auto;
     height: clamp(6.8rem, 28.8vw, 8.8rem);
     z-index: 7;
