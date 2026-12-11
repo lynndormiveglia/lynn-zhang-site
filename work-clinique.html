@@ -8,9 +8,9 @@
     name="description"
     content="Lynn Zhang's e-commerce marketing and marketplace intelligence experience at Clinique China, June to August 2022."
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2416" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2416" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2416" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2417" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2417" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2417" />
   <style>
     .page-clinique .case-study-media--clinique-hero {
       aspect-ratio: auto;
@@ -220,7 +220,26 @@
         padding-left: 0;
         padding-top: 0.85rem;
       }
-      .page-clinique .clinique-campaign-gallery { max-width: 22rem; }
+      /* What I Did 03 posters: horizontal scroll-snap like Premortem How it works */
+      .page-clinique .clinique-campaign-gallery {
+        display: flex;
+        max-width: none;
+        gap: 0.75rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+      }
+      .page-clinique .clinique-campaign-gallery > .case-lightbox-tile {
+        flex: 0 0 min(72vw, 14rem);
+        scroll-snap-align: start;
+        min-width: 0;
+      }
+      .page-clinique .case-study-process-media {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -461,8 +480,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2416" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2416" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2416" defer></script>
+  <script src="js/main.js?v=20261210-2417" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2417" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2417" defer></script>
 </body>
 </html>

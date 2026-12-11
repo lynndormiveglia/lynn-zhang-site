@@ -8,9 +8,9 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2416" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2416" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2416" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2417" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2417" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2417" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -283,6 +283,41 @@
       .page-premortem .case-study-gallery > .case-study-figure {
         flex: 0 0 min(72vw, 16.5rem);
         scroll-snap-align: start;
+      }
+
+      /* Approach media: full-width row; multi-image slots scroll-snap like How it works */
+      .page-premortem .premortem-shot-slot,
+      .page-premortem .case-study-process-row .case-study-pipeline,
+      .page-premortem .case-study-process-row--a05 .case-study-process-compare {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .page-premortem .premortem-shot-slot .case-study-media--process {
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+
+      .page-premortem .case-study-process-row--a05 .case-study-process-compare {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+        grid-template-columns: none;
+      }
+
+      .page-premortem .case-study-process-row--a05 .case-study-process-compare > figure {
+        flex: 0 0 min(78vw, 17rem);
+        scroll-snap-align: start;
+        min-width: 0;
+      }
+
+      .page-premortem .case-study-process-row--a05 .case-study-media--process {
+        height: auto;
+        aspect-ratio: 4 / 3;
       }
     }
 
@@ -908,8 +943,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2416" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2416" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2416" defer></script>
+  <script src="js/main.js?v=20261210-2417" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2417" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2417" defer></script>
 </body>
 </html>
