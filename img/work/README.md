@@ -97,8 +97,23 @@ Gallery is a 4-across lightbox row (`css/case-lightbox.css`, `js/case-lightbox.j
 
 ---
 
-## `clinique/` · `su-a-bistro/`
-**Existing:** `thumb.png` each (work index only; no case page yet).
+## `clinique/` — work-clinique.html
+**Existing:** `thumb.png`, campaign webps below (native aspect, uncropped)
+
+| File | Section |
+|---|---|
+| `clinique-wang-yuan-302-hero.webp` | Hero |
+| `clinique-302-limited-gift-set.webp` | What I Did 02 |
+| `clinique-wang-yuan-302-portrait.webp` | What I Did 03 (lightbox) |
+| `clinique-wang-yuan-gift-boxes.webp` | What I Did 03 (lightbox) |
+| `clinique-weibo-post-2022.webp` | What I Did 03 supporting Weibo screenshot |
+
+**Placeholders: 0**
+
+---
+
+## `su-a-bistro/`
+**Existing:** `thumb.png` (work index only; no case page yet).
 
 **Placeholders: 0**
 

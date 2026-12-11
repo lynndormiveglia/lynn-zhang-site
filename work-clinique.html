@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinique Case Study — Lynn Zhang</title>
+  <meta
+    name="description"
+    content="Lynn Zhang's e-commerce marketing and marketplace intelligence experience at Clinique China, June to August 2022."
+  />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2414" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2414" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2414" />
+  <style>
+    .page-clinique .case-study-media--clinique-hero {
+      aspect-ratio: auto;
+      height: auto;
+      background: transparent;
+      overflow: visible;
+    }
+    .page-clinique .case-study-media--clinique-hero img {
+      position: static;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .page-clinique .case-study-source {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: rgba(10, 10, 10, 0.55);
+    }
+    .page-clinique .case-study-source a {
+      color: var(--maroon);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .page-clinique .clinique-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 1.35rem 0 0;
+      border-top: 2px solid var(--maroon);
+      border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+    }
+    .page-clinique .clinique-metric {
+      padding: 1.05rem 0.85rem 1.1rem 0;
+      min-width: 0;
+    }
+    .page-clinique .clinique-metric + .clinique-metric {
+      border-left: 1px solid rgba(10, 10, 10, 0.12);
+      padding-left: 1rem;
+    }
+    .page-clinique .clinique-metric strong {
+      display: block;
+      color: var(--maroon);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+    .page-clinique .clinique-metric .clinique-metric-label {
+      margin-top: 0.35rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+    .page-clinique .clinique-metric small {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: rgba(10, 10, 10, 0.55);
+    }
+    .page-clinique .case-study-process-media {
+      align-self: center;
+      min-width: 0;
+      width: 100%;
+    }
+    .page-clinique .case-study-media--process-photo {
+      height: auto;
+      aspect-ratio: auto;
+      background: #f4eeec;
+      border: 1px solid rgba(114, 43, 66, 0.08);
+      overflow: hidden;
+    }
+    .page-clinique .case-study-media--process-photo img {
+      position: static;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .page-clinique .clinique-shot-caption {
+      margin: 0.4rem 0 0;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      line-height: 1.4;
+      color: rgba(10, 10, 10, 0.55);
+    }
+    .page-clinique .clinique-campaign-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+    .page-clinique .clinique-campaign-gallery .case-lightbox-tile .case-study-media--process-photo {
+      aspect-ratio: 3 / 4;
+      background: #eee;
+    }
+    .page-clinique .clinique-campaign-gallery .case-lightbox-tile .case-study-media--process-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .page-clinique .clinique-concept {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 9.5rem;
+      padding: 0.75rem;
+      background: #f7f1f3;
+      border: 1px solid rgba(114, 43, 66, 0.14);
+    }
+    .page-clinique .clinique-flow { display: grid; gap: 0.35rem; }
+    .page-clinique .clinique-flow-stage {
+      text-align: center;
+      padding: 0.55rem 0.4rem;
+      background: #fff9fb;
+      border: 1px solid rgba(114, 43, 66, 0.18);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.68rem;
+      line-height: 1.3;
+      color: #59384a;
+    }
+    .page-clinique .clinique-flow-stage--final {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fafafb;
+    }
+    .page-clinique .clinique-flow-arrow {
+      text-align: center;
+      color: var(--maroon);
+      font-weight: 800;
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+    .page-clinique .clinique-journey {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+    .page-clinique .clinique-journey div {
+      text-align: center;
+      padding: 0.7rem 0.35rem;
+      border: 1px solid rgba(114, 43, 66, 0.18);
+      background: #fff8fa;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.68rem;
+      line-height: 1.3;
+      color: #56394b;
+    }
+    .page-clinique .clinique-journey .clinique-journey-note {
+      grid-column: 1 / -1;
+      border: 0;
+      background: transparent;
+      color: var(--maroon);
+      font-size: 0.7rem;
+      padding: 0.15rem 0 0;
+    }
+    .page-clinique .clinique-channel {
+      padding: 0.85rem 0.8rem;
+      background: #fffafb;
+      border: 1px solid rgba(114, 43, 66, 0.16);
+    }
+    .page-clinique .clinique-channel strong {
+      display: block;
+      margin: 0 0 0.55rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--maroon);
+    }
+    .page-clinique .clinique-channel-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .page-clinique .clinique-channel-pills span {
+      padding: 0.3rem 0.45rem;
+      border: 1px solid rgba(114, 43, 66, 0.2);
+      background: #f7eff2;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #5e4950;
+    }
+    .page-clinique .clinique-concept-note {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      line-height: 1.4;
+      color: rgba(10, 10, 10, 0.5);
+    }
+    @media (max-width: 740px) {
+      .page-clinique .clinique-metrics { grid-template-columns: 1fr; }
+      .page-clinique .clinique-metric + .clinique-metric {
+        border-left: 0;
+        border-top: 1px solid rgba(10, 10, 10, 0.12);
+        padding-left: 0;
+        padding-top: 0.85rem;
+      }
+      .page-clinique .clinique-campaign-gallery { max-width: 22rem; }
+    }
+  </style>
+</head>
+<body class="page-work page-case-study page-clinique">
+  <header class="hanging-nav" data-reveal="nav">
+    <a class="brand" href="index.html">LYNN ZHANG</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="work.html" aria-current="page">work</a>
+      <a href="about.html">about</a>
+      <a href="blog.html">blog</a>
+      <a href="index.html#contact">contact</a>
+    </nav>
+  </header>
+
+  <main class="case-study" id="top">
+    <div class="case-study-inner">
+      <a class="case-study-back" href="work.html" aria-label="Back to Work">
+        <span class="case-study-back-arrow" aria-hidden="true">←</span>
+        Back to Work
+      </a>
+      <p class="case-study-label">Work / Clinique</p>
+      <h1 class="case-study-title">Turning Marketplace Data<br />Into Commercial Insight</h1>
+      <p class="case-study-kicker">From competitor promotions to customer complaints, every signal had a story.</p>
+      <p class="case-study-subtitle">Clinique (Estée Lauder)</p>
+
+      <div class="case-study-hero-grid">
+        <div class="case-study-hero-main">
+          <div class="case-study-media case-study-media--hero case-study-media--clinique-hero">
+            <img
+              src="img/work/clinique/clinique-wang-yuan-302-hero.webp"
+              alt="Clinique China 2022 promotional visual showing Wang Yuan holding the Even Better Clinical 302 Laser Bottle"
+              width="1440"
+              height="810"
+              fetchpriority="high"
+            />
+          </div>
+          <p class="case-study-source">Image: Clinique China, 2022.</p>
+          <p class="case-study-intro">
+            E-commerce marketing for Clinique in China, covering competitor benchmarking, channel research, customer acquisition, and a celebrity ambassador campaign across the country's biggest shopping platforms.
+          </p>
+        </div>
+        <aside class="case-study-facts" aria-label="Project details">
+          <div class="case-study-fact"><strong>Role</strong><span>E-commerce Marketing Intern</span></div>
+          <div class="case-study-fact"><strong>Timeline</strong><span>Jun – Aug 2022</span></div>
+          <div class="case-study-fact"><strong>Project type</strong><span>Professional experience</span></div>
+          <div class="case-study-fact"><strong>Market and channels</strong><span>China · JD.com, VIP.com, Pinduoduo, Weibo</span></div>
+        </aside>
+      </div>
+
+      <div class="clinique-metrics" aria-label="Scope of work">
+        <div class="clinique-metric">
+          <strong>3</strong>
+          <div class="clinique-metric-label">Platforms researched</div>
+          <small>JD.com · VIP.com · Pinduoduo</small>
+        </div>
+        <div class="clinique-metric">
+          <strong>1,000+</strong>
+          <div class="clinique-metric-label">Customer complaints analyzed</div>
+          <small>Recurring issues summarized for PR response</small>
+        </div>
+        <div class="clinique-metric">
+          <strong>2</strong>
+          <div class="clinique-metric-label">Core competitors benchmarked</div>
+          <small>Kiehl's · Origins</small>
+        </div>
+      </div>
+
+      <nav class="case-study-jump" aria-label="Case study sections">
+        <a href="#challenge">Challenge ↓</a>
+        <a href="#role">My role ↓</a>
+        <a href="#what">What I did ↓</a>
+        <a href="#takeaway">Takeaway ↓</a>
+      </nav>
+
+      <section class="case-study-section" id="challenge">
+        <h2 class="case-study-h2">The challenge</h2>
+        <h3 class="case-study-h3">Online beauty in China moves fast.</h3>
+        <p>
+          On China's big e-commerce platforms, prices, promotions, and placements change almost weekly, especially around platform sales and festivals. A competitor's deeper discount or a better homepage spot can shift sales within days. Clinique needed a clear view of what competitors were doing, how new channels were growing, and how its own campaigns landed with customers.
+        </p>
+      </section>
+
+      <section class="case-study-section" id="role">
+        <h2 class="case-study-h2">My role</h2>
+        <h3 class="case-study-h3">Analysis and Campaign Support Across Channels</h3>
+        <p>
+          I worked on Clinique's e-commerce marketing team in Shanghai. My work spanned five areas: competitor benchmarking, research on a new channel, customer acquisition, a celebrity ambassador campaign, and customer feedback analysis. I also proofread product pages on JD.com and VIP.com and wrote daily reports.
+        </p>
+      </section>
+
+      <section class="case-study-section" id="what">
+        <h2 class="case-study-h2">What I did</h2>
+        <h3 class="case-study-h3">Five Ways I Connected Data to Decisions</h3>
+        <p>
+          From changing marketplace promotions to fan feedback and new-customer trials, the work demanded both analysis and careful execution.
+        </p>
+
+        <div class="case-study-process-row case-study-process-row--featured">
+          <div class="case-study-process-num">
+            <span class="case-study-featured-label">Featured</span>
+            01
+          </div>
+          <div class="case-study-process-copy">
+            <h4>Built a competitor benchmark.</h4>
+            <p>
+              Promotions on JD.com changed with every platform event, so a one-time comparison went stale fast. I built a standard benchmark that tracked competing skincare brands, including Kiehl's and Origins, stage by stage through the month, from regular days to platform sales and the Qixi festival peak. For each stage, it compared pricing, promotion mechanics, member offers, and platform placements against Clinique's internal sales data. Each stage ended with a short summary of what competitors had changed, which helped the team spot competitor moves and performance gaps for commercial decisions.
+            </p>
+          </div>
+          <div class="case-study-process-media" aria-label="Conceptual benchmarking flow">
+            <div class="clinique-concept">
+              <div class="clinique-flow">
+                <div class="clinique-flow-stage">Platforms + competitor activity</div>
+                <div class="clinique-flow-arrow" aria-hidden="true">↓</div>
+                <div class="clinique-flow-stage">Price · Promotion · Placement</div>
+                <div class="clinique-flow-arrow" aria-hidden="true">↓</div>
+                <div class="clinique-flow-stage clinique-flow-stage--final">Internal sales comparison → Gap report</div>
+              </div>
+              <p class="clinique-concept-note">Conceptual framework only. No internal commercial data shown.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-process-row case-study-process-row--featured">
+          <div class="case-study-process-num">
+            <span class="case-study-featured-label">Featured</span>
+            02
+          </div>
+          <div class="case-study-process-copy">
+            <h4>Turned a complaint wave into a PR plan.</h4>
+            <p>
+              After the ambassador announcement, Clinique sold a limited 302 "Laser Bottle" gift set themed around Wang Yuan. Because of a warehouse issue, many fans received theirs without the special packaging. Customer service had no shared script for responding, so frustration grew quickly. I analyzed more than 1,000 complaints, grouped them into recurring issues, and proposed solutions. These fed into the brand's complaint-response PR plan.
+            </p>
+          </div>
+          <div class="case-study-process-media">
+            <figure class="case-study-media case-study-media--process-photo">
+              <img
+                src="img/work/clinique/clinique-302-limited-gift-set.webp"
+                alt="2022 Clinique and Wang Yuan limited-edition 302 Laser Bottle gift set packaging and product"
+                width="690"
+                height="920"
+                loading="lazy"
+              />
+            </figure>
+            <p class="clinique-shot-caption">Clinique × Wang Yuan 302 limited-edition gift set, 2022.</p>
+          </div>
+        </div>
+
+        <div class="case-study-process-row">
+          <div class="case-study-process-num">03</div>
+          <div class="case-study-process-copy">
+            <h4>Supported a celebrity ambassador campaign.</h4>
+            <p>
+              In July 2022, Clinique named Wang Yuan its Asia-Pacific brand ambassador, with a campaign promoting the 302 "Laser Bottle," its dark-spot serum (Even Better Clinical Radical Dark Spot Corrector). Wang Yuan is a member of TFBOYS, one of China's most popular idol groups, with more than 85 million followers on Weibo. In the two days after the announcement, the campaign scored 91.84 on AIMAN Data's endorsement buzz index, well above the 68.22 average for personal-care endorsements that June. I helped with Weibo and e-commerce copy, coordinated poster design, worked with suppliers on campaign materials and sample proofs, aligned official-site content with the ambassador's team, and tracked performance after the campaign went live.
+            </p>
+            <p class="case-study-source">
+              Source cited in project draft: AIMAN Data and China Advertising Association, Clinique Asia-Pacific ambassador report, July 2022.
+            </p>
+          </div>
+          <div class="case-study-process-media">
+            <div class="clinique-campaign-gallery" data-lightbox-gallery="clinique-campaign" aria-label="Clinique 2022 ambassador campaign posters">
+              <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" data-lightbox-alt="Clinique China 2022 poster with Wang Yuan holding the 302 Laser Bottle" aria-label="Enlarge Clinique 302 Laser Bottle ambassador poster">
+                <span class="case-study-media case-study-media--process-photo">
+                  <img src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" alt="Clinique China 2022 poster with Wang Yuan holding the 302 Laser Bottle" width="690" height="924" loading="lazy" />
+                </span>
+              </button>
+              <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" data-lightbox-alt="Clinique China 2022 poster of Wang Yuan holding mint-green Clinique gift boxes" aria-label="Enlarge Clinique gift box ambassador poster">
+                <span class="case-study-media case-study-media--process-photo">
+                  <img src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" alt="Clinique China 2022 poster of Wang Yuan holding mint-green Clinique gift boxes" width="690" height="923" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="clinique-shot-caption">Clinique China × Wang Yuan, 2022. Click a poster to enlarge.</p>
+            <p class="case-study-source">
+              <a href="img/work/clinique/clinique-weibo-post-2022.webp" target="_blank" rel="noopener noreferrer">View the July 2022 Clinique Weibo post screenshot ↗</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="case-study-process-row">
+          <div class="case-study-process-num">04</div>
+          <div class="case-study-process-copy">
+            <h4>Measured a campus sampling program.</h4>
+            <p>
+              I planned and ran a campus trial-sample campaign across JD.com and VIP.com to bring in new customers. I chose the sample products, followed up on fulfillment, and tracked how many samples were redeemed and how many users became new customers. This helped the team judge whether campus sampling was an efficient way to win new shoppers.
+            </p>
+          </div>
+          <div class="case-study-process-media" aria-label="Conceptual sample redemption to customer acquisition journey">
+            <div class="clinique-concept">
+              <div class="clinique-journey">
+                <div>Sample<br />redemption</div>
+                <div>New-customer<br />conversion</div>
+                <div class="clinique-journey-note">Tracked across JD.com + VIP.com</div>
+              </div>
+              <p class="clinique-concept-note">Illustrative measurement flow. No fabricated conversion results.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-process-row">
+          <div class="case-study-process-num">05</div>
+          <div class="case-study-process-copy">
+            <h4>Researched a new channel.</h4>
+            <p>
+              I independently researched Pinduoduo, one of China's fastest-growing shopping platforms, as a possible new channel. I analyzed product sales data and marketing approaches on the platform and summarized the findings in a channel report.
+            </p>
+          </div>
+          <div class="case-study-process-media" aria-label="Conceptual Pinduoduo channel research topics">
+            <div class="clinique-concept">
+              <div class="clinique-channel">
+                <strong>Pinduoduo</strong>
+                <div class="clinique-channel-pills">
+                  <span>Products</span><span>Sales signals</span><span>Marketing</span><span>Channel potential</span>
+                </div>
+              </div>
+              <p class="clinique-concept-note">Conceptual research dimensions, not a reproduction of the internal report.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study-section case-study-section--ending" id="takeaway">
+        <h2 class="case-study-h2">Takeaway</h2>
+        <h3 class="case-study-h3">
+          Sales data tells you how you're doing. Market data and customer feedback tell you why.
+        </h3>
+        <p>
+          At Clinique, I learned to read all three together, and to treat even a wave of complaints as insight into what customers expect from a brand.
+        </p>
+      </section>
+
+      <nav class="case-study-footer" aria-label="Case study navigation">
+        <a href="work.html">← Back to Work</a>
+        <a href="work-poppi.html">Next project: poppi →</a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="js/main.js?v=20261210-2414" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2414" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2414" defer></script>
+</body>
+</html>
