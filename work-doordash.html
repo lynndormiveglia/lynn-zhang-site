@@ -4,20 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DoorDash Case Study — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2419" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2419" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2419" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2420" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2420" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2420" />
   <style>
-    /* Idea: product-shot frame, native vertical lifestyle */
+    /* Idea: same product-shot proportion as Approach (contain, no crop) */
     .page-doordash .case-study-idea-grid .doordash-shot-slot {
-      align-self: stretch;
+      align-self: center;
       min-width: 0;
       width: 100%;
+      max-width: 28rem;
+      justify-self: end;
     }
 
     .page-doordash .case-study-media--idea {
       height: auto;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 16 / 9;
       background: #f4eeec;
       border-radius: 8px;
       overflow: hidden;
@@ -110,17 +112,21 @@
       aspect-ratio: 16 / 9;
     }
 
-    /* Approach 04 Mini Lynn: taller contain frame */
-    .page-doordash .doordash-shot-slot--portrait .case-study-media--process {
-      aspect-ratio: 3 / 4;
+    /* Approach 04 Mini Lynn: same 16/9 frame as other Approach shots; dark mat for the asset */
+    .page-doordash .doordash-shot-slot--audit .case-study-media--process {
       background: #0a0a0a;
     }
 
-    .page-doordash .doordash-shot-slot--portrait .case-study-media--process img {
+    .page-doordash .doordash-shot-slot--audit .case-study-media--process img {
       background: #0a0a0a;
     }
 
     @media (max-width: 740px) {
+      .page-doordash .case-study-idea-grid .doordash-shot-slot {
+        max-width: none;
+        justify-self: stretch;
+      }
+
       .page-doordash .case-study-gallery {
         display: flex;
         gap: 0.75rem;
@@ -380,27 +386,6 @@
             <button
               type="button"
               class="case-lightbox-tile"
-              data-lightbox-src="img/work/doordash/gallery-golden-invitation-print.png"
-              data-lightbox-caption="Golden invitation print"
-              data-lightbox-alt="Golden Invitation foldable print design with $200 off reservation offer"
-              aria-label="Open Golden invitation print image"
-            >
-              <div class="case-study-media case-study-media--gallery">
-                <img
-                  src="img/work/doordash/gallery-golden-invitation-print.png"
-                  alt=""
-                  width="800"
-                  height="1200"
-                  loading="lazy"
-                />
-              </div>
-            </button>
-            <figcaption class="case-study-shot-caption">Golden invitation print</figcaption>
-          </figure>
-          <figure class="case-study-figure">
-            <button
-              type="button"
-              class="case-lightbox-tile"
               data-lightbox-src="img/work/doordash/gallery-standard-invitation-print.png"
               data-lightbox-caption="Standard invitation print"
               data-lightbox-alt="Standard DoorDash Reservations invitation print with free drink offer"
@@ -417,6 +402,27 @@
               </div>
             </button>
             <figcaption class="case-study-shot-caption">Standard invitation print</figcaption>
+          </figure>
+          <figure class="case-study-figure">
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/doordash/gallery-golden-invitation-print.png"
+              data-lightbox-caption="Golden invitation print"
+              data-lightbox-alt="Golden Invitation foldable print design with $200 off reservation offer"
+              aria-label="Open Golden invitation print image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/doordash/gallery-golden-invitation-print.png"
+                  alt=""
+                  width="800"
+                  height="1200"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <figcaption class="case-study-shot-caption">Golden invitation print</figcaption>
           </figure>
           <figure class="case-study-figure">
             <button
@@ -635,7 +641,7 @@
             </p>
           </div>
           <div
-            class="doordash-shot-slot doordash-shot-slot--portrait"
+            class="doordash-shot-slot doordash-shot-slot--audit"
             data-lightbox-gallery="doordash-a04"
           >
             <figure class="case-study-figure">
@@ -698,8 +704,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2419" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2419" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2419" defer></script>
+  <script src="js/main.js?v=20261210-2420" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2420" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2420" defer></script>
 </body>
 </html>
