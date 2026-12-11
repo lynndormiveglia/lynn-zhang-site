@@ -11,7 +11,7 @@ const CONFIG = {
     walk: "Red_Carpet_Walk",
     // Only walk-turn on patrol — no Idle_3 / Idle_15 / Idle_Turn_*
     // Same forward Walk_Turn_Right_Female for both ends; clip owns the turn
-    turn: "Walk_Turn_Right_Female", // clip owns turn; no post-turn root bake
+    turn: "Walk_Turn_Right_Female", // clip only; no post-turn yaw/bake/snap
     allowed: ["Red_Carpet_Walk", "Walk_Turn_Right_Female"],
   },
 
@@ -38,8 +38,10 @@ const CONFIG = {
   crossfadeToWalk: 0.3, // turn → Red_Carpet_Walk
   crossfadeToTurn: 0.3,
 
-  // Initial walk facing only. Turn clip owns rotation; no post-turn root bake.
-  walkYawDeg: -178.7,
+  // Walk facing by travel direction only (constant for the whole crossing).
+  // Screen-left when walking left; screen-right when walking right.
+  walkYawLeftDeg: 300,
+  walkYawRightDeg: 70,
 
   cameraElevationDeg: 15,
   flatShading: true,
@@ -105,8 +107,8 @@ async function boot() {
   let currentAction = null;
   let phase = "boot";
   let phaseAge = 0;
-  let yawFrom = CONFIG.walkYawDeg;
-  let yawTo = CONFIG.walkYawDeg;
+  let yawFrom = CONFIG.walkYawLeftDeg;
+  let yawTo = CONFIG.walkYawLeftDeg;
   let yawT = 1;
   let yawBlend = CONFIG.leftoverYawSec;
   let yawLocked = false; // true while a turn clip owns facing
@@ -402,6 +404,10 @@ async function boot() {
     return t <= window || t >= dur - window;
   }
 
+  function walkYawForDir(dir) {
+    return dir < 0 ? CONFIG.walkYawLeftDeg : CONFIG.walkYawRightDeg;
+  }
+
   /** Always the same forward Walk_Turn_Right_Female — clip turns her both ways. */
   function pickTurn() {
     return {
@@ -419,19 +425,18 @@ async function boot() {
     yawLocked = false;
     pausedOffscreen = false;
     applyScreenX();
-    setYawImmediate(CONFIG.walkYawDeg);
     // Continuous patrol: no idle between legs — start walking immediately
     startWalk(false);
   }
 
   function startTurnTowardDestination() {
-    // Do not yaw / mirror / snap before the turn — freeze root, let the clip turn her
+    // Facing for the upcoming crossing is already set (by travelDir). Freeze it
+    // for the clip — absolutely no yaw / bake / snap when the turn ends.
     const pick = pickTurn();
     pendingTurnClip = pick.clip;
-    pendingTurnDelta = 0; // no post-turn root bake / correction snap
+    pendingTurnDelta = 0;
     pendingTurnPlayback = pick.playback;
     yawLocked = true;
-    setYawImmediate(currentYawDeg());
     playClip(
       pendingTurnClip,
       CONFIG.crossfadeToTurn,
@@ -444,16 +449,18 @@ async function boot() {
 
   function onTurnFinished() {
     if (phase !== "turn") return;
-    // Keep the same root yaw the turn started with — play walk with no extra rotation
+    // Absolutely no yaw, bake, or snap — keep travel-dir facing into the walk
     yawLocked = false;
-    setYawImmediate(currentYawDeg());
     startWalk(/* fromTurn */ true);
   }
 
   function startWalk(fromTurn) {
     arriving = false;
     calibrateStride();
-    // Keep current facing from start or last turn clip — never retarget/mirror here
+    // Facing only by travel direction. After a turn, do not touch yaw (already set).
+    if (!fromTurn) {
+      setYawImmediate(walkYawForDir(travelDir));
+    }
     // Start at loop t=0 so N whole loops land exactly on the signature end
     playClip(
       CONFIG.clips.walk,
@@ -471,13 +478,15 @@ async function boot() {
     arriving = true;
   }
 
-  /** Arrive at endpoint → reverse → turn immediately (no idle between walks). */
+  /** Arrive → choose next travelDir + its walk yaw → turn clip → walk. */
   function finishArrive() {
     const target = travelDir < 0 ? pathMin : pathMax;
     screenX = target;
     applyScreenX();
     arriving = false;
     travelDir *= -1;
+    // Set facing for the next crossing here (not after the turn ends)
+    setYawImmediate(walkYawForDir(travelDir));
     startTurnTowardDestination();
   }
 
