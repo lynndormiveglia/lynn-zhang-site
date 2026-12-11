@@ -8,21 +8,10 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 const CONFIG = {
   modelUrl: "models/lynn-mascot-walk.glb",
   clips: {
-    idle: "Idle_3",
-    idleAlt: "Idle_15",
     walk: "Red_Carpet_Walk",
-    turnLeft: "Idle_Turn_Left", // Δyaw ≈ +119°, 0.933s → ~1.9s at 0.5x
-    turnRight: "Idle_Turn_Right", // Δyaw ≈ −104°, 1.1s → ~2.2s at 0.5x
-    // Walk_Turn_Right_Female ≈ +177° / 7.3s at 0.5x — skipped (half-spin)
-    allowed: [
-      "Idle_3",
-      "Idle_15",
-      "Red_Carpet_Walk",
-      "Idle_Turn_Left",
-      "Idle_Turn_Right",
-      "Walking_Woman",
-      "Curious_Look_Around",
-    ],
+    // Only walk-turn on patrol — no Idle_3 / Idle_15 / Idle_Turn_*
+    turn: "Walk_Turn_Right_Female", // Δyaw ≈ +177°; reverse playback for the other way
+    allowed: ["Red_Carpet_Walk", "Walk_Turn_Right_Female"],
   },
 
   autonomous: true,
@@ -32,30 +21,25 @@ const CONFIG = {
   edgeMarginPx: 14,
 
   /**
-   * Target cruise ≈ prior 13.5 + 20%. Playback is nudged from stride so feet
-   * stay planted (fewer cycles per trip at the higher speed).
+   * Cruise = 1.5 × prior 16.2 px/s. Playback nudged from stride so feet plant.
    */
-  walkSpeedPx: 32.4,
+  walkSpeedPx: 24.3,
   stridePx: 95, // measured foot-travel × pxPerUnit for Red_Carpet_Walk
   walkPlaybackSpeed: 0.85, // seed; calibrateStride nudges with speed
-  turnPlaybackSpeed: 0.5, // Idle_Turn_* unchanged
-  idleSpeed: 1.0,
-
+  turnPlaybackSpeed: 1.4, // Walk_Turn_Right_Female ~3.67s → ~2.6s
   idleHoldSec: 0, // no idle between walks
 
   accelSec: 0.35,
   decelSec: 0.45,
   leftoverYawSec: 0.2, // footstep-sync only; never during turn clip
-  crossfadeToWalk: 0.3, // 0.25–0.35s turn → walk
-  crossfadeToIdle: 0.4, // off-screen pause only
+  crossfadeToWalk: 0.3, // turn → Red_Carpet_Walk
   crossfadeToTurn: 0.3,
 
   // Slightly more side-on to reduce slide; still some face visible
   walkYawRightDeg: 70,
   walkYawLeftDeg: 300,
-  // Baked Δyaw from turn clips (hips) — applied to root only when clip ends
-  turnLeftDeltaDeg: 119.3,
-  turnRightDeltaDeg: -104.1,
+  // Baked Δyaw from Walk_Turn_Right_Female (sign flips when reversed)
+  turnDeltaDeg: 177.2,
 
   cameraElevationDeg: 15,
   flatShading: true,
@@ -130,6 +114,7 @@ async function boot() {
   let playingLabel = "";
   let pendingTurnClip = null;
   let pendingTurnDelta = 0;
+  let pendingTurnPlayback = 1;
 
   let screenX = 0;
   let travelDir = -1;
@@ -265,10 +250,13 @@ async function boot() {
     next.clampWhenFinished = !!loopOnce;
 
     const dur = next.getClip().duration;
-    const t0 =
-      startTime != null
-        ? ((startTime % dur) + dur) % dur
-        : 0;
+    let t0 = 0;
+    if (speed < 0) {
+      // Reverse playback (other-direction walk turn)
+      t0 = dur;
+    } else if (startTime != null) {
+      t0 = ((startTime % dur) + dur) % dur;
+    }
 
     if (currentAction && currentAction !== next && fade > 0) {
       currentAction.enabled = true;
@@ -415,17 +403,18 @@ async function boot() {
 
   function pickTurn(fromYaw, toYaw) {
     const need = shortestDeltaDeg(fromYaw, toYaw);
+    // Only walk-turn clip: forward = right/CCW (~+177°), reverse = other way
     if (need >= 0) {
       return {
-        clip: CONFIG.clips.turnLeft,
-        delta: CONFIG.turnLeftDeltaDeg,
-        leftover: need - CONFIG.turnLeftDeltaDeg,
+        clip: CONFIG.clips.turn,
+        playback: CONFIG.turnPlaybackSpeed,
+        delta: CONFIG.turnDeltaDeg,
       };
     }
     return {
-      clip: CONFIG.clips.turnRight,
-      delta: CONFIG.turnRightDeltaDeg,
-      leftover: need - CONFIG.turnRightDeltaDeg,
+      clip: CONFIG.clips.turn,
+      playback: -CONFIG.turnPlaybackSpeed,
+      delta: -CONFIG.turnDeltaDeg,
     };
   }
 
@@ -458,13 +447,14 @@ async function boot() {
     const pick = pickTurn(currentYawDeg(), targetYaw);
     pendingTurnClip = pick.clip;
     pendingTurnDelta = pick.delta;
-    // Freeze root yaw — clip owns the turn (weight shift / steps, no pivot yaw)
+    pendingTurnPlayback = pick.playback;
+    // Freeze root yaw — walk-turn clip owns facing (no idle spin)
     yawLocked = true;
     setYawImmediate(currentYawDeg());
     playClip(
       pendingTurnClip,
       CONFIG.crossfadeToTurn,
-      CONFIG.turnPlaybackSpeed,
+      pendingTurnPlayback,
       true
     );
     phase = "turn";
@@ -532,14 +522,8 @@ async function boot() {
     if (pausedOffscreen || reduceMotion) return;
     pausedOffscreen = true;
     resumePhase = phase === "turn" ? "turn" : "walk";
-    yawLocked = false;
-    // Ease into idle without resetting position
-    playClip(
-      CONFIG.clips.idle,
-      CONFIG.crossfadeToIdle,
-      CONFIG.idleSpeed,
-      false
-    );
+    // Freeze in place — no Idle_* on patrol
+    if (mixer) mixer.timeScale = 0;
     phase = "paused";
     phaseAge = 0;
   }
@@ -547,8 +531,8 @@ async function boot() {
   function resumeOnscreen() {
     if (!pausedOffscreen) return;
     pausedOffscreen = false;
-    // Resume cycle in place — turn toward current travel, then walk
-    if (resumePhase === "turn" || phase === "paused") {
+    if (mixer) mixer.timeScale = 1;
+    if (resumePhase === "turn") {
       startTurnTowardDestination();
     } else {
       startWalk(false);
@@ -557,9 +541,8 @@ async function boot() {
 
   function updateSequence(dt) {
     if (reduceMotion || !CONFIG.autonomous) {
-      if (currentName !== CONFIG.clips.idle) {
-        playClip(CONFIG.clips.idle, 0.2, CONFIG.idleSpeed, false);
-      }
+      // Freeze — still no Idle_* on the hero
+      if (mixer) mixer.timeScale = 0;
       applyScreenX();
       return;
     }
@@ -573,14 +556,16 @@ async function boot() {
 
     if (phase === "turn") {
       const turn = pendingTurnClip ? getAction(pendingTurnClip) : null;
-      const dur = turn
-        ? turn.getClip().duration / CONFIG.turnPlaybackSpeed
-        : 2;
-      const done =
+      const rate = Math.abs(pendingTurnPlayback) || CONFIG.turnPlaybackSpeed;
+      const dur = turn ? turn.getClip().duration / rate : 2;
+      const clipDur = turn ? turn.getClip().duration : 0;
+      const atEnd =
         turn &&
-        (!turn.isRunning() ||
-          turn.time >= turn.getClip().duration - 1e-3 ||
-          phaseAge >= dur + 0.08);
+        (pendingTurnPlayback < 0
+          ? turn.time <= 1e-3
+          : turn.time >= clipDur - 1e-3);
+      const done =
+        turn && (!turn.isRunning() || atEnd || phaseAge >= dur + 0.08);
       if (done) onTurnFinished();
     } else if (phase === "walk") {
       const target = travelDir < 0 ? pathMin : pathMax;
@@ -640,8 +625,7 @@ async function boot() {
       if (
         phase === "turn" &&
         e.action &&
-        (e.action === getAction(CONFIG.clips.turnLeft) ||
-          e.action === getAction(CONFIG.clips.turnRight))
+        e.action === getAction(CONFIG.clips.turn)
       ) {
         onTurnFinished();
       }
@@ -649,11 +633,8 @@ async function boot() {
 
     for (const clip of gltf.animations) {
       if (
-        clip.name === CONFIG.clips.idle ||
-        clip.name === CONFIG.clips.idleAlt ||
         clip.name === CONFIG.clips.walk ||
-        clip.name === CONFIG.clips.turnLeft ||
-        clip.name === CONFIG.clips.turnRight ||
+        clip.name === CONFIG.clips.turn ||
         CONFIG.clips.allowed.includes(clip.name)
       ) {
         const prepared = stripHorizontalRoot(clip);
@@ -663,17 +644,11 @@ async function boot() {
       }
     }
 
-    if (!actions.has(CONFIG.clips.idle)) {
-      throw new Error(`Missing required clip ${CONFIG.clips.idle}`);
-    }
     if (!actions.has(CONFIG.clips.walk)) {
       throw new Error(`Missing required clip ${CONFIG.clips.walk}`);
     }
-    if (
-      !actions.has(CONFIG.clips.turnLeft) ||
-      !actions.has(CONFIG.clips.turnRight)
-    ) {
-      throw new Error("Missing Idle_Turn_Left / Idle_Turn_Right");
+    if (!actions.has(CONFIG.clips.turn)) {
+      throw new Error("Missing Walk_Turn_Right_Female");
     }
 
     beginSequence();
@@ -754,13 +729,10 @@ async function boot() {
       return walkPlayback;
     },
     get turnPlayback() {
-      return CONFIG.turnPlaybackSpeed;
+      return pendingTurnPlayback || CONFIG.turnPlaybackSpeed;
     },
     get turnClip() {
       return pendingTurnClip;
-    },
-    get idleHoldSec() {
-      return CONFIG.idleHoldSec;
     },
     get travelDir() {
       return travelDir;
