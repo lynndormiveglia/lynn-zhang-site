@@ -35,13 +35,18 @@ const CONFIG = {
   accelSec: 0, // constant slide so loop timing lands on the ends
   decelSec: 0,
   leftoverYawSec: 0.2, // unused on patrol; never during turn clip
-  crossfadeToWalk: 0.3, // turn → Red_Carpet_Walk
-  crossfadeToTurn: 0.3,
+  crossfadeToWalk: 0, // hard cut — no laggy hold between turn and walk
+  crossfadeToTurn: 0,
 
-  // Walk facing by travel direction only (constant for the whole crossing).
-  // Screen-left when walking left; screen-right when walking right.
-  walkYawLeftDeg: 300,
-  walkYawRightDeg: 70,
+  // Walk facing by travel direction (constant for the whole crossing).
+  walkYawLeftDeg: 300, // screen-left
+  walkYawRightDeg: 70, // screen-right
+  // Measured hips: turn end −178.71°, walk start −8.025°.
+  // Turn root = walk root + (walkHipStart − turnHipEnd) so turn-end world
+  // facing matches Red_Carpet_Walk start; then swap root→walk yaw with no visual spin.
+  walkHipStartDeg: -8.025,
+  turnHipEndDeg: -178.71,
+  turnYawOffsetDeg: 170.685, // walkHipStart − turnHipEnd
 
   cameraElevationDeg: 15,
   flatShading: true,
@@ -408,6 +413,11 @@ async function boot() {
     return dir < 0 ? CONFIG.walkYawLeftDeg : CONFIG.walkYawRightDeg;
   }
 
+  /** Root yaw during the turn so end hips match the upcoming walk start. */
+  function turnYawForDir(dir) {
+    return normalizeDeg(walkYawForDir(dir) + CONFIG.turnYawOffsetDeg);
+  }
+
   /** Always the same forward Walk_Turn_Right_Female — clip turns her both ways. */
   function pickTurn() {
     return {
@@ -430,8 +440,7 @@ async function boot() {
   }
 
   function startTurnTowardDestination() {
-    // Facing for the upcoming crossing is already set (by travelDir). Freeze it
-    // for the clip — absolutely no yaw / bake / snap when the turn ends.
+    // Turn facing already set so end hip matches walk start. Freeze through the clip.
     const pick = pickTurn();
     pendingTurnClip = pick.clip;
     pendingTurnDelta = 0;
@@ -449,22 +458,23 @@ async function boot() {
 
   function onTurnFinished() {
     if (phase !== "turn") return;
-    // Absolutely no yaw, bake, or snap — keep travel-dir facing into the walk
+    // Paired handoff: root → walk yaw as hips jump to walk start (cancels; no extra spin)
     yawLocked = false;
+    setYawImmediate(walkYawForDir(travelDir));
     startWalk(/* fromTurn */ true);
   }
 
   function startWalk(fromTurn) {
     arriving = false;
     calibrateStride();
-    // Facing only by travel direction. After a turn, do not touch yaw (already set).
+    // Walk facing by travel direction (constant for this crossing)
     if (!fromTurn) {
       setYawImmediate(walkYawForDir(travelDir));
     }
     // Start at loop t=0 so N whole loops land exactly on the signature end
     playClip(
       CONFIG.clips.walk,
-      fromTurn ? CONFIG.crossfadeToWalk : 0.2,
+      fromTurn ? CONFIG.crossfadeToWalk : 0,
       walkPlayback,
       false,
       0
@@ -478,15 +488,15 @@ async function boot() {
     arriving = true;
   }
 
-  /** Arrive → choose next travelDir + its walk yaw → turn clip → walk. */
+  /** Arrive → next travelDir → turn yaw (seamless) → turn clip → walk yaw. */
   function finishArrive() {
     const target = travelDir < 0 ? pathMin : pathMax;
     screenX = target;
     applyScreenX();
     arriving = false;
     travelDir *= -1;
-    // Set facing for the next crossing here (not after the turn ends)
-    setYawImmediate(walkYawForDir(travelDir));
+    // Facing for the turn: end hip will match Red_Carpet_Walk start for this dir
+    setYawImmediate(turnYawForDir(travelDir));
     startTurnTowardDestination();
   }
 
