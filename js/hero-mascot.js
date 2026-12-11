@@ -11,7 +11,7 @@ const CONFIG = {
     walk: "Red_Carpet_Walk",
     // Only walk-turn on patrol — no Idle_3 / Idle_15 / Idle_Turn_*
     // Same forward Walk_Turn_Right_Female for both ends; clip owns the turn
-    turn: "Walk_Turn_Right_Female", // hips end ≈ -178.7°; bake turn→walk via turnToWalkBakeDeg
+    turn: "Walk_Turn_Right_Female", // clip owns turn; no post-turn root bake
     allowed: ["Red_Carpet_Walk", "Walk_Turn_Right_Female"],
   },
 
@@ -38,14 +38,8 @@ const CONFIG = {
   crossfadeToWalk: 0.3, // turn → Red_Carpet_Walk
   crossfadeToTurn: 0.3,
 
-  // Walk facing = Walk_Turn_Right_Female hips end angle (measured). One direction
-  // may read as a back view; do not pre-turn yaw/mirror or leftover-snap.
+  // Initial walk facing only. Turn clip owns rotation; no post-turn root bake.
   walkYawDeg: -178.7,
-  // Local hips at Red_Carpet_Walk t=0 (measured) — used only for turn→walk bake
-  walkHipStartDeg: -8.025,
-  // Walk_Turn_Right_Female hips end (measured). Bake = end − walkHipStart.
-  turnHipEndDeg: -178.71,
-  turnToWalkBakeDeg: -170.685, // -178.71 - (-8.025); keeps world facing continuous
 
   cameraElevationDeg: 15,
   flatShading: true,
@@ -413,8 +407,6 @@ async function boot() {
     return {
       clip: CONFIG.clips.turn,
       playback: CONFIG.turnPlaybackSpeed,
-      // Root bake so Red_Carpet_Walk continues at the turn's ending world facing
-      delta: CONFIG.turnToWalkBakeDeg,
     };
   }
 
@@ -427,7 +419,6 @@ async function boot() {
     yawLocked = false;
     pausedOffscreen = false;
     applyScreenX();
-    // Walk facing = turn clip's actual end hip angle (no left/right retarget)
     setYawImmediate(CONFIG.walkYawDeg);
     // Continuous patrol: no idle between legs — start walking immediately
     startWalk(false);
@@ -437,7 +428,7 @@ async function boot() {
     // Do not yaw / mirror / snap before the turn — freeze root, let the clip turn her
     const pick = pickTurn();
     pendingTurnClip = pick.clip;
-    pendingTurnDelta = pick.delta;
+    pendingTurnDelta = 0; // no post-turn root bake / correction snap
     pendingTurnPlayback = pick.playback;
     yawLocked = true;
     setYawImmediate(currentYawDeg());
@@ -453,11 +444,9 @@ async function boot() {
 
   function onTurnFinished() {
     if (phase !== "turn") return;
-    // Transfer turn-end facing onto root: bake (turnHipEnd − walkHipStart) only —
-    // no leftover blend, snap, or second turn before Red_Carpet_Walk.
-    const ended = normalizeDeg(currentYawDeg() + pendingTurnDelta);
+    // Keep the same root yaw the turn started with — play walk with no extra rotation
     yawLocked = false;
-    setYawImmediate(ended);
+    setYawImmediate(currentYawDeg());
     startWalk(/* fromTurn */ true);
   }
 
