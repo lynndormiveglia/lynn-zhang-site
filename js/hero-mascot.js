@@ -23,10 +23,18 @@ const CONFIG = {
   /**
    * Horizontal slide locked at 48.6 px/s. Red_Carpet_Walk playback locked at 1.526.
    * Loop: start on the right facing left (R→L), then face right (L→R), repeat.
+   *
+   * Phone (≤560px): multiply BOTH slide + playback by phoneSpeedFactor so feet
+   * still match, then further scale slide by (pathDist / desktopPathRefPx) so a
+   * crossing takes a similar wall-clock time as desktop (factor still applied).
    */
   walkSpeedPx: 48.6,
   stridePx: 95, // unused; slide stays at walkSpeedPx
   walkPlaybackSpeed: 1.526, // locked; do not retune with slide
+  /** Tunable phone-only multiplier for slide + Red_Carpet_Walk playback. */
+  phoneSpeedFactor: 0.6,
+  /** Desktop signature path width (px) used to scale phone px/s. Updated live. */
+  desktopPathRefPx: 920,
   idleHoldSec: 0,
 
   accelSec: 0,
@@ -373,18 +381,35 @@ async function boot() {
   function calibrateStride() {
     const walk = getAction(CONFIG.clips.walk);
     walkClipDuration = walk ? Math.max(0.01, walk.getClip().duration) : 1;
-    walkPlayback = CONFIG.walkPlaybackSpeed; // locked — slide speed must not retune it
-    syncLegCruise();
+    syncLegCruise(); // sets walkPlayback + cruiseSpeedPx (phone factor + width scale)
+    if (currentAction && currentName === CONFIG.clips.walk) {
+      currentAction.setEffectiveTimeScale(walkPlayback);
+    }
+  }
+
+  function isPhoneViewport() {
+    return window.matchMedia("(max-width: 560px)").matches;
   }
 
   function syncLegCruise() {
     const pathDist = Math.max(1, pathMax - pathMin);
+    if (!isPhoneViewport()) {
+      CONFIG.desktopPathRefPx = pathDist;
+    }
+
+    const phoneFactor = isPhoneViewport() ? CONFIG.phoneSpeedFactor : 1;
+    // Phone: scale px/s to signature width so crossing time ≈ desktop / factor
+    const widthScale = isPhoneViewport()
+      ? pathDist / Math.max(1, CONFIG.desktopPathRefPx)
+      : 1;
+
+    walkPlayback = CONFIG.walkPlaybackSpeed * phoneFactor;
+    cruiseSpeedPx = CONFIG.walkSpeedPx * phoneFactor * widthScale;
+
     const loopDurSec = walkClipDuration / Math.max(0.01, walkPlayback);
     const nominal =
-      pathDist / Math.max(0.01, CONFIG.walkSpeedPx * loopDurSec);
+      pathDist / Math.max(0.01, cruiseSpeedPx * loopDurSec);
     loopsPerCrossing = Math.max(1, Math.round(nominal));
-    // Slide stays exactly 48.6 — do not retune so a clip loop lands on the end
-    cruiseSpeedPx = CONFIG.walkSpeedPx;
   }
 
   /** True when the walk clip is at (or very near) a loop boundary. */

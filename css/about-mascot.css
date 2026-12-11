@@ -1,0 +1,103 @@
+/* About Mini Lynn — fixed viewport companion; only her hit target is clickable */
+
+.about-mascot {
+  position: fixed;
+  right: clamp(0.65rem, 2vw, 1.35rem);
+  bottom: clamp(0.55rem, 1.6vh, 1.1rem);
+  z-index: 40;
+  width: clamp(5.6rem, 8.5vw, 7.25rem);
+  height: clamp(7.4rem, 11.5vw, 9.6rem);
+  margin: 0;
+  padding: 0;
+  pointer-events: none; /* page scroll / links / text selection pass through */
+  user-select: none;
+}
+
+.about-mascot[hidden] {
+  display: none !important;
+}
+
+.about-mascot-hit {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto; /* only she receives clicks/taps */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-mascot-hit:focus-visible {
+  outline: 2px solid #722b42;
+  outline-offset: 3px;
+}
+
+.about-mascot-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Dedicated about.html: true viewport bottom-right */
+.page-about .about-mascot {
+  right: clamp(0.75rem, 2.2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vh, 1.25rem);
+}
+
+/*
+  Homepage About+Contact snap: keep her in the About me band (above Contact)
+  so she never covers footer links / “Let's talk.”
+*/
+body:not(.page-about) .about-mascot {
+  right: clamp(0.45rem, 1.5vw, 1rem);
+  bottom: clamp(11.5rem, 28vh, 16rem);
+}
+
+/* Leave a clear lane so About copy / Contact links aren't under her */
+body:not(.page-about) .about-inner,
+body:not(.page-about) .site-footer-right {
+  padding-right: clamp(5.8rem, 9vw, 7.6rem);
+}
+
+.page-about .about-page-inner {
+  padding-right: clamp(5.5rem, 9vw, 7.5rem);
+}
+
+@media (max-width: 560px) {
+  .about-mascot {
+    width: clamp(3.4rem, 18vw, 4.2rem);
+    height: clamp(4.5rem, 24vw, 5.6rem);
+  }
+
+  body:not(.page-about) .about-mascot {
+    right: 0.35rem;
+    bottom: clamp(13.5rem, 42vh, 18rem); /* sit in About me, above Contact card */
+  }
+
+  .page-about .about-mascot {
+    right: 0.35rem;
+    bottom: 0.5rem;
+  }
+
+  body:not(.page-about) .about-inner,
+  body:not(.page-about) .site-footer-right {
+    padding-right: 4.4rem;
+  }
+
+  .page-about .about-page-inner {
+    padding-right: 4.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-mascot-hit {
+    cursor: default;
+  }
+}

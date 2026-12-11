@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2207" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2220" />
+  <link rel="stylesheet" href="css/about-mascot.css?v=20261210-2220" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body class="page-about">
   <header class="hanging-nav" data-reveal="nav">
@@ -218,6 +227,26 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2207" defer></script>
+  <aside
+    class="about-mascot"
+    id="about-mascot"
+    aria-label="Mini Lynn"
+  >
+    <button
+      type="button"
+      class="about-mascot-hit"
+      id="about-mascot-hit"
+      aria-label="Mini Lynn — tap for a bow"
+    >
+      <canvas
+        class="about-mascot-canvas"
+        id="about-mascot-canvas"
+        aria-hidden="true"
+      ></canvas>
+    </button>
+  </aside>
+
+  <script src="js/main.js?v=20261210-2220" defer></script>
+  <script type="module" src="js/about-mascot.js?v=20261210-2220"></script>
 </body>
 </html>
