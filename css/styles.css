@@ -3749,7 +3749,7 @@ html:has(body.page-blog-post--dual) {
     align-content: start;
     align-items: start;
     gap: 0.55rem;
-    /* Clear Mini Lynn if she hangs under the signature into .value */
+    /* Phone compact spacing (portrait/signature clearance — not a mascot gutter) */
     padding-top: clamp(2.75rem, 12vw, 3.5rem);
     padding-bottom: 0.45rem;
   }

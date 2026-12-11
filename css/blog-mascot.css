@@ -1,4 +1,4 @@
-/* Blog Mini Lynn — bottom-right corner; same 152×192 / 90×115 as About & Work */
+/* Blog Mini Lynn — fixed overlay; may sit on top of content (no layout gutters) */
 
 .blog-mascot {
   position: fixed;
@@ -36,7 +36,7 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-  pointer-events: auto;
+  pointer-events: auto; /* only she receives clicks/hovers */
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -60,25 +60,12 @@
   opacity: 1;
 }
 
-/* Clear lane so list / article copy isn't under her */
-.page-blog .work-index,
-.page-blog-post .blog-article,
-.page-blog-post .work-index {
-  padding-right: clamp(7.5rem, 12vw, 10rem);
-}
-
 @media (max-width: 560px) {
   .blog-mascot {
     width: 5.625rem; /* 90px */
     height: 7.1875rem; /* 115px */
     right: 0.25rem;
     bottom: 0.4rem;
-  }
-
-  .page-blog .work-index,
-  .page-blog-post .blog-article,
-  .page-blog-post .work-index {
-    padding-right: 5.4rem;
   }
 }
 

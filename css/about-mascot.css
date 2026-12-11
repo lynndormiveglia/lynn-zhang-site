@@ -1,7 +1,6 @@
-/* About Mini Lynn — fixed viewport companion; only her hit target is clickable */
+/* About Mini Lynn — fixed overlay; may sit on top of content (no layout gutters) */
 /*
   Corner size matches about.html reference (desktop 152×192, phone 90×115).
-  Shared with work.html via the same rem values.
 */
 
 .about-mascot {
@@ -76,23 +75,12 @@
 }
 
 /*
-  Homepage About+Contact snap: keep her in the About me band (above Contact)
-  so she never covers footer links / “Let's talk.”
-  Same canvas size as about.html.
+  Homepage About+Contact snap: keep her in the About me band (above Contact).
+  Same canvas size as about.html. Overlay only — no page padding.
 */
 body:not(.page-about) .about-mascot {
   right: clamp(0.45rem, 1.5vw, 1rem);
   bottom: clamp(11.5rem, 28vh, 16rem);
-}
-
-/* Leave a clear lane so About copy / Contact links aren't under her */
-body:not(.page-about) .about-inner,
-body:not(.page-about) .site-footer-right {
-  padding-right: clamp(7.5rem, 12vw, 10rem);
-}
-
-.page-about .about-page-inner {
-  padding-right: clamp(7.5rem, 12vw, 10rem);
 }
 
 @media (max-width: 560px) {
@@ -109,15 +97,6 @@ body:not(.page-about) .site-footer-right {
   .page-about .about-mascot {
     right: 0.25rem;
     bottom: 0.4rem;
-  }
-
-  body:not(.page-about) .about-inner,
-  body:not(.page-about) .site-footer-right {
-    padding-right: 5.4rem;
-  }
-
-  .page-about .about-page-inner {
-    padding-right: 5.4rem;
   }
 }
 

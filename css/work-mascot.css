@@ -1,5 +1,4 @@
-/* Work Mini Lynn — seated on the page edge; only her hit target is clickable */
-/* Canvas size matches about.html corner reference (152×192 desktop, 90×115 phone). */
+/* Work Mini Lynn — fixed overlay; may sit on top of content (no layout gutters) */
 
 .work-mascot {
   position: fixed;
@@ -37,7 +36,7 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-  pointer-events: auto;
+  pointer-events: auto; /* only she receives clicks/hovers */
   -webkit-tap-highlight-color: transparent;
   overflow: visible;
 }
@@ -62,20 +61,12 @@
   opacity: 1;
 }
 
-/*
-  Desktop: do NOT alter .work-index padding/width/grid — restore pre-mascot layout.
-  Phone only: leave a small clear lane so cards aren't under her.
-*/
 @media (max-width: 560px) {
   .work-mascot {
     width: 5.625rem; /* 90px */
     height: 7.1875rem; /* 115px */
     right: 0.25rem;
     bottom: 0;
-  }
-
-  .page-work .work-index {
-    padding-right: 4.8rem;
   }
 }
 
