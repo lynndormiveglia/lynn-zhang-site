@@ -8,8 +8,8 @@
     content="Lynn Zhang's creator and brand marketing experience at SHEIN Germany, August 2024 to January 2025."
   />
   <title>SHEIN Case Study — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2397" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2397" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2398" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2398" />
   <style>
     /* SHEIN-only layout — shared case-study chrome lives in styles.css */
     .page-shein .shein-metrics {
@@ -143,6 +143,7 @@
     }
 
     .page-shein .shein-slot-box {
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -152,6 +153,26 @@
       border: 1px solid rgba(10, 10, 10, 0.08);
       color: rgba(10, 10, 10, 0.55);
       box-sizing: border-box;
+    }
+
+    
+    .page-shein .shein-slot-box {
+      overflow: hidden;
+    }
+
+    .page-shein .shein-slot-img {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .page-shein .shein-slot-box:has(.shein-slot-img) .shein-slot-id,
+    .page-shein .shein-slot-box:has(.shein-slot-img) .shein-slot-title {
+      visibility: hidden;
     }
 
     .page-shein .shein-slot-box--portrait {
@@ -524,7 +545,7 @@
         <div class="case-study-hero-main">
           <div class="case-study-media case-study-media--hero">
             <img
-              src="img/cover-shein.png"
+              src="img/work/shein/cover.png"
               alt="SHEIN Germany creator marketing case study cover"
               width="1600"
               height="900"
@@ -676,7 +697,13 @@
                 role="img"
                 aria-label="Placeholder for Christmas home creator post"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/creator-01-christmas-home.jpg"
+                  alt="@mrs.vjosa Christmas home content"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">creator-01-christmas-home.jpg</span>
                 <span class="shein-slot-title">Christmas home<br />creator post</span>
               </div>
               <figcaption>@mrs.vjosa · Christmas home content</figcaption>
@@ -687,7 +714,13 @@
                 role="img"
                 aria-label="Placeholder for couple collaboration"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/creator-02-couple.jpg"
+                  alt="Lisa Straube × Akka couple collaboration"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">creator-02-couple.jpg</span>
                 <span class="shein-slot-title">Couple<br />collaboration</span>
               </div>
               <figcaption>@lisa.straube × @akkaoriginal</figcaption>
@@ -698,7 +731,13 @@
                 role="img"
                 aria-label="Placeholder for menswear creator post"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/creator-03-menswear.jpg"
+                  alt="Menswear creator post"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">creator-03-menswear.jpg</span>
                 <span class="shein-slot-title">Menswear<br />creator post</span>
               </div>
               <figcaption>Menswear example · asset to select</figcaption>
@@ -709,7 +748,13 @@
                 role="img"
                 aria-label="Placeholder for playful creator skit"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/creator-04-skit.jpg"
+                  alt="Playful creator skit"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">creator-04-skit.jpg</span>
                 <span class="shein-slot-title">Playful<br />creator skit</span>
               </div>
               <figcaption>Comedy / skit example · asset to select</figcaption>
@@ -744,7 +789,13 @@
                 role="img"
                 aria-label="Placeholder for Instagram collab post"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/temptation-01-instagram.jpg"
+                  alt="Lisa and Akka Instagram collaboration"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">temptation-01-instagram.jpg</span>
                 <span class="shein-slot-title">Instagram<br />collab post</span>
               </div>
               <figcaption>Lisa &amp; Akka · Instagram collaboration</figcaption>
@@ -755,7 +806,13 @@
                 role="img"
                 aria-label="Placeholder for McDrive Date TikTok"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/temptation-02-mcdrive-tiktok.jpg"
+                  alt="Akka McDrive Date TikTok"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">temptation-02-mcdrive-tiktok.jpg</span>
                 <span class="shein-slot-title">McDrive Date<br />TikTok</span>
               </div>
               <figcaption>Akka · "McDrive Date" TikTok</figcaption>
@@ -766,7 +823,13 @@
                 role="img"
                 aria-label="Placeholder for VIP cast content"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/temptation-03-jessica.jpg"
+                  alt="Jessica collaboration post"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">temptation-03-jessica.jpg</span>
                 <span class="shein-slot-title">VIP cast<br />content</span>
               </div>
               <figcaption>@jessica_ntk · collaboration post</figcaption>
@@ -799,7 +862,13 @@
                 role="img"
                 aria-label="Placeholder for Magic Moments Xmas Pop-Up poster"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/popup-01-magic-moments-poster.jpg"
+                  alt="Magic Moments Xmas Pop-Up poster"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">popup-01-magic-moments-poster.jpg</span>
                 <span class="shein-slot-title"
                   >Magic Moments<br />Xmas Pop-Up</span
                 >
@@ -812,7 +881,13 @@
                 role="img"
                 aria-label="Placeholder for five-station experience poster"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/popup-02-five-station.jpg"
+                  alt="Five-station experience poster"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">popup-02-five-station.jpg</span>
                 <span class="shein-slot-title"
                   >Five-station<br />experience</span
                 >
@@ -825,7 +900,13 @@
                 role="img"
                 aria-label="Placeholder for location reveal creator video"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/popup-03-location-reveal.jpg"
+                  alt="Location reveal creator video"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">popup-03-location-reveal.jpg</span>
                 <span class="shein-slot-title"
                   >Location reveal<br />creator video</span
                 >
@@ -904,7 +985,13 @@
                 role="img"
                 aria-label="Placeholder for SHEIN DAY creator content"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/initiative-01-shein-day.jpg"
+                  alt="SHEIN DAY creator content"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">initiative-01-shein-day.jpg</span>
                 <span class="shein-slot-title"
                   >SHEIN DAY<br />creator content</span
                 >
@@ -917,7 +1004,13 @@
                 role="img"
                 aria-label="Placeholder for QuickShip holiday post"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/initiative-02-quickship.jpg"
+                  alt="QuickShip holiday post"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">initiative-02-quickship.jpg</span>
                 <span class="shein-slot-title"
                   >QuickShip<br />holiday post</span
                 >
@@ -930,7 +1023,13 @@
                 role="img"
                 aria-label="Placeholder for Fashion Shops creator reel"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/initiative-03-fashion-shops.jpg"
+                  alt="Fashion Shops creator reel"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">initiative-03-fashion-shops.jpg</span>
                 <span class="shein-slot-title"
                   >Fashion Shops<br />creator reel</span
                 >
@@ -960,7 +1059,13 @@
                 role="img"
                 aria-label="Placeholder for Christmas TV and online ad film still"
               >
-                <span class="shein-slot-id">Image needed</span>
+                <img
+                  class="shein-slot-img"
+                  src="img/work/shein/ad-01-christmas-film.jpg"
+                  alt="Christmas TV and online ad film still"
+                  onerror="this.remove()"
+                />
+                <span class="shein-slot-id">ad-01-christmas-film.jpg</span>
                 <span class="shein-slot-title"
                   >Christmas TV &amp; online ad film<br />Still or official video
                   thumbnail</span
@@ -1157,7 +1262,7 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2397" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2397" defer></script>
+  <script src="js/main.js?v=20261210-2398" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2398" defer></script>
 </body>
 </html>

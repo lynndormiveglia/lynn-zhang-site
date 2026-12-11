@@ -1,0 +1,86 @@
+# Project case-study images
+
+Each case study keeps its assets in `img/work/<slug>/`.
+Drop a file with the exact name below and it will show on the page (placeholders use `<img onerror="this.remove()">`).
+
+Recommended sizes assume 2× retina. Prefer JPG for photos, PNG for logos/UI screenshots with flat color.
+
+## Shared naming in every folder
+| File | Use | Recommended size |
+|---|---|---|
+| `cover.*` | Homepage Selected Work card | ~1600×900 (or card crop) |
+| `thumb.*` | `work.html` index thumbnail | ~800×1000 (portrait-friendly) |
+| `hero.*` | Case-study hero (when separate from cover) | ~2400×900–1200 |
+
+---
+
+## `shein/` — work-shein.html
+**Existing:** `cover.png`, `thumb.png`
+
+| Expected file | Section | Aspect / size |
+|---|---|---|
+| `creator-01-christmas-home.jpg` | Creator collabs | 4:5 · ~1200×1500 |
+| `creator-02-couple.jpg` | Creator collabs | 4:5 · ~1200×1500 |
+| `creator-03-menswear.jpg` | Creator collabs | 4:5 · ~1200×1500 |
+| `creator-04-skit.jpg` | Creator collabs | 4:5 · ~1200×1500 |
+| `temptation-01-instagram.jpg` | Temptation Island | 4:5 · ~1200×1500 |
+| `temptation-02-mcdrive-tiktok.jpg` | Temptation Island | 4:5 · ~1200×1500 |
+| `temptation-03-jessica.jpg` | Temptation Island | 4:5 · ~1200×1500 |
+| `popup-01-magic-moments-poster.jpg` | Offline pop-ups | 3:4 · ~1200×1600 |
+| `popup-02-five-station.jpg` | Offline pop-ups | 3:4 · ~1200×1600 |
+| `popup-03-location-reveal.jpg` | Offline pop-ups | 3:4 · ~1200×1600 |
+| `initiative-01-shein-day.jpg` | Brand initiatives | 4:5 · ~1200×1500 |
+| `initiative-02-quickship.jpg` | Brand initiatives | 4:5 · ~1200×1500 |
+| `initiative-03-fashion-shops.jpg` | Brand initiatives | 4:5 · ~1200×1500 |
+| `ad-01-christmas-film.jpg` | Christmas ad film | 16:9 · ~1920×1080 |
+
+**Placeholders: 14**
+
+---
+
+## `doordash/` — work-doordash.html
+**Existing:** `cover.png`, `hero.png`, `thumb.png`
+
+| Expected file | Section | Aspect / size |
+|---|---|---|
+| `idea-golden-invitation.jpg` | Our idea | ~1200×900 |
+| `gallery-01.jpg` … `gallery-04.jpg` | How it works gallery | ~1200×900 each |
+| `approach-01.jpg` … `approach-04.jpg` | Approach rows | ~1000×700 each |
+
+**Placeholders: 9**
+
+---
+
+## `poppi/` — work-poppi.html
+**Existing:** `cover.png`, `thumb.png` (hero uses `cover.png`)
+
+| Expected file | Section | Aspect / size |
+|---|---|---|
+| `approach-01-survey.jpg` | Approach 01 | ~1000×700 |
+| `approach-02-focus-group.jpg` | Approach 02 | ~1000×700 |
+| `approach-03-data-story.jpg` | Approach 03 (featured) | ~1000×700 |
+| `approach-04-funnel.jpg` | Approach 04 (featured) | ~1000×700 |
+| `approach-05-pressure-test.jpg` | Approach 05 | ~1000×700 |
+
+**Placeholders: 5**
+
+---
+
+## `premortem/` — work-premortem.html
+**Existing:** `cover.jpg`, `hero.jpg`, `thumb.png`, `focus-group.jpg`
+
+No empty image slots remaining. **Placeholders: 0**
+
+---
+
+## `clinique/` · `su-a-bistro/`
+**Existing:** `thumb.png` each (work index only; no case page yet).
+
+**Placeholders: 0**
+
+---
+
+## Also see
+- Shared site photos: `img/site/`
+- Blog photos: `img/blog/`
+- Mini Lynn GLBs: `models/` (unchanged)
