@@ -1,0 +1,122 @@
+/* Fixed editorial scrollspy rail for case-study pages.
+   Overlay only — never changes page padding or width. */
+
+.case-scrollspy {
+  --case-scrollspy-active: #722b42;
+  --case-scrollspy-idle: rgba(10, 10, 10, 0.22);
+  --case-scrollspy-idle-hover: rgba(10, 10, 10, 0.4);
+
+  position: fixed;
+  z-index: 28; /* below Mini Lynn (~40) and hanging nav (~40) */
+  right: clamp(0.7rem, 1.4vw, 1.25rem);
+  /* Sit mid-viewport but clear a bottom-right mascot lane */
+  top: max(5.5rem, calc(50% - 7rem));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.35rem 0;
+  max-height: calc(100vh - 14rem);
+  overflow: visible;
+  pointer-events: none; /* only items receive events */
+}
+
+.case-scrollspy-item {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  min-height: 1rem;
+  padding: 0.15rem 0;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.case-scrollspy-label {
+  font-family: var(--font-body, "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: rgba(10, 10, 10, 0.55);
+  opacity: 0;
+  transform: translateX(0.45rem);
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+  pointer-events: none;
+}
+
+.case-scrollspy-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 1px;
+  background: var(--case-scrollspy-idle);
+  transition:
+    width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* Reveal labels on rail hover / keyboard focus */
+.case-scrollspy:hover .case-scrollspy-label,
+.case-scrollspy:focus-within .case-scrollspy-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.case-scrollspy-item:hover .case-scrollspy-mark,
+.case-scrollspy-item:focus-visible .case-scrollspy-mark {
+  width: 1rem;
+  background: var(--case-scrollspy-idle-hover);
+}
+
+.case-scrollspy-item:hover .case-scrollspy-label,
+.case-scrollspy-item:focus-visible .case-scrollspy-label {
+  color: rgba(10, 10, 10, 0.78);
+}
+
+.case-scrollspy-item.is-active .case-scrollspy-mark,
+.case-scrollspy-item[aria-current="true"] .case-scrollspy-mark {
+  width: 1.15rem;
+  height: 1.5px;
+  background: var(--case-scrollspy-active);
+}
+
+.case-scrollspy-item.is-active .case-scrollspy-label,
+.case-scrollspy-item[aria-current="true"] .case-scrollspy-label {
+  color: var(--case-scrollspy-active);
+  font-weight: 600;
+}
+
+.case-scrollspy-item:focus-visible {
+  outline: 2px solid var(--case-scrollspy-active);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .case-scrollspy {
+    display: none !important;
+  }
+}
+
+/* Touch / coarse pointers: hide (hover labels aren't usable) */
+@media (hover: none), (pointer: coarse) {
+  .case-scrollspy {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-scrollspy-label,
+  .case-scrollspy-mark {
+    transition: none;
+  }
+}
