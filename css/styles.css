@@ -1128,7 +1128,7 @@ a {
   min-height: 100dvh;
   max-height: 100vh;
   max-height: 100dvh;
-  overflow: hidden;
+  overflow: hidden; /* one snap view — Mini Lynn stays inside panel after +5vh */
   background: var(--paper);
   box-sizing: border-box;
 }

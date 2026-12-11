@@ -1,6 +1,7 @@
 /* About Mini Lynn — fixed overlay; may sit on top of content (no layout gutters) */
 /*
-  Corner size matches about.html reference (desktop 152×192, phone 90×115).
+  Shared 0.85× corner size (desktop ~129×163, phone ~76.5×97.75).
+  Same box as work-mascot / blog-mascot.
 */
 
 .about-mascot {
@@ -84,7 +85,8 @@ body:not(.page-about) .about-mascot.site-footer-mascot {
   position: absolute;
   right: 0;
   left: auto;
-  bottom: calc(100% + 0.12rem);
+  /* Sit above © 2026, then raised another 5vh */
+  bottom: calc(100% + 0.12rem + 5vh);
   z-index: 5;
   /* Same 0.85× size as about.html corner companion */
   width: 8.075rem;
@@ -102,7 +104,7 @@ body:not(.page-about) .about-mascot.site-footer-mascot {
   body:not(.page-about) .about-mascot.site-footer-mascot {
     width: 4.78125rem;
     height: 6.109375rem;
-    bottom: calc(100% + 0.08rem);
+    bottom: calc(100% + 0.08rem + 5vh);
   }
 
   .page-about .about-mascot {
