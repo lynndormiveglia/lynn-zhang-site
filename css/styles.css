@@ -3246,21 +3246,13 @@ html:has(body.page-blog-post--dual) {
 
 .case-study-process-row--featured .case-study-process-num {
   border-left: 3px solid var(--maroon);
-  flex-direction: column;
-  gap: 0.35rem;
   background: rgba(102, 27, 46, 0.1);
   font-size: 1.65rem;
 }
 
+/* Legacy: prefer .case-study-feature-tag beside the h4 (Premortem pattern) */
 .case-study-featured-label {
-  display: block;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--maroon);
+  display: none;
 }
 
 .case-study-media--featured {
@@ -3706,6 +3698,59 @@ html:has(body.page-blog-post--dual) {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1;
+  flex: 0 0 auto;
+}
+
+/* Shared Approach / What I did product-shot frame (16/9 contain, no crop) */
+.case-study-shot-slot,
+.poppi-shot-slot,
+.doordash-shot-slot,
+.premortem-shot-slot {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.case-study-shot-slot .case-study-media--process,
+.case-study-shot-slot .case-study-media--process-photo,
+.poppi-shot-slot .case-study-media--process,
+.doordash-shot-slot .case-study-media--process,
+.premortem-shot-slot .case-study-media--process {
+  position: relative;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #f4eeec;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
+  border: 1px solid rgba(114, 43, 66, 0.06);
+}
+
+.case-study-shot-slot .case-study-media--process img,
+.case-study-shot-slot .case-study-media--process-photo img,
+.poppi-shot-slot .case-study-media--process img,
+.doordash-shot-slot .case-study-media--process img,
+.premortem-shot-slot .case-study-media--process img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #f4eeec;
+}
+
+@media (max-width: 740px) {
+  .case-study-shot-slot,
+  .poppi-shot-slot,
+  .doordash-shot-slot,
+  .premortem-shot-slot {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
 }
 
 .case-study-pipeline {

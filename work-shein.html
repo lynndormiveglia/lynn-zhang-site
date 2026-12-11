@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,8 +8,8 @@
     content="Lynn Zhang's creator and brand marketing experience at SHEIN Germany, August 2024 to January 2025."
   />
   <title>SHEIN Case Study — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2418" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2418" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2423" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2423" />
   <style>
     /* SHEIN-only layout — shared case-study chrome lives in styles.css */
     .page-shein .shein-metrics {
@@ -430,12 +430,9 @@
       color: var(--maroon);
     }
 
-    .page-shein .case-study-process-row--featured .case-study-process-copy h4 {
-      display: inline;
-    }
-
     .page-shein .shein-featured-tag {
-      display: inline-block;
+      /* legacy alias — prefer shared .case-study-feature-tag */
+      display: none;
       margin-left: 0.45rem;
       padding: 0.2em 0.45em;
       border: 1px solid #caaab6;
@@ -1107,10 +1104,10 @@
         <div class="case-study-process-row case-study-process-row--featured">
           <div class="case-study-process-num">02</div>
           <div class="case-study-process-copy">
-            <h4>
-              Score every collaboration.
-              <span class="shein-featured-tag">Featured</span>
-            </h4>
+            <div class="case-study-step-head">
+              <h4>Score every collaboration.</h4>
+              <span class="case-study-feature-tag">Featured</span>
+            </div>
             <p>
               Results were rarely compared across creators, so there was no clear
               way to tell who was worth the money. I built a tracker that scored
@@ -1144,10 +1141,10 @@
         <div class="case-study-process-row case-study-process-row--featured">
           <div class="case-study-process-num">03</div>
           <div class="case-study-process-copy">
-            <h4>
-              Turn patterns into rules.
-              <span class="shein-featured-tag">Featured</span>
-            </h4>
+            <div class="case-study-step-head">
+              <h4>Turn patterns into rules.</h4>
+              <span class="case-study-feature-tag">Featured</span>
+            </div>
             <p>
               Renewals used to depend on habit. The tracker kept showing the same
               patterns, so I wrote them down as standard vetting and renewal
@@ -1262,7 +1259,7 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2418" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2418" defer></script>
+  <script src="js/main.js?v=20261210-2423" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2423" defer></script>
 </body>
 </html>

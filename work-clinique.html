@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,9 +8,9 @@
     name="description"
     content="Lynn Zhang's e-commerce marketing and marketplace intelligence experience at Clinique China, June to August 2022."
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2418" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2418" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2418" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2423" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2423" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2423" />
   <style>
     .page-clinique .case-study-media--clinique-hero {
       aspect-ratio: auto;
@@ -83,43 +83,27 @@
       min-width: 0;
       width: 100%;
     }
-    .page-clinique .case-study-media--process-photo {
+    /* Gallery posters stay portrait; step photos use shared .case-study-shot-slot */
+    .page-clinique .clinique-campaign-gallery .case-study-media--process-photo {
       height: auto;
-      aspect-ratio: auto;
-      background: #f4eeec;
-      border: 1px solid rgba(114, 43, 66, 0.08);
-      overflow: hidden;
-    }
-    .page-clinique .case-study-media--process-photo img {
-      position: static;
-      inset: auto;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-    .page-clinique .clinique-shot-caption {
-      margin: 0.4rem 0 0;
-      font-family: var(--font-body);
-      font-size: 0.7rem;
-      line-height: 1.4;
-      color: rgba(10, 10, 10, 0.55);
-    }
-    .page-clinique .clinique-campaign-gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.55rem;
-    }
-    .page-clinique .clinique-campaign-gallery .case-lightbox-tile .case-study-media--process-photo {
       aspect-ratio: 3 / 4;
       background: #eee;
+      border: 1px solid rgba(114, 43, 66, 0.08);
+      overflow: hidden;
+      position: relative;
     }
-    .page-clinique .clinique-campaign-gallery .case-lightbox-tile .case-study-media--process-photo img {
+    .page-clinique .clinique-campaign-gallery .case-study-media--process-photo img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+    }
+    .page-clinique .clinique-campaign-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
     }
     .page-clinique .clinique-concept {
       display: flex;
@@ -334,12 +318,12 @@
         </p>
 
         <div class="case-study-process-row case-study-process-row--featured">
-          <div class="case-study-process-num">
-            <span class="case-study-featured-label">Featured</span>
-            01
-          </div>
+          <div class="case-study-process-num">01</div>
           <div class="case-study-process-copy">
-            <h4>Built a competitor benchmark.</h4>
+            <div class="case-study-step-head">
+              <h4>Built a competitor benchmark.</h4>
+              <span class="case-study-feature-tag">Featured</span>
+            </div>
             <p>
               Promotions on JD.com changed with every platform event, so a one-time comparison went stale fast. I built a standard benchmark that tracked competing skincare brands, including Kiehl's and Origins, stage by stage through the month, from regular days to platform sales and the Qixi festival peak. For each stage, it compared pricing, promotion mechanics, member offers, and platform placements against Clinique's internal sales data. Each stage ended with a short summary of what competitors had changed, which helped the team spot competitor moves and performance gaps for commercial decisions.
             </p>
@@ -359,27 +343,38 @@
         </div>
 
         <div class="case-study-process-row case-study-process-row--featured">
-          <div class="case-study-process-num">
-            <span class="case-study-featured-label">Featured</span>
-            02
-          </div>
+          <div class="case-study-process-num">02</div>
           <div class="case-study-process-copy">
-            <h4>Turned a complaint wave into a PR plan.</h4>
+            <div class="case-study-step-head">
+              <h4>Turned a complaint wave into a PR plan.</h4>
+              <span class="case-study-feature-tag">Featured</span>
+            </div>
             <p>
               After the ambassador announcement, Clinique sold a limited 302 "Laser Bottle" gift set themed around Wang Yuan. Because of a warehouse issue, many fans received theirs without the special packaging. Customer service had no shared script for responding, so frustration grew quickly. I analyzed more than 1,000 complaints, grouped them into recurring issues, and proposed solutions. These fed into the brand's complaint-response PR plan.
             </p>
           </div>
-          <div class="case-study-process-media">
-            <figure class="case-study-media case-study-media--process-photo">
-              <img
-                src="img/work/clinique/clinique-302-limited-gift-set.webp"
-                alt="2022 Clinique and Wang Yuan limited-edition 302 Laser Bottle gift set packaging and product"
-                width="690"
-                height="920"
-                loading="lazy"
-              />
+          <div class="case-study-shot-slot" data-lightbox-gallery="clinique-a02">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/clinique/clinique-302-limited-gift-set.webp"
+                data-lightbox-caption="302 limited gift set"
+                data-lightbox-alt="2022 Clinique and Wang Yuan limited-edition 302 Laser Bottle gift set packaging and product"
+                aria-label="Open 302 limited gift set image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/clinique/clinique-302-limited-gift-set.webp"
+                    alt=""
+                    width="690"
+                    height="920"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">302 limited gift set</figcaption>
             </figure>
-            <p class="clinique-shot-caption">Clinique × Wang Yuan 302 limited-edition gift set, 2022.</p>
           </div>
         </div>
 
@@ -396,20 +391,43 @@
           </div>
           <div class="case-study-process-media">
             <div class="clinique-campaign-gallery" data-lightbox-gallery="clinique-campaign" aria-label="Clinique 2022 ambassador campaign posters">
-              <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" data-lightbox-alt="Clinique China 2022 poster with Wang Yuan holding the 302 Laser Bottle" aria-label="Enlarge Clinique 302 Laser Bottle ambassador poster">
+              <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" data-lightbox-caption="302 ambassador poster" data-lightbox-alt="Clinique China 2022 poster with Wang Yuan holding the 302 Laser Bottle" aria-label="Enlarge Clinique 302 Laser Bottle ambassador poster">
                 <span class="case-study-media case-study-media--process-photo">
-                  <img src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" alt="Clinique China 2022 poster with Wang Yuan holding the 302 Laser Bottle" width="690" height="924" loading="lazy" />
+                  <img src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" alt="" width="690" height="924" loading="lazy" />
                 </span>
               </button>
-              <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" data-lightbox-alt="Clinique China 2022 poster of Wang Yuan holding mint-green Clinique gift boxes" aria-label="Enlarge Clinique gift box ambassador poster">
+              <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" data-lightbox-caption="Gift box poster" data-lightbox-alt="Clinique China 2022 poster of Wang Yuan holding mint-green Clinique gift boxes" aria-label="Enlarge Clinique gift box ambassador poster">
                 <span class="case-study-media case-study-media--process-photo">
-                  <img src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" alt="Clinique China 2022 poster of Wang Yuan holding mint-green Clinique gift boxes" width="690" height="923" loading="lazy" />
+                  <img src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" alt="" width="690" height="923" loading="lazy" />
                 </span>
               </button>
             </div>
-            <p class="clinique-shot-caption">Clinique China × Wang Yuan, 2022. Click a poster to enlarge.</p>
+            <p class="case-study-shot-caption">Campaign posters · Clinique China × Wang Yuan, 2022</p>
+            <div class="case-study-shot-slot" data-lightbox-gallery="clinique-weibo" style="margin-top: 0.75rem">
+              <figure class="case-study-figure">
+                <button
+                  type="button"
+                  class="case-lightbox-tile"
+                  data-lightbox-src="img/work/clinique/clinique-weibo-post-2022.webp"
+                  data-lightbox-caption="July 2022 Weibo post"
+                  data-lightbox-alt="Clinique Weibo post announcing Wang Yuan as Asia-Pacific ambassador for the 302 Laser Bottle"
+                  aria-label="Open July 2022 Weibo post image"
+                >
+                  <div class="case-study-media case-study-media--process">
+                    <img
+                      src="img/work/clinique/clinique-weibo-post-2022.webp"
+                      alt=""
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                    />
+                  </div>
+                </button>
+                <figcaption class="case-study-shot-caption">July 2022 Weibo post</figcaption>
+              </figure>
+            </div>
             <p class="case-study-source">
-              <a href="img/work/clinique/clinique-weibo-post-2022.webp" target="_blank" rel="noopener noreferrer">View the July 2022 Clinique Weibo post screenshot ↗</a>
+              <a href="img/work/clinique/clinique-weibo-post-2022.webp" target="_blank" rel="noopener noreferrer">Open full Weibo screenshot ↗</a>
             </p>
           </div>
         </div>
@@ -473,8 +491,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2418" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2418" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2418" defer></script>
+  <script src="js/main.js?v=20261210-2423" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2423" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2423" defer></script>
 </body>
 </html>
