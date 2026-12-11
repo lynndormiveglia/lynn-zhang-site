@@ -1947,24 +1947,24 @@ a {
 
   /* Phone: signature clear to the RIGHT of the portrait (not over her face) */
   .hero-signature {
-    /* Portrait right ≈ 49% of hero-media at 390px — start just past that */
-    left: 52%;
-    right: 0.4rem;
-    top: 88%;
+    /* Extra clearance for Amalfi L-swash past portrait right (~49%) */
+    left: 58%;
+    right: 0.35rem;
+    top: 86%;
     bottom: auto;
     height: auto;
     z-index: 6;
-    transform: translateY(-50%) scale(0.9);
+    transform: translateY(-50%) scale(0.88);
     transform-origin: left center;
     justify-content: flex-start;
     align-items: center;
     overflow: visible; /* keep Amalfi swashes + descenders */
-    padding: 0.7em 0.1rem 0.85em;
-    /* Fit full “Lynn Zhang” in the remaining ~48% width */
-    font-size: clamp(0.88rem, 4.1vw, 1.12rem);
+    padding: 0.7em 0.05rem 0.85em 0.35em;
+    /* Fit full “Lynn Zhang” in the remaining ~42% width */
+    font-size: clamp(0.82rem, 3.85vw, 1.05rem);
     line-height: 1.4;
     text-align: left;
-    max-width: calc(100% - 52% - 0.4rem);
+    max-width: calc(100% - 58% - 0.35rem);
     width: auto;
     box-sizing: border-box;
     white-space: nowrap;
