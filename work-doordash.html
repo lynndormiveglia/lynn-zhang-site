@@ -4,10 +4,163 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DoorDash Case Study — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2418" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2418" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2419" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2419" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2419" />
+  <style>
+    /* Idea: product-shot frame, native vertical lifestyle */
+    .page-doordash .case-study-idea-grid .doordash-shot-slot {
+      align-self: stretch;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .page-doordash .case-study-media--idea {
+      height: auto;
+      aspect-ratio: 3 / 4;
+      background: #f4eeec;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
+      border: 1px solid rgba(114, 43, 66, 0.06);
+    }
+
+    .page-doordash .case-study-media--idea img {
+      object-fit: contain;
+      object-position: center;
+      background: #f4eeec;
+    }
+
+    /* How it works: five equal lightbox tiles */
+    .page-doordash .case-study-gallery {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.65rem 0.75rem;
+      overflow: visible;
+    }
+
+    .page-doordash .case-study-gallery > .case-study-figure {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .page-doordash .case-study-media--gallery {
+      height: auto;
+      aspect-ratio: 3 / 4;
+      background: #f4eeec;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
+      border: 1px solid rgba(114, 43, 66, 0.06);
+    }
+
+    .page-doordash .case-study-media--gallery img {
+      object-fit: contain;
+      object-position: center;
+      background: #f4eeec;
+    }
+
+    /* Approach: product-shot frames */
+    @media (min-width: 741px) {
+      .page-doordash .case-study-process-row {
+        grid-template-columns: 3.5rem minmax(0, 1.1fr) 0.77fr;
+        gap: 1.55rem;
+        align-items: center;
+      }
+
+      .page-doordash .case-study-process-copy {
+        max-width: 88%;
+      }
+    }
+
+    .page-doordash .doordash-shot-slot {
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .page-doordash .doordash-shot-slot .case-study-media--process {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #f4eeec;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(20, 12, 14, 0.1);
+      border: 1px solid rgba(114, 43, 66, 0.06);
+    }
+
+    .page-doordash .doordash-shot-slot .case-study-media--process img {
+      object-fit: contain;
+      object-position: center;
+      background: #f4eeec;
+    }
+
+    /* Approach 03 dual metrics: side-by-side on desktop */
+    .page-doordash .doordash-shot-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      width: 100%;
+    }
+
+    .page-doordash .doordash-shot-pair .case-study-media--process {
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Approach 04 Mini Lynn: taller contain frame */
+    .page-doordash .doordash-shot-slot--portrait .case-study-media--process {
+      aspect-ratio: 3 / 4;
+      background: #0a0a0a;
+    }
+
+    .page-doordash .doordash-shot-slot--portrait .case-study-media--process img {
+      background: #0a0a0a;
+    }
+
+    @media (max-width: 740px) {
+      .page-doordash .case-study-gallery {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+      }
+
+      .page-doordash .case-study-gallery > .case-study-figure {
+        flex: 0 0 min(72vw, 16.5rem);
+        scroll-snap-align: start;
+      }
+
+      .page-doordash .doordash-shot-slot {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .page-doordash .doordash-shot-pair {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+        grid-template-columns: none;
+      }
+
+      .page-doordash .doordash-shot-pair > .case-study-figure {
+        flex: 0 0 min(78vw, 17rem);
+        scroll-snap-align: start;
+        min-width: 0;
+      }
+    }
+  </style>
 </head>
-<body class="page-work page-case-study">
+<body class="page-work page-case-study page-doordash">
   <header class="hanging-nav" data-reveal="nav">
     <a class="brand" href="index.html">LYNN ZHANG</a>
     <button
@@ -82,7 +235,7 @@
         </aside>
       </div>
 
-<section class="case-study-section" id="challenge">
+      <section class="case-study-section" id="challenge">
         <h2 class="case-study-h2">The challenge</h2>
         <div class="case-study-challenge-grid">
           <div>
@@ -125,16 +278,28 @@
               “Delivery is the channel.<br />Dining out is the message.”
             </blockquote>
           </div>
-          <div
-            class="case-study-media case-study-media--idea"
-            role="img"
-            aria-label="Golden Invitation placeholder"
-          >
-            <img
-              src="img/work/doordash/idea-golden-invitation.jpg"
-              alt="Golden Invitation concept visual"
-              onerror="this.remove()"
-            />
+          <div class="doordash-shot-slot" data-lightbox-gallery="doordash-idea">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/doordash/idea-press-preview-dinner.png"
+                data-lightbox-caption="Press preview dinner"
+                data-lightbox-alt="DoorDash Golden Invitation press preview table with tent card, menu, and plated courses"
+                aria-label="Open Press preview dinner image"
+              >
+                <div class="case-study-media case-study-media--idea">
+                  <img
+                    src="img/work/doordash/idea-press-preview-dinner.png"
+                    alt=""
+                    width="900"
+                    height="1200"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Press preview dinner</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -206,51 +371,116 @@
             </p>
           </div>
         </div>
-        <div class="case-study-gallery" aria-label="Campaign visuals">
-          <div
-            class="case-study-media case-study-media--gallery"
-            role="img"
-            aria-label="Gallery image 1 placeholder"
-          >
-            <img
-              src="img/work/doordash/gallery-01.jpg"
-              alt="Campaign gallery 1"
-              onerror="this.remove()"
-            />
-          </div>
-          <div
-            class="case-study-media case-study-media--gallery"
-            role="img"
-            aria-label="Gallery image 2 placeholder"
-          >
-            <img
-              src="img/work/doordash/gallery-02.jpg"
-              alt="Campaign gallery 2"
-              onerror="this.remove()"
-            />
-          </div>
-          <div
-            class="case-study-media case-study-media--gallery"
-            role="img"
-            aria-label="Gallery image 3 placeholder"
-          >
-            <img
-              src="img/work/doordash/gallery-03.jpg"
-              alt="Campaign gallery 3"
-              onerror="this.remove()"
-            />
-          </div>
-          <div
-            class="case-study-media case-study-media--gallery"
-            role="img"
-            aria-label="Gallery image 4 placeholder"
-          >
-            <img
-              src="img/work/doordash/gallery-04.jpg"
-              alt="Campaign gallery 4"
-              onerror="this.remove()"
-            />
-          </div>
+        <div
+          class="case-study-gallery"
+          data-lightbox-gallery="doordash-how"
+          aria-label="Campaign visuals"
+        >
+          <figure class="case-study-figure">
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/doordash/gallery-golden-invitation-print.png"
+              data-lightbox-caption="Golden invitation print"
+              data-lightbox-alt="Golden Invitation foldable print design with $200 off reservation offer"
+              aria-label="Open Golden invitation print image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/doordash/gallery-golden-invitation-print.png"
+                  alt=""
+                  width="800"
+                  height="1200"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <figcaption class="case-study-shot-caption">Golden invitation print</figcaption>
+          </figure>
+          <figure class="case-study-figure">
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/doordash/gallery-standard-invitation-print.png"
+              data-lightbox-caption="Standard invitation print"
+              data-lightbox-alt="Standard DoorDash Reservations invitation print with free drink offer"
+              aria-label="Open Standard invitation print image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/doordash/gallery-standard-invitation-print.png"
+                  alt=""
+                  width="800"
+                  height="1200"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <figcaption class="case-study-shot-caption">Standard invitation print</figcaption>
+          </figure>
+          <figure class="case-study-figure">
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/doordash/gallery-app-check-your-bag.png"
+              data-lightbox-caption="App: check your bag"
+              data-lightbox-alt="DoorDash app home feed with Golden Invitation Reservations promo banner"
+              aria-label="Open App check your bag image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/doordash/gallery-app-check-your-bag.png"
+                  alt=""
+                  width="800"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <figcaption class="case-study-shot-caption">App: check your bag</figcaption>
+          </figure>
+          <figure class="case-study-figure">
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/doordash/gallery-instagram-youre-invited.png"
+              data-lightbox-caption="Instagram reveal"
+              data-lightbox-alt="DoorDash Instagram post showing sealed invitation against a delivery bag"
+              aria-label="Open Instagram reveal image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/doordash/gallery-instagram-youre-invited.png"
+                  alt=""
+                  width="800"
+                  height="1400"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <figcaption class="case-study-shot-caption">Instagram reveal</figcaption>
+          </figure>
+          <figure class="case-study-figure">
+            <button
+              type="button"
+              class="case-lightbox-tile"
+              data-lightbox-src="img/work/doordash/gallery-bavel-ooh-poster.png"
+              data-lightbox-caption="Bavel OOH poster"
+              data-lightbox-alt="DoorDash Reservations outdoor poster for Bavel in the Arts District"
+              aria-label="Open Bavel OOH poster image"
+            >
+              <div class="case-study-media case-study-media--gallery">
+                <img
+                  src="img/work/doordash/gallery-bavel-ooh-poster.png"
+                  alt=""
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <figcaption class="case-study-shot-caption">Bavel OOH poster</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -270,16 +500,28 @@
               contrast. We proposed 25,000 invitations on a $200K budget.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process"
-            role="img"
-            aria-label="Approach 01 placeholder"
-          >
-            <img
-              src="img/work/doordash/approach-01.jpg"
-              alt="Approach 01 visual"
-              onerror="this.remove()"
-            />
+          <div class="doordash-shot-slot" data-lightbox-gallery="doordash-a01">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/doordash/approach-01-strategy-pillars.jpg"
+                data-lightbox-caption="Strategy pillars"
+                data-lightbox-alt="Four strategy pillars: restaurant first, value with status, built for reach, built to be shared"
+                aria-label="Open Strategy pillars image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/doordash/approach-01-strategy-pillars.jpg"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Strategy pillars</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -294,16 +536,28 @@
               could follow.
             </p>
           </div>
-          <div
-            class="case-study-media case-study-media--process"
-            role="img"
-            aria-label="Approach 02 placeholder"
-          >
-            <img
-              src="img/work/doordash/approach-02.jpg"
-              alt="Approach 02 visual"
-              onerror="this.remove()"
-            />
+          <div class="doordash-shot-slot" data-lightbox-gallery="doordash-a02">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/doordash/approach-02-spark-spread-convert-grow.jpg"
+                data-lightbox-caption="SPARK → GROW"
+                data-lightbox-alt="Four-stage campaign structure: SPARK, SPREAD, CONVERT, and GROW with KPIs"
+                aria-label="Open SPARK to GROW structure image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/doordash/approach-02-spark-spread-convert-grow.jpg"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">SPARK → GROW</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -319,15 +573,51 @@
             </p>
           </div>
           <div
-            class="case-study-media case-study-media--process"
-            role="img"
-            aria-label="Approach 03 placeholder"
+            class="doordash-shot-slot doordash-shot-pair"
+            data-lightbox-gallery="doordash-a03"
           >
-            <img
-              src="img/work/doordash/approach-03.jpg"
-              alt="Approach 03 visual"
-              onerror="this.remove()"
-            />
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/doordash/approach-03-diner-journey.jpg"
+                data-lightbox-caption="Diner journey"
+                data-lightbox-alt="Five-stage diner journey from awareness to advocacy with metrics at each step"
+                aria-label="Open Diner journey image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/doordash/approach-03-diner-journey.jpg"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Diner journey</figcaption>
+            </figure>
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/doordash/approach-03-funnel-metrics.jpg"
+                data-lightbox-caption="Funnel metrics"
+                data-lightbox-alt="Phase 1 funnel from 25,000 invitations to 5,000 scans to 2,000 bookings"
+                aria-label="Open Funnel metrics image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/doordash/approach-03-funnel-metrics.jpg"
+                    alt=""
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Funnel metrics</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -345,15 +635,30 @@
             </p>
           </div>
           <div
-            class="case-study-media case-study-media--process"
-            role="img"
-            aria-label="Approach 04 placeholder"
+            class="doordash-shot-slot doordash-shot-slot--portrait"
+            data-lightbox-gallery="doordash-a04"
           >
-            <img
-              src="img/work/doordash/approach-04.jpg"
-              alt="Approach 04 visual"
-              onerror="this.remove()"
-            />
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/doordash/approach-04-mini-lynn-audit.png"
+                data-lightbox-caption="Deck audit"
+                data-lightbox-alt="Mini Lynn mascot with clipboard in a thinking pose for the deck audit"
+                aria-label="Open Deck audit image"
+              >
+                <div class="case-study-media case-study-media--process">
+                  <img
+                    src="img/work/doordash/approach-04-mini-lynn-audit.png"
+                    alt=""
+                    width="900"
+                    height="1200"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">Deck audit</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -393,7 +698,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2418" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2418" defer></script>
+  <script src="js/main.js?v=20261210-2419" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2419" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2419" defer></script>
 </body>
 </html>

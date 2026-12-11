@@ -39,15 +39,31 @@ Recommended sizes assume 2× retina. Prefer JPG for photos, PNG for logos/UI scr
 ---
 
 ## `doordash/` — work-doordash.html
-**Existing:** `cover.png`, `hero.png`, `thumb.png`
+**On disk:** `cover.png`, `hero.png`, `thumb.png`,
+`idea-press-preview-dinner.png`,
+`gallery-golden-invitation-print.png`, `gallery-standard-invitation-print.png`,
+`gallery-app-check-your-bag.png`, `gallery-instagram-youre-invited.png`,
+`gallery-bavel-ooh-poster.png`,
+`approach-01-strategy-pillars.jpg`, `approach-02-spark-spread-convert-grow.jpg`,
+`approach-03-diner-journey.jpg`, `approach-03-funnel-metrics.jpg`,
+`approach-04-mini-lynn-audit.png`
 
-| Expected file | Section | Aspect / size |
-|---|---|---|
-| `idea-golden-invitation.jpg` | Our idea | ~1200×900 |
-| `gallery-01.jpg` … `gallery-04.jpg` | How it works gallery | ~1200×900 each |
-| `approach-01.jpg` … `approach-04.jpg` | Approach rows | ~1000×700 each |
+| File | Section |
+|---|---|
+| `hero.png` | Hero (native aspect, uncropped) |
+| `idea-press-preview-dinner.png` | Our idea |
+| `gallery-golden-invitation-print.png` | How it works gallery |
+| `gallery-standard-invitation-print.png` | How it works gallery |
+| `gallery-app-check-your-bag.png` | How it works gallery |
+| `gallery-instagram-youre-invited.png` | How it works gallery |
+| `gallery-bavel-ooh-poster.png` | How it works gallery |
+| `approach-01-strategy-pillars.jpg` | Approach 01 |
+| `approach-02-spark-spread-convert-grow.jpg` | Approach 02 |
+| `approach-03-diner-journey.jpg` | Approach 03 (pair) |
+| `approach-03-funnel-metrics.jpg` | Approach 03 (pair) |
+| `approach-04-mini-lynn-audit.png` | Approach 04 |
 
-**Placeholders: 9**
+Shared lightbox + phone scroll-snap carousel. **Placeholders: 0**
 
 ---
 
