@@ -11,7 +11,7 @@ const CONFIG = {
     walk: "Red_Carpet_Walk",
     // Only walk-turn on patrol — no Idle_3 / Idle_15 / Idle_Turn_*
     // Same forward Walk_Turn_Right_Female for both ends; clip owns the turn
-    turn: "Walk_Turn_Right_Female", // Δyaw ≈ +177°
+    turn: "Walk_Turn_Right_Female", // hips end ≈ -178.7°; bake turn→walk via turnToWalkBakeDeg
     allowed: ["Red_Carpet_Walk", "Walk_Turn_Right_Female"],
   },
 
@@ -38,12 +38,14 @@ const CONFIG = {
   crossfadeToWalk: 0.3, // turn → Red_Carpet_Walk
   crossfadeToTurn: 0.3,
 
-  // Initial facing only (start right, walk left). After that, turns bake facing —
-  // one walk direction may read more as a back view; do not retarget yaw/mirror.
-  walkYawLeftDeg: 300,
-  walkYawRightDeg: 70, // unused for patrol facing; kept for diagnostics
-  // Baked Δyaw from one forward Walk_Turn_Right_Female
-  turnDeltaDeg: 177.2,
+  // Walk facing = Walk_Turn_Right_Female hips end angle (measured). One direction
+  // may read as a back view; do not pre-turn yaw/mirror or leftover-snap.
+  walkYawDeg: -178.7,
+  // Local hips at Red_Carpet_Walk t=0 (measured) — used only for turn→walk bake
+  walkHipStartDeg: -8.025,
+  // Walk_Turn_Right_Female hips end (measured). Bake = end − walkHipStart.
+  turnHipEndDeg: -178.71,
+  turnToWalkBakeDeg: -170.685, // -178.71 - (-8.025); keeps world facing continuous
 
   cameraElevationDeg: 15,
   flatShading: true,
@@ -109,8 +111,8 @@ async function boot() {
   let currentAction = null;
   let phase = "boot";
   let phaseAge = 0;
-  let yawFrom = CONFIG.walkYawRightDeg;
-  let yawTo = CONFIG.walkYawRightDeg;
+  let yawFrom = CONFIG.walkYawDeg;
+  let yawTo = CONFIG.walkYawDeg;
   let yawT = 1;
   let yawBlend = CONFIG.leftoverYawSec;
   let yawLocked = false; // true while a turn clip owns facing
@@ -411,7 +413,8 @@ async function boot() {
     return {
       clip: CONFIG.clips.turn,
       playback: CONFIG.turnPlaybackSpeed,
-      delta: CONFIG.turnDeltaDeg,
+      // Root bake so Red_Carpet_Walk continues at the turn's ending world facing
+      delta: CONFIG.turnToWalkBakeDeg,
     };
   }
 
@@ -424,8 +427,8 @@ async function boot() {
     yawLocked = false;
     pausedOffscreen = false;
     applyScreenX();
-    // Initial face left only; later facing comes from turn clips
-    setYawImmediate(CONFIG.walkYawLeftDeg);
+    // Walk facing = turn clip's actual end hip angle (no left/right retarget)
+    setYawImmediate(CONFIG.walkYawDeg);
     // Continuous patrol: no idle between legs — start walking immediately
     startWalk(false);
   }
@@ -450,11 +453,11 @@ async function boot() {
 
   function onTurnFinished() {
     if (phase !== "turn") return;
-    // Bake clip Δyaw into root so the next walk keeps the facing the turn ended on
+    // Transfer turn-end facing onto root: bake (turnHipEnd − walkHipStart) only —
+    // no leftover blend, snap, or second turn before Red_Carpet_Walk.
     const ended = normalizeDeg(currentYawDeg() + pendingTurnDelta);
     yawLocked = false;
     setYawImmediate(ended);
-    // No leftover blend to a left/right walk yaw — back-view walk is fine
     startWalk(/* fromTurn */ true);
   }
 
