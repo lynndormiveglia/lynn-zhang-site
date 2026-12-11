@@ -1663,17 +1663,18 @@ a {
 /*
   Hobby photo stage — just right of the About paragraph (desktop left set in
   js/about-hobbies.js from the copy’s right edge + a viewport-scaled gap).
-  Vertically centered; native aspect; shared height. Width capped only so a
-  photo doesn’t leave the viewport (Mini Lynn may overlap).
+  Stage left is the shared CENTER; photos use translateX(-50%) via the stage.
+  Portrait hobbies share the ski photo aspect ratio (2373/4024) with cover crop.
 */
 .about-hobby-stage {
-  --hobby-photo-h: 18rem; /* shared height for all four hobbies */
+  --hobby-photo-h: 14rem; /* ~22% smaller than prior 18rem */
+  --hobby-ski-ratio: 2373 / 4024; /* ski source 2373×4024 */
   --hobby-photo-max-w: 100vw; /* JS sets viewport-edge cap on desktop */
   position: absolute;
-  left: 0; /* desktop: overwritten by about-hobbies.js */
+  left: 0; /* desktop: center anchor from about-hobbies.js */
   right: auto;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
   width: max-content;
   max-width: var(--hobby-photo-max-w);
   height: max-content;
@@ -1693,16 +1694,27 @@ a {
   top: 0;
   left: 0;
   right: auto;
-  width: auto;
-  height: auto;
+  /* Shared display size for vertical hobbies (ski ratio box) */
+  width: calc(var(--hobby-photo-h) * (2373 / 4024));
+  height: var(--hobby-photo-h);
   max-height: var(--hobby-photo-h);
   max-width: var(--hobby-photo-max-w);
-  object-fit: contain;
-  object-position: left center;
+  aspect-ratio: 2373 / 4024;
+  object-fit: cover;
+  object-position: center 28%;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s var(--ease);
   background: transparent;
+}
+
+/* Landscape horse — same height, native aspect, no cover crop */
+.about-hobby-photo[data-hobby="horse"] {
+  width: auto;
+  height: var(--hobby-photo-h);
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center center;
 }
 
 /* Active photo sizes the stage; inactive stay out of flow */
@@ -1716,18 +1728,18 @@ a {
 @media (max-width: 560px) {
   /*
     Phone (no hover): photo sits below the paragraph when a word is tapped.
-    Width fits the column; height follows native aspect ratio.
+    Same ski-ratio box for verticals; horse stays landscape at shared height.
   */
   .about-hobby-stage {
-    --hobby-photo-h: none;
-    --hobby-photo-max-w: min(100%, 14rem);
+    --hobby-photo-h: 11rem;
+    --hobby-photo-max-w: min(100%, 11rem);
     position: relative;
     left: auto !important;
     right: auto !important;
     top: auto;
     transform: none;
-    width: min(100%, 14rem);
-    max-width: min(100%, 14rem);
+    width: min(100%, 11rem);
+    max-width: min(100%, 11rem);
     max-height: 0;
     margin: 0;
     overflow: hidden;
@@ -1745,12 +1757,21 @@ a {
   }
 
   .about-hobby-photo {
-    max-height: none;
-    max-width: 100%;
     width: 100%;
     height: auto;
+    aspect-ratio: 2373 / 4024;
+    max-height: none;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+  }
+
+  .about-hobby-photo[data-hobby="horse"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
     object-fit: contain;
-    object-position: center top;
+    object-position: center center;
   }
 }
 

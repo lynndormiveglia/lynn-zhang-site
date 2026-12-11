@@ -24,8 +24,10 @@ function initAboutHobbies() {
   let active = "";
 
   /**
-   * Desktop: left = paragraph right edge + ~169px gap @1024 (scales with viewport).
-   * Cap width only against the viewport’s right edge — Mini Lynn may overlap.
+   * Desktop: center anchor = paragraph right edge + ~169px gap @1024
+   * (scales with viewport; 30% above the prior ~130px gap). Stage uses
+   * translate(-50%, -50%) so photos of different widths share that center.
+   * Cap half-width so the photo doesn’t leave the viewport.
    */
   const placeStage = () => {
     if (phoneMq.matches || !copy || !inner) {
@@ -42,12 +44,15 @@ function initAboutHobbies() {
     const gap = Math.round(
       Math.min(234, Math.max(130, window.innerWidth * 0.165))
     );
-    const left = copyR.right - innerR.left + gap;
-    const stageLeftViewport = copyR.right + gap;
-    // Only shrink if the photo would extend past the viewport
-    const maxW = Math.max(72, window.innerWidth - stageLeftViewport - 8);
+    const center = copyR.right - innerR.left + gap;
+    const centerViewport = copyR.right + gap;
+    // Room on either side of the center (stage is centered with translateX(-50%))
+    const maxW = Math.max(
+      72,
+      Math.min(centerViewport - 8, window.innerWidth - centerViewport - 8) * 2
+    );
 
-    stage.style.left = `${Math.round(left)}px`;
+    stage.style.left = `${Math.round(center)}px`;
     stage.style.right = "auto";
     stage.style.setProperty("--hobby-photo-max-w", `${Math.round(maxW)}px`);
   };
