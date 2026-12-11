@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Lynn Zhang's Su A Pub marketing and small-business entrepreneurship case study, Nanjing, 2021–2022."
+  />
+  <title>Su A Pub Case Study — Lynn Zhang</title>
+  <link rel="stylesheet" href="css/styles.css?v=20261211-0520" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261211-0520" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261211-0520" />
+  <style>
+    /* Su A only — shared case chrome stays in styles.css */
+    .page-sua .sua-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 1.35rem 0 0;
+      border-top: 2px solid var(--maroon);
+      border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+    }
+
+    .page-sua .sua-metric {
+      min-width: 0;
+      padding: 1.05rem 0.85rem 1.1rem 0;
+    }
+
+    .page-sua .sua-metric + .sua-metric {
+      border-left: 1px solid rgba(10, 10, 10, 0.12);
+      padding-left: 1rem;
+    }
+
+    .page-sua .sua-metric strong {
+      display: block;
+      color: var(--maroon);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.55rem, 2.6vw, 2.35rem);
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+
+    .page-sua .sua-metric .sua-metric-label {
+      margin-top: 0.35rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .page-sua .sua-metric small {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: rgba(10, 10, 10, 0.55);
+    }
+
+    .page-sua .sua-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .page-sua .sua-result {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: 0.85rem;
+      align-items: start;
+      padding: 0.85rem 0 0.8rem;
+      border-top: 1px solid rgba(10, 10, 10, 0.12);
+    }
+
+    .page-sua .sua-result b {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--maroon);
+    }
+
+    .page-sua .sua-result span {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .page-sua .sua-results-note {
+      margin: 1.1rem 0 0;
+      padding-left: 0.85rem;
+      border-left: 3px solid var(--maroon);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: rgba(10, 10, 10, 0.62);
+    }
+
+    /* Approach 03: KPIs under copy; two photos side-by-side on the right */
+    .page-sua .sua-community-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 1.1rem 0 0;
+      border-top: 1px solid rgba(114, 43, 66, 0.22);
+      border-bottom: 1px solid rgba(10, 10, 10, 0.1);
+    }
+
+    .page-sua .sua-community-kpis .sua-kpi {
+      min-width: 0;
+      padding: 0.75rem 0.55rem 0.85rem 0;
+    }
+
+    .page-sua .sua-community-kpis .sua-kpi + .sua-kpi {
+      border-left: 1px solid rgba(10, 10, 10, 0.1);
+      padding-left: 0.7rem;
+    }
+
+    .page-sua .sua-community-kpis .sua-kpi-eyebrow {
+      grid-column: 1 / -1;
+      padding: 0.65rem 0 0.35rem;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--maroon);
+    }
+
+    .page-sua .sua-community-kpis strong {
+      display: block;
+      color: var(--maroon);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .page-sua .sua-community-kpis span {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: rgba(10, 10, 10, 0.55);
+    }
+
+    .page-sua .sua-community-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      width: 100%;
+      align-self: start;
+      min-width: 0;
+    }
+
+    .page-sua .sua-community-gallery .case-study-shot-slot {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .page-sua .sua-community-gallery .case-lightbox-tile {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .page-sua .case-study-shot-slot .case-study-media--process,
+    .page-sua .case-study-shot-slot .case-study-media--featured {
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    .page-sua .case-study-shot-slot .case-study-media--process img,
+    .page-sua .case-study-shot-slot .case-study-media--featured img {
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .page-sua .sua-community-gallery .case-study-media--process-photo {
+      aspect-ratio: 5 / 4;
+      height: auto;
+    }
+
+    .page-sua .sua-community-gallery .case-study-media--process-photo img {
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .page-sua .sua-community-caption {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: rgba(10, 10, 10, 0.55);
+    }
+
+    @media (min-width: 741px) {
+      .page-sua .case-study-process-row--community {
+        grid-template-columns: 3.5rem minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 1.45rem;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .page-sua .sua-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .page-sua .sua-metric:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+        border-top: 1px solid rgba(10, 10, 10, 0.12);
+      }
+
+      .page-sua .sua-metric:nth-child(4) {
+        border-top: 1px solid rgba(10, 10, 10, 0.12);
+      }
+
+      .page-sua .sua-results {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 740px) {
+      .page-sua .sua-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .page-sua .sua-metric + .sua-metric {
+        border-left: 0;
+        border-top: 1px solid rgba(10, 10, 10, 0.12);
+        padding-left: 0;
+        padding-top: 0.85rem;
+      }
+
+      /* Keep Approach 03 photos as a full-width two-up row on phone */
+      .page-sua .case-study-process-row--community .case-study-process-media {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+      }
+
+      .page-sua .sua-community-gallery {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        margin-top: 0.35rem;
+      }
+
+      /* Override shared .case-study-shot-slot { grid-column: 1 / -1 } so the pair stays side by side */
+      .page-sua .sua-community-gallery > .case-study-shot-slot {
+        grid-column: auto;
+        width: auto;
+        min-width: 0;
+      }
+
+      .page-sua .sua-community-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .page-sua .sua-community-kpis .sua-kpi {
+        padding-right: 0.35rem;
+      }
+
+      .page-sua .sua-community-kpis .sua-kpi + .sua-kpi {
+        padding-left: 0.45rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page-sua .sua-community-kpis strong {
+        font-size: 1.15rem;
+      }
+
+      .page-sua .sua-community-kpis span {
+        font-size: 0.65rem;
+      }
+    }
+  </style>
+</head>
+<body class="page-work page-case-study page-sua">
+  <header class="hanging-nav" data-reveal="nav">
+    <a class="brand" href="index.html">LYNN ZHANG</a>
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Menu"
+    >
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="work.html" aria-current="page">work</a>
+      <a href="about.html">about</a>
+      <a href="blog.html">blog</a>
+      <a href="index.html#contact">contact</a>
+    </nav>
+  </header>
+
+  <main class="case-study" id="top">
+    <div class="case-study-inner">
+      <a class="case-study-back" href="work.html" aria-label="Back to Work">
+        <span class="case-study-back-arrow" aria-hidden="true">←</span>
+        Back to Work
+      </a>
+      <p class="case-study-label">Work / Su A Pub</p>
+      <h1 class="case-study-title">
+        Marketing a Pub With My Own Money on the Line
+      </h1>
+      <p class="case-study-kicker">
+        Every discount came out of our margin, so every offer had to earn its
+        place.
+      </p>
+      <p class="case-study-subtitle">Su A Pub · a college-town pub and kitchen</p>
+
+      <div class="case-study-hero-grid">
+        <div class="case-study-hero-main">
+          <div class="case-study-media case-study-media--hero">
+            <img
+              src="img/work/sua/sua-pub-bar-hero.webp"
+              alt="Interior of Su A Pub in Nanjing, with warm lighting, bar taps and a row of screens"
+              width="2048"
+              height="1151"
+              fetchpriority="high"
+            />
+          </div>
+          <p class="case-study-intro">
+            Co-owning and marketing a pub and kitchen in Nanjing's Xianlin
+            college town, testing deals on China's top local review platform,
+            hosting campus events, and building a loyal community.
+          </p>
+        </div>
+        <aside class="case-study-facts" aria-label="Project details">
+          <div class="case-study-fact">
+            <strong>Role</strong>
+            <span>Co-Owner and Marketing Lead</span>
+          </div>
+          <div class="case-study-fact">
+            <strong>Timeline</strong>
+            <span>Mar 2021 – Jun 2022</span>
+          </div>
+          <div class="case-study-fact">
+            <strong>Project type</strong>
+            <span>Professional experience, own business</span>
+          </div>
+          <div class="case-study-fact">
+            <strong>Market and channels</strong>
+            <span
+              >Nanjing, China · Dianping, WeChat Official Account, WeChat
+              groups</span
+            >
+          </div>
+        </aside>
+      </div>
+
+      <div class="sua-metrics" aria-label="Business outcomes">
+        <div class="sua-metric">
+          <strong>1,000+</strong>
+          <div class="sua-metric-label">Purchases</div>
+          <small>Best-performing Dianping bundles</small>
+        </div>
+        <div class="sua-metric">
+          <strong>#2</strong>
+          <div class="sua-metric-label">Local bar ranking</div>
+          <small>Xianlin college town · Dianping</small>
+        </div>
+        <div class="sua-metric">
+          <strong>4,000+</strong>
+          <div class="sua-metric-label">Followers</div>
+          <small>WeChat Official Account</small>
+        </div>
+        <div class="sua-metric">
+          <strong>2,000+</strong>
+          <div class="sua-metric-label">Community members</div>
+          <small>WeChat groups</small>
+        </div>
+      </div>
+
+      <nav class="case-study-jump" aria-label="Case study sections">
+        <a href="#challenge">Challenge ↓</a>
+        <a href="#role">My role ↓</a>
+        <a href="#approach">Approach ↓</a>
+        <a href="#results">Results ↓</a>
+      </nav>
+
+      <section class="case-study-section" id="challenge">
+        <h2 class="case-study-h2">The challenge</h2>
+        <h3 class="case-study-h3">A small pub in a crowded college town.</h3>
+        <p>
+          Our pub sat in Nanjing's Xianlin college town, surrounded by places
+          competing for the same students. Most customers chose where to go on
+          Dianping, China's version of Yelp. There, restaurants and bars sell
+          group-buy deals and get ranked by reviews. We had a small budget, and
+          every discount came straight out of our own margin.
+        </p>
+      </section>
+
+      <section class="case-study-section" id="role">
+        <h2 class="case-study-h2">My role</h2>
+        <h3 class="case-study-h3">Co-Owner and Marketing Lead</h3>
+        <p>
+          I co-owned the pub during my undergrad and shared responsibility for
+          profit and loss with my partner. I led all marketing. That meant
+          deciding which deals to run and at what price, shooting our product
+          photos and designing our posters, managing our WeChat account and
+          Dianping store, planning events, and building a loyal customer
+          community.
+        </p>
+      </section>
+
+      <section class="case-study-section" id="approach">
+        <h2 class="case-study-h2">Approach</h2>
+        <h3 class="case-study-h3">From Local Offers to Loyal Regulars</h3>
+        <p>
+          Three connected decisions shaped how I marketed the pub, from testing
+          deals to building a community around campus life.
+        </p>
+
+        <div class="case-study-process-row case-study-process-row--featured">
+          <div class="case-study-process-num">01</div>
+          <div class="case-study-process-copy">
+            <div class="case-study-step-head">
+              <h4>Test before scaling.</h4>
+              <span class="case-study-feature-tag">Featured</span>
+            </div>
+            <p>
+              Instead of guessing which deal would sell, I ran several
+              food-and-drink bundles at different price points on Dianping. They
+              ranged from early-hour drink specials to group sets for three or
+              four people, plus seasonal offers for holidays. I shot the product
+              photos for each listing myself. Then I compared how each bundle
+              sold and put our budget and promotion behind the best performers.
+              More purchases brought more reviews, and that pushed us up
+              Dianping's local ranking.
+            </p>
+          </div>
+          <div class="case-study-shot-slot" data-lightbox-gallery="sua-a01">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/sua/sua-food-drink-composite.webp"
+                data-lightbox-caption="Food and drink at Su A Pub. Two original photographs presented together."
+                data-lightbox-alt="Two original photographs of snacks, drinks, and group dining at Su A Pub displayed side by side"
+                aria-label="Open food and drink collage image"
+              >
+                <div class="case-study-media case-study-media--process case-study-media--featured">
+                  <img
+                    src="img/work/sua/sua-food-drink-composite.webp"
+                    alt=""
+                    width="1400"
+                    height="700"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">
+                Food and drink at Su A Pub. Two original photographs presented
+                together.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="case-study-process-row case-study-process-row--featured">
+          <div class="case-study-process-num">02</div>
+          <div class="case-study-process-copy">
+            <div class="case-study-step-head">
+              <h4>Bring the campus to the pub.</h4>
+              <span class="case-study-feature-tag">Featured</span>
+            </div>
+            <p>
+              Students were our core customers, so we built the pub around them.
+              The walls carried plaques from every university in the college
+              town. We ran the place like friends, not just owners, and many
+              regulars knew us by name. We also offered free pool, arcade games,
+              and darts, while a vintage motorcycle display gave the space its
+              own character.
+            </p>
+            <p>
+              Events gave students a reason to come in together. On December 5,
+              2021, we hosted the Miguang Music Festival with the Rainbow Boom
+              student team and QQ Music. Seven student bands from four Nanjing
+              universities played, and I helped negotiate Budweiser's
+              sponsorship for the night. To spread the word, guests who shared
+              the event on WeChat Moments and collected eight likes got a free
+              wristband and glow stick. We also ran a comment giveaway for QQ
+              Music memberships and a whiskey prize draw on the night.
+            </p>
+          </div>
+          <div class="case-study-shot-slot" data-lightbox-gallery="sua-a02">
+            <figure class="case-study-figure">
+              <button
+                type="button"
+                class="case-lightbox-tile"
+                data-lightbox-src="img/work/sua/sua-pub-campus-interior.webp"
+                data-lightbox-caption="Su A Pub interior, Xianlin college town. Original photograph."
+                data-lightbox-alt="Students and guests inside Su A Pub, with warm overhead signs and campus-themed decor"
+                aria-label="Open Su A Pub interior image"
+              >
+                <div class="case-study-media case-study-media--process case-study-media--featured">
+                  <img
+                    src="img/work/sua/sua-pub-campus-interior.webp"
+                    alt=""
+                    width="1618"
+                    height="1018"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+              <figcaption class="case-study-shot-caption">
+                Su A Pub interior, Xianlin college town. Original photograph.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div
+          class="case-study-process-row case-study-process-row--community"
+        >
+          <div class="case-study-process-num">03</div>
+          <div class="case-study-process-copy">
+            <h4>Turn customers into a community.</h4>
+            <p>
+              A one-time visit doesn't keep a small pub running. I grew our
+              WeChat Official Account from zero to 4,000+ followers, with 700+
+              average reads per event post. I also built a 2,000+ member
+              community in WeChat groups. Every day, the groups ran a lucky red
+              envelope draw, and the winner got a free drink. Every night at
+              midnight, we served free congee or chicken soup. We wanted the pub
+              to feel like coming home.
+            </p>
+            <div
+              class="sua-community-kpis"
+              aria-label="Community Building metrics"
+            >
+              <div class="sua-kpi-eyebrow">Community Building</div>
+              <div class="sua-kpi">
+                <strong>4,000+</strong>
+                <span>WeChat Official Account followers</span>
+              </div>
+              <div class="sua-kpi">
+                <strong>2,000+</strong>
+                <span>WeChat community members</span>
+              </div>
+              <div class="sua-kpi">
+                <strong>700+</strong>
+                <span>Average reads per event post</span>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-process-media">
+            <div
+              class="sua-community-gallery"
+              data-lightbox-gallery="sua-a03"
+              aria-label="Real scenes from inside Su A Pub"
+            >
+              <div class="case-study-shot-slot">
+                <button
+                  type="button"
+                  class="case-lightbox-tile"
+                  data-lightbox-src="img/work/sua/sua-owner-in-pub.webp"
+                  data-lightbox-caption="Lynn at Su A Pub during college"
+                  data-lightbox-alt="Lynn at Su A Pub during college"
+                  aria-label="Open photo of Lynn at Su A Pub"
+                >
+                  <div class="case-study-media case-study-media--process-photo">
+                    <img
+                      src="img/work/sua/sua-owner-in-pub.webp"
+                      alt=""
+                      width="1600"
+                      height="899"
+                      loading="lazy"
+                    />
+                  </div>
+                </button>
+              </div>
+              <div class="case-study-shot-slot">
+                <button
+                  type="button"
+                  class="case-lightbox-tile"
+                  data-lightbox-src="img/work/sua/sua-patrons-seated.webp"
+                  data-lightbox-caption="Patrons seated at Su A Pub"
+                  data-lightbox-alt="Two patrons seated at Su A Pub"
+                  aria-label="Open photo of patrons at Su A Pub"
+                >
+                  <div class="case-study-media case-study-media--process-photo">
+                    <img
+                      src="img/work/sua/sua-patrons-seated.webp"
+                      alt=""
+                      width="1600"
+                      height="899"
+                      loading="lazy"
+                    />
+                  </div>
+                </button>
+              </div>
+            </div>
+            <p class="sua-community-caption case-study-shot-caption">
+              A few real moments from inside the pub. Original photographs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="results">
+        <h2 class="case-study-h2">Results</h2>
+        <h3 class="case-study-h3">
+          Small-Budget Tests. Repeat Visits. Real Results.
+        </h3>
+        <div class="sua-results">
+          <div class="sua-result">
+            <b>1,000+</b>
+            <span>Purchases from the best-performing bundles.</span>
+          </div>
+          <div class="sua-result">
+            <b>#2</b>
+            <span>Bar ranking in Xianlin college town on Dianping.</span>
+          </div>
+          <div class="sua-result">
+            <b>4,000+</b>
+            <span
+              >Followers on our WeChat Official Account, with 700+ average reads
+              per event post.</span
+            >
+          </div>
+          <div class="sua-result">
+            <b>2,000+</b>
+            <span>Members in our WeChat community.</span>
+          </div>
+          <div class="sua-result">
+            <b>7 bands</b>
+            <span
+              >A student music festival with seven bands from four universities,
+              sponsored by Budweiser.</span
+            >
+          </div>
+        </div>
+        <p class="sua-results-note">
+          Today, the pub still ranks #1 on Dianping's repeat-customer list for
+          its area.
+        </p>
+      </section>
+
+      <section class="case-study-section case-study-section--ending" id="takeaway">
+        <h2 class="case-study-h2">Takeaway</h2>
+        <h3 class="case-study-h3">Every dollar has to earn its place.</h3>
+        <p>
+          Running my own pub taught me the most basic rule of marketing: every
+          dollar has to earn its place. When the margin is yours, you stop
+          guessing and start testing. I still plan every budget that way.
+        </p>
+      </section>
+
+      <nav class="case-study-footer" aria-label="Case study navigation">
+        <a href="work.html">← Back to Work</a>
+        <a href="work-premortem.html">Next project: Premortem AI →</a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="js/main.js?v=20261211-0520" defer></script>
+  <script src="js/case-scrollspy.js?v=20261211-0520" defer></script>
+  <script src="js/case-lightbox.js?v=20261211-0520" defer></script>
+</body>
+</html>
