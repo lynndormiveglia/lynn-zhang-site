@@ -34,9 +34,10 @@ const CONFIG = {
   flatShading: true,
   roughness: 1,
   metalness: 0,
-  dirLight: 1.15,
-  ambient: 0.22,
-  exposure: 1.05,
+  dirLight: 1.45,
+  ambient: 0.38,
+  exposure: 1.2,
+  cameraPad: 1.06, // ortho height vs animated bbox — fill the canvas
 };
 
 const canvas = document.getElementById("hero-mascot-canvas");
@@ -56,12 +57,14 @@ async function boot() {
     antialias: true,
     alpha: true,
     powerPreference: "high-performance",
+    premultipliedAlpha: true,
+    preserveDrawingBuffer: true,
   });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = CONFIG.exposure;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
   scene.background = null;
@@ -69,13 +72,14 @@ async function boot() {
   const amb = new THREE.AmbientLight(0xfff2e8, CONFIG.ambient);
   const dir = new THREE.DirectionalLight(0xffe2c8, CONFIG.dirLight);
   dir.position.set(2.2, 4.0, 2.6);
-  scene.add(amb, dir);
+  const fill = new THREE.DirectionalLight(0xfff8f0, 0.35);
+  fill.position.set(-2.0, 2.5, 1.5);
+  scene.add(amb, dir, fill);
 
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -20, 40);
-  const elev = THREE.MathUtils.degToRad(CONFIG.cameraElevationDeg);
-  const dist = 3.1;
-  camera.position.set(0, Math.sin(elev) * dist + 0.9, Math.cos(elev) * dist);
-  camera.lookAt(0, 0.9, 0);
+  const _box = new THREE.Box3();
+  const _size = new THREE.Vector3();
+  const _center = new THREE.Vector3();
 
   let root = null;
   let mixer = null;
@@ -97,12 +101,35 @@ async function boot() {
     const w = Math.max(1, canvas.clientWidth);
     const h = Math.max(1, canvas.clientHeight);
     renderer.setSize(w, h, false);
-    const viewH = 1.72;
+    frameCameraToModel();
+  }
+
+  /** Keep the full animated figure filling the canvas (fixes empty headroom / tiny look). */
+  function frameCameraToModel() {
+    if (!root) return;
+    root.updateMatrixWorld(true);
+    _box.setFromObject(root);
+    if (_box.isEmpty()) return;
+    _box.getSize(_size);
+    _box.getCenter(_center);
+
+    const w = Math.max(1, canvas.clientWidth);
+    const h = Math.max(1, canvas.clientHeight);
     const aspect = w / h;
+    const viewH = Math.max(_size.y * CONFIG.cameraPad, 0.4);
     camera.left = (-viewH * aspect) / 2;
     camera.right = (viewH * aspect) / 2;
     camera.top = viewH / 2;
     camera.bottom = -viewH / 2;
+
+    const elev = THREE.MathUtils.degToRad(CONFIG.cameraElevationDeg);
+    const dist = Math.max(viewH * 2.2, 2.5);
+    camera.position.set(
+      _center.x,
+      _center.y + Math.sin(elev) * dist,
+      _center.z + Math.cos(elev) * dist
+    );
+    camera.lookAt(_center.x, _center.y, _center.z);
     camera.updateProjectionMatrix();
   }
 

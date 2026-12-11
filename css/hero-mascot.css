@@ -1,6 +1,6 @@
 /* Homepage-only Meshy mascot under the Amalfi signature (in-place, no CSS pace) */
 
-/* Let the taller walker hang past hero-media into the value band */
+/* Let the walker hang past hero-media into the value band */
 .hero {
   overflow: visible;
 }
@@ -14,14 +14,13 @@
   left: 33.333%;
   right: 0;
   /*
-    Signature center ≈ 60%. Clear Amalfi descenders, then sit a readable
-    figure under the name (taller than before; hangs into value band).
+    Signature center ≈ 60%. Clear Amalfi descenders, park a large readable
+    figure under the name (fills its canvas via JS bbox framing).
   */
-  top: calc(60% + (100vh / 7.5) * 1.05);
-  top: calc(60% + (100dvh / 7.5) * 1.05);
+  top: calc(60% + (100vh / 7.5) * 0.95);
+  top: calc(60% + (100dvh / 7.5) * 0.95);
   bottom: auto;
-  /* Desktop ~240–280px — clearly readable under the name */
-  height: clamp(12rem, 30vh, 17rem);
+  height: clamp(14rem, 34vh, 20rem);
   z-index: 7; /* above portrait (5) and signature (1 / phone 6) */
   box-sizing: border-box;
   padding: 0 clamp(0.75rem, 2vw, 1.75rem);
@@ -34,7 +33,7 @@
   /* Park under the signature; no horizontal screen travel */
   left: 42%;
   bottom: 0;
-  width: clamp(8rem, 16vw, 11rem);
+  width: clamp(9rem, 18vw, 13rem);
   height: 100%;
   transform: translateX(-50%);
   transform-origin: center bottom;
@@ -56,15 +55,15 @@
     right: 0;
     top: calc(81% + 0.72em);
     bottom: auto;
-    height: clamp(6.5rem, 28vw, 8.5rem);
-    z-index: 7; /* above phone signature (6) and portrait */
+    height: clamp(8.5rem, 36vw, 11rem);
+    z-index: 7;
     padding: 0 clamp(0.35rem, 2.5vw, 0.85rem);
     font-size: clamp(1.25rem, 6.4vw, 1.95rem);
   }
 
   .hero-mascot-walker {
     left: 50%;
-    width: clamp(4.5rem, 28vw, 6.25rem);
+    width: clamp(5.5rem, 32vw, 7.5rem);
     height: 100%;
   }
 }
