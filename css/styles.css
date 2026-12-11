@@ -1945,27 +1945,26 @@ a {
     bottom: -40%; /* was -25%; +15% of hero height down with desktop */
   }
 
-  /* Phone: signature to the right of portrait — full Amalfi name in viewport */
+  /* Phone: signature clear to the RIGHT of the portrait (not over her face) */
   .hero-signature {
-    left: 34%;
-    right: 0.5rem;
-    /* Portrait seat shifted +15% hero; keep signature aligned */
-    top: 92%;
+    /* Portrait right ≈ 49% of hero-media at 390px — start just past that */
+    left: 52%;
+    right: 0.4rem;
+    top: 88%;
     bottom: auto;
     height: auto;
     z-index: 6;
-    /* Origin left-center so scale keeps left edge stable beside portrait */
-    transform: translateY(-50%) scale(0.92);
+    transform: translateY(-50%) scale(0.9);
     transform-origin: left center;
     justify-content: flex-start;
     align-items: center;
     overflow: visible; /* keep Amalfi swashes + descenders */
-    padding: 0.7em 0.15rem 0.85em;
-    /* Shrink so “Lynn Zhang” + swashes fit beside portrait at ~390px */
-    font-size: clamp(0.95rem, 4.35vw, 1.2rem);
+    padding: 0.7em 0.1rem 0.85em;
+    /* Fit full “Lynn Zhang” in the remaining ~48% width */
+    font-size: clamp(0.88rem, 4.1vw, 1.12rem);
     line-height: 1.4;
     text-align: left;
-    max-width: calc(100% - 34% - 0.5rem);
+    max-width: calc(100% - 52% - 0.4rem);
     width: auto;
     box-sizing: border-box;
     white-space: nowrap;

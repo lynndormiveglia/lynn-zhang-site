@@ -52,9 +52,10 @@
 
 @media (max-width: 560px) {
   .hero-mascot-lane {
-    left: 38%;
+    /* Match phone signature seat — clear of portrait */
+    left: 52%;
     right: 0;
-    top: calc(96% + 0.72em);
+    top: calc(88% + 0.72em);
     bottom: auto;
     height: clamp(6.8rem, 28.8vw, 8.8rem);
     z-index: 7;
@@ -63,7 +64,7 @@
   }
 
   .hero-mascot-walker {
-    left: 50%;
+    left: 72%;
     width: clamp(4.4rem, 25.6vw, 6rem);
     height: 100%;
   }
