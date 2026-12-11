@@ -61,7 +61,8 @@ Recommended sizes assume 2× retina. Prefer JPG for photos, PNG for logos/UI scr
 | `approach-02-spark-spread-convert-grow.jpg` | Approach 02 |
 | `approach-03-diner-journey.jpg` | Approach 03 (pair) |
 | `approach-03-funnel-metrics.jpg` | Approach 03 (pair) |
-| `approach-04-mini-lynn-audit.png` | Approach 04 |
+| `approach-04-mini-lynn-audit.png` | Approach 04 source (kept) |
+| `approach-04-mini-lynn-audit-soft.png` | Approach 04 (page; soft `#f5f4f0` mat) |
 
 Shared lightbox + phone scroll-snap carousel. **Placeholders: 0**
 
