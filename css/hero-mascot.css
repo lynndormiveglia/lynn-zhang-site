@@ -20,8 +20,8 @@
   top: calc(60% + (100vh / 7.5) * 1.05);
   top: calc(60% + (100dvh / 7.5) * 1.05);
   bottom: auto;
-  /* ~168px typical desktop; clearly visible without covering letters */
-  height: clamp(9.5rem, 24vh, 12.5rem);
+  /* Desktop ~240–280px — clearly readable under the name */
+  height: clamp(12rem, 30vh, 17rem);
   z-index: 7; /* above portrait (5) and signature (1 / phone 6) */
   box-sizing: border-box;
   padding: 0 clamp(0.75rem, 2vw, 1.75rem);
@@ -34,7 +34,7 @@
   /* Park under the signature; no horizontal screen travel */
   left: 42%;
   bottom: 0;
-  width: clamp(6.5rem, 14vw, 9rem);
+  width: clamp(8rem, 16vw, 11rem);
   height: 100%;
   transform: translateX(-50%);
   transform-origin: center bottom;

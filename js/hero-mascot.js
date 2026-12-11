@@ -97,7 +97,7 @@ async function boot() {
     const w = Math.max(1, canvas.clientWidth);
     const h = Math.max(1, canvas.clientHeight);
     renderer.setSize(w, h, false);
-    const viewH = 1.95;
+    const viewH = 1.72;
     const aspect = w / h;
     camera.left = (-viewH * aspect) / 2;
     camera.right = (viewH * aspect) / 2;
