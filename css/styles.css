@@ -523,8 +523,45 @@ a {
   font-weight: 400; /* regular */
 }
 
+/* Art × Science: full copy on one line; slightly wider reveal + tighter tracking */
+.pillar-roll--art .pillar-roll-desc {
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  padding: 0.18em 0.55em 0.18em 0.42em;
+}
+
+.pillar-roll--art .pillar-roll-desc-line {
+  margin: 0;
+  max-width: none;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 0.275em;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+.pillar-roll--art .pillar-roll-desc-lead,
+.pillar-roll--art .pillar-roll-desc-body {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  max-width: none;
+  text-wrap: unset;
+}
+
+.pillar-roll--art .pillar-roll-desc-lead::after {
+  content: " ";
+  white-space: pre;
+}
+
 /* Desktop: hover or .is-open reveals description in place (fixed height) */
 @media (hover: hover) and (pointer: fine) {
+  .pillars {
+    overflow: visible; /* allow Art one-liner to widen past the title column */
+  }
+
   .pillar-roll:hover,
   .pillar-roll.is-open {
     background: var(--pillar-reveal);
@@ -538,6 +575,21 @@ a {
   .pillar-roll:hover .pillar-roll-desc,
   .pillar-roll.is-open .pillar-roll-desc {
     opacity: 1;
+  }
+
+  .pillar-roll--art:hover,
+  .pillar-roll--art.is-open {
+    overflow: visible;
+    z-index: 4;
+    /* Slightly wider than the Curiosity-sized column so the one-liner fits */
+    width: max(100%, min(51rem, calc(100vw - 22rem)));
+  }
+
+  .pillar-roll--art:hover .pillar-roll-panel,
+  .pillar-roll--art.is-open .pillar-roll-panel,
+  .pillar-roll--art:hover .pillar-roll-desc,
+  .pillar-roll--art.is-open .pillar-roll-desc {
+    width: 100%;
   }
 }
 
@@ -586,6 +638,20 @@ a {
   .pillar-roll.is-open .pillar-roll-desc-body {
     font-size: 0.42em;
     line-height: 1.35;
+  }
+
+  /* Phone: Art may wrap — one-line rule is desktop-only */
+  .pillar-roll--art.is-open .pillar-roll-desc-line {
+    white-space: normal;
+    font-size: 0.38em;
+    letter-spacing: -0.03em;
+  }
+
+  .pillar-roll--art.is-open .pillar-roll-desc-lead,
+  .pillar-roll--art.is-open .pillar-roll-desc-body {
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
   }
 }
 
