@@ -8,9 +8,9 @@
     content="Lynn Zhang's Su A Pub marketing and small-business entrepreneurship case study, Nanjing, 2021–2022."
   />
   <title>Su A Pub Case Study — Lynn Zhang</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261211-0525" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261211-0525" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261211-0525" />
+  <link rel="stylesheet" href="css/styles.css?v=20261211-0535" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261211-0535" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261211-0535" />
   <style>
     /* Su A only — shared case chrome stays in styles.css */
     .page-sua .sua-metrics {
@@ -67,7 +67,8 @@
 
     .page-sua .sua-result {
       display: grid;
-      grid-template-columns: 5.5rem minmax(0, 1fr);
+      /* Wide enough for nowrap “7 bands” metric label */
+      grid-template-columns: minmax(5.75rem, max-content) minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
       padding: 0.85rem 0 0.8rem;
@@ -81,6 +82,11 @@
       letter-spacing: -0.03em;
       line-height: 1.15;
       color: var(--maroon);
+    }
+
+    /* Keep “7 bands” on one line across desktop / laptop / phone */
+    .page-sua .sua-result b.sua-nowrap {
+      white-space: nowrap;
     }
 
     .page-sua .sua-result span {
@@ -165,6 +171,7 @@
       }
     }
 
+    /* Approach 03 photo pair — shared .case-study-shot-slot frames; 2-up on desktop + phone */
     .page-sua .sua-community-gallery {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -174,7 +181,7 @@
       min-width: 0;
     }
 
-    .page-sua .sua-community-gallery .case-study-shot-slot {
+    .page-sua .sua-community-gallery > .case-study-shot-slot {
       min-width: 0;
       width: 100%;
     }
@@ -182,40 +189,11 @@
     .page-sua .sua-community-gallery .case-lightbox-tile {
       display: block;
       width: 100%;
+      min-width: 0;
       padding: 0;
       border: 0;
       background: transparent;
       cursor: zoom-in;
-    }
-
-    .page-sua .case-study-shot-slot .case-study-media--process,
-    .page-sua .case-study-shot-slot .case-study-media--featured {
-      height: auto;
-      aspect-ratio: 16 / 10;
-    }
-
-    .page-sua .case-study-shot-slot .case-study-media--process img,
-    .page-sua .case-study-shot-slot .case-study-media--featured img {
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .page-sua .sua-community-gallery .case-study-media--process-photo {
-      aspect-ratio: 5 / 4;
-      height: auto;
-    }
-
-    .page-sua .sua-community-gallery .case-study-media--process-photo img {
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .page-sua .sua-community-caption {
-      margin: 0.45rem 0 0;
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      line-height: 1.4;
-      color: rgba(10, 10, 10, 0.55);
     }
 
     @media (min-width: 741px) {
@@ -410,13 +388,6 @@
         </div>
       </div>
 
-      <nav class="case-study-jump" aria-label="Case study sections">
-        <a href="#challenge">Challenge ↓</a>
-        <a href="#role">My role ↓</a>
-        <a href="#approach">Approach ↓</a>
-        <a href="#results">Results ↓</a>
-      </nav>
-
       <section class="case-study-section" id="challenge">
         <h2 class="case-study-h2">The challenge</h2>
         <h3 class="case-study-h3">A small pub in a crowded college town.</h3>
@@ -478,7 +449,7 @@
                 data-lightbox-alt="Two original photographs of snacks, drinks, and group dining at Su A Pub displayed side by side"
                 aria-label="Open food and drink collage image"
               >
-                <div class="case-study-media case-study-media--process case-study-media--featured">
+                <div class="case-study-media case-study-media--process">
                   <img
                     src="img/work/sua/sua-food-drink-composite.webp"
                     alt=""
@@ -532,7 +503,7 @@
                 data-lightbox-alt="Students and guests inside Su A Pub, with warm overhead signs and campus-themed decor"
                 aria-label="Open Su A Pub interior image"
               >
-                <div class="case-study-media case-study-media--process case-study-media--featured">
+                <div class="case-study-media case-study-media--process">
                   <img
                     src="img/work/sua/sua-pub-campus-interior.webp"
                     alt=""
@@ -598,7 +569,7 @@
                   data-lightbox-alt="Lynn at Su A Pub during college"
                   aria-label="Open photo of Lynn at Su A Pub"
                 >
-                  <div class="case-study-media case-study-media--process-photo">
+                  <div class="case-study-media case-study-media--process">
                     <img
                       src="img/work/sua/sua-owner-in-pub.webp"
                       alt=""
@@ -618,7 +589,7 @@
                   data-lightbox-alt="Two patrons seated at Su A Pub"
                   aria-label="Open photo of patrons at Su A Pub"
                 >
-                  <div class="case-study-media case-study-media--process-photo">
+                  <div class="case-study-media case-study-media--process">
                     <img
                       src="img/work/sua/sua-patrons-seated.webp"
                       alt=""
@@ -630,7 +601,7 @@
                 </button>
               </div>
             </div>
-            <p class="sua-community-caption case-study-shot-caption">
+            <p class="case-study-shot-caption">
               A few real moments from inside the pub. Original photographs.
             </p>
           </div>
@@ -663,7 +634,7 @@
             <span>Members in our WeChat community.</span>
           </div>
           <div class="sua-result">
-            <b>7 bands</b>
+            <b class="sua-nowrap">7&nbsp;bands</b>
             <span
               >A student music festival with seven bands from four universities,
               sponsored by Budweiser.</span
@@ -693,8 +664,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261211-0525" defer></script>
-  <script src="js/case-scrollspy.js?v=20261211-0525" defer></script>
-  <script src="js/case-lightbox.js?v=20261211-0525" defer></script>
+  <script src="js/main.js?v=20261211-0535" defer></script>
+  <script src="js/case-scrollspy.js?v=20261211-0535" defer></script>
+  <script src="js/case-lightbox.js?v=20261211-0535" defer></script>
 </body>
 </html>
