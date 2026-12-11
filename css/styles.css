@@ -1089,6 +1089,7 @@ a {
 .work-sm-title--stacked {
   white-space: normal;
   line-height: 1.05;
+  text-wrap: balance;
 }
 
 .work-sm-copyr {
@@ -1112,6 +1113,7 @@ a {
   color: var(--ink);
   text-align: right;
   white-space: normal; /* two even lines via <br> */
+  text-wrap: balance;
   overflow: visible;
 }
 
@@ -1217,6 +1219,7 @@ a {
   letter-spacing: -0.045em;
   line-height: 1.08;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .about-page-intro {
@@ -1228,6 +1231,7 @@ a {
   line-height: 1.52;
   letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
 .about-page-hero-image {
@@ -1260,6 +1264,7 @@ a {
   letter-spacing: -0.045em;
   line-height: 1.12;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .about-page-h2::before {
@@ -1317,6 +1322,7 @@ a {
   letter-spacing: -0.025em;
   line-height: 1.2;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .about-page-detail {
@@ -1335,6 +1341,7 @@ a {
   line-height: 1.52;
   letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
 .about-page-detail p:last-child,
@@ -1577,6 +1584,7 @@ a {
   line-height: 1.48;
   letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
 /* Inline hobby words — maroon underline hover/focus targets */
@@ -2743,6 +2751,7 @@ html:has(body.page-blog-post--dual) {
 
 .blog-article-col p {
   margin: 0 0 0.75em;
+  text-wrap: pretty;
 }
 
 .blog-article-col p:last-child {
@@ -2874,6 +2883,7 @@ html:has(body.page-blog-post--dual) {
   letter-spacing: -0.035em;
   line-height: 1.08;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .case-study-kicker {
@@ -2885,6 +2895,7 @@ html:has(body.page-blog-post--dual) {
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: var(--maroon);
+  text-wrap: balance;
 }
 
 .case-study-subtitle {
@@ -2895,6 +2906,7 @@ html:has(body.page-blog-post--dual) {
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: rgba(10, 10, 10, 0.58);
+  text-wrap: balance;
 }
 
 .case-study-media {
@@ -2966,6 +2978,7 @@ html:has(body.page-blog-post--dual) {
   line-height: 1.5;
   letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
 .case-study-facts {
@@ -3049,6 +3062,7 @@ html:has(body.page-blog-post--dual) {
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: #722b42;
+  text-wrap: balance;
 }
 
 .case-study-h2::before {
@@ -3068,6 +3082,7 @@ html:has(body.page-blog-post--dual) {
   letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .case-study-section > .case-study-h3 {
@@ -3082,6 +3097,7 @@ html:has(body.page-blog-post--dual) {
   font-weight: 500;
   font-size: clamp(0.9rem, 1.1vw, 1rem);
   line-height: 1.5;
+  text-wrap: pretty;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
@@ -3691,6 +3707,7 @@ html:has(body.page-blog-post--dual) {
   letter-spacing: -0.01em;
   color: rgba(10, 10, 10, 0.55);
   text-transform: none; /* short title-style labels in HTML, not CSS uppercase */
+  text-wrap: balance;
 }
 
 .case-study-how-note {
