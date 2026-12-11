@@ -3511,6 +3511,222 @@ html:has(body.page-blog-post--dual) {
   }
 }
 
+/* Phone: readable nav, signature beside the portrait, unclipped cards and posts.
+   Desktop rules above this block stay as they are. */
+@media (max-width: 560px) {
+  .hanging-nav {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.7rem;
+  }
+
+  .brand {
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .hanging-nav nav {
+    display: flex;
+    width: auto;
+    flex: 1 1 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.15rem;
+    padding: 0;
+  }
+
+  .hanging-nav nav a {
+    font-size: 0.72rem;
+    padding: 0.22em 0.28em;
+    margin: 0;
+  }
+
+  /* Signature sits in the space to the right of the portrait */
+  .hero-signature {
+    left: 52%;
+    right: 0.45rem;
+    top: 78%;
+    max-width: none;
+    width: auto;
+    font-size: clamp(1.28rem, 6.15vw, 1.7rem);
+    line-height: 1.05;
+    transform: translateY(-50%);
+    transform-origin: left center;
+    padding: 0.15em 0 0.2em 0.1em;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .work-featured-title,
+  .work-sm-title {
+    font-size: 1.4rem;
+    line-height: 1.05;
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .work-featured-row,
+  .work-sm-row {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+  }
+
+  .work-featured-caption,
+  .work-sm-caption {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    text-align: left;
+    white-space: normal;
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+
+  .work-metric-figure,
+  .work-metric--hero .work-metric-figure {
+    font-size: 1.85rem;
+  }
+
+  .work-metrics-row {
+    flex-wrap: wrap;
+    row-gap: 0.65rem;
+  }
+
+  html:has(body.page-blog-post),
+  html:has(body.page-blog-post--dual) {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .page-blog-post,
+  .page-blog-post--dual,
+  .page-blog-post .blog-article,
+  .page-blog-post--dual .blog-article,
+  .blog-article,
+  .blog-article-copy,
+  .blog-article-col,
+  .blog-article-grid,
+  .blog-article-grid--single-text,
+  .blog-article-grid--dual-text,
+  .page-blog-post--dual .blog-article-copy,
+  .page-blog-post--dual .blog-article-grid {
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .blog-article {
+    padding-top: 4.25rem;
+  }
+
+  .blog-article-grid,
+  .blog-article-grid--single-text,
+  .blog-article-grid--dual-text,
+  .blog-article-cols {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.85rem;
+  }
+
+  .blog-carousel,
+  .page-blog-post--dual .blog-carousel {
+    position: static;
+    top: auto;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .blog-article-copy {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .blog-article-title {
+    max-width: 100%;
+  }
+
+  .blog-article-head {
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+  }
+
+  .blog-article-cols .blog-article-col {
+    overflow: visible;
+  }
+
+  .case-study {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .case-study-section,
+  .about-page-section {
+    scroll-margin-top: 4.25rem;
+  }
+
+  .case-study-jump,
+  .case-study-jump--five {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .case-study-jump a,
+  .case-study-jump--five a {
+    font-size: 0.72rem;
+    line-height: 1.25;
+    padding: 0.4rem 0.3rem;
+    white-space: normal;
+  }
+
+  .case-study-steps {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .case-study-facts {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .about-page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .about-page-glance {
+    grid-template-columns: minmax(0, 6.4rem) minmax(0, 1fr);
+  }
+
+  .work-index {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .work-index-title-row {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+  }
+
+  .site-footer-link {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .site-footer-link-text {
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

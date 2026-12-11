@@ -131,7 +131,10 @@
       animateTo(next);
     };
 
+    const isPhone = () => window.matchMedia("(max-width: 560px)").matches;
+
     const onWheel = (e) => {
+      if (isPhone()) return;
       if (animating || locked) {
         e.preventDefault();
         return;
@@ -172,6 +175,7 @@
     };
 
     const onKey = (e) => {
+      if (isPhone()) return;
       if (animating || locked) {
         if (
           ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Spacebar"].includes(
@@ -204,6 +208,7 @@
     // Nav / in-page links → snap panels (hero / work / about)
     document.querySelectorAll('a[href^="#"]').forEach((a) => {
       a.addEventListener("click", (e) => {
+        if (isPhone()) return;
         const href = a.getAttribute("href");
         if (!href || href === "#") return;
 
