@@ -1,4 +1,4 @@
-# Project case-study images
+﻿# Project case-study images
 
 Each case study keeps its assets in `img/work/<slug>/`.
 Drop a file with the exact name below and it will show on the page (placeholders use `<img onerror="this.remove()">`).
@@ -69,7 +69,7 @@ Shared lightbox + phone scroll-snap carousel. **Placeholders: 0**
 ---
 
 ## `poppi/` — work-poppi.html
-**On disk:** `cover.png`, `thumb.png` (hero uses `cover.png`, uncropped),
+**On disk:** `$cover.png`, `thumb.png`, `poppi-hero.jpg` (case hero; cover/thumb cropped from hero),
 `approach-01-survey-methodology.jpg`,
 `approach-02-china-aesthetic-insights.jpg`,
 `approach-03-brand-voice-authenticity.jpg`,

@@ -3740,7 +3740,11 @@ html:has(body.page-blog-post--dual) {
   height: 100%;
   object-fit: contain;
   object-position: center;
-  background: #f4eeec;
+  background: #f5f4f0;
+}
+
+.doordash-shot-slot .case-study-media--process {
+  background: #f5f4f0;
 }
 
 @media (max-width: 740px) {

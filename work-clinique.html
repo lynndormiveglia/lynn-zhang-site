@@ -8,9 +8,9 @@
     name="description"
     content="Lynn Zhang's e-commerce marketing and marketplace intelligence experience at Clinique China, June to August 2022."
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2423" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2423" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2423" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2424" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2424" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2424" />
   <style>
     .page-clinique .case-study-media--clinique-hero {
       aspect-ratio: auto;
@@ -83,8 +83,21 @@
       min-width: 0;
       width: 100%;
     }
-    /* Gallery posters stay portrait; step photos use shared .case-study-shot-slot */
+    /* Gallery posters: block tiles so aspect-ratio doesn't collapse (span was inline) */
+    .page-clinique .clinique-campaign-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      width: 100%;
+    }
+    .page-clinique .clinique-campaign-gallery > .case-lightbox-tile {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
     .page-clinique .clinique-campaign-gallery .case-study-media--process-photo {
+      display: block;
+      width: 100%;
       height: auto;
       aspect-ratio: 3 / 4;
       background: #eee;
@@ -99,11 +112,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-    .page-clinique .clinique-campaign-gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.55rem;
     }
     .page-clinique .clinique-concept {
       display: flex;
@@ -392,14 +400,14 @@
           <div class="case-study-process-media">
             <div class="clinique-campaign-gallery" data-lightbox-gallery="clinique-campaign" aria-label="Clinique 2022 ambassador campaign posters">
               <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" data-lightbox-caption="302 ambassador poster" data-lightbox-alt="Clinique China 2022 poster with Wang Yuan holding the 302 Laser Bottle" aria-label="Enlarge Clinique 302 Laser Bottle ambassador poster">
-                <span class="case-study-media case-study-media--process-photo">
+                <div class="case-study-media case-study-media--process-photo">
                   <img src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" alt="" width="690" height="924" loading="lazy" />
-                </span>
+                </div>
               </button>
               <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" data-lightbox-caption="Gift box poster" data-lightbox-alt="Clinique China 2022 poster of Wang Yuan holding mint-green Clinique gift boxes" aria-label="Enlarge Clinique gift box ambassador poster">
-                <span class="case-study-media case-study-media--process-photo">
+                <div class="case-study-media case-study-media--process-photo">
                   <img src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" alt="" width="690" height="923" loading="lazy" />
-                </span>
+                </div>
               </button>
             </div>
             <p class="case-study-shot-caption">Campaign posters · Clinique China × Wang Yuan, 2022</p>
@@ -491,8 +499,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2423" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2423" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2423" defer></script>
+  <script src="js/main.js?v=20261210-2424" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2424" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2424" defer></script>
 </body>
 </html>
