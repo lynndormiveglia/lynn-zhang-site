@@ -110,9 +110,17 @@ function initAboutHobbies() {
       if (!id) return;
       word.addEventListener("click", (e) => {
         e.preventDefault();
+        e.stopPropagation();
         if (active === id) hide();
         else show(id);
       });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!active) return;
+      if (e.target.closest(".about-hobby")) return;
+      if (e.target.closest(".about-hobby-stage")) return;
+      hide();
     });
   }
 }

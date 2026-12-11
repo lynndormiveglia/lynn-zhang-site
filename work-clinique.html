@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,9 +8,9 @@
     name="description"
     content="Lynn Zhang's e-commerce marketing and marketplace intelligence experience at Clinique China, June to August 2022."
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2424" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2424" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2424" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2425" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2425" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2425" />
   <style>
     .page-clinique .case-study-media--clinique-hero {
       aspect-ratio: auto;
@@ -83,35 +83,25 @@
       min-width: 0;
       width: 100%;
     }
-    /* Gallery posters: block tiles so aspect-ratio doesn't collapse (span was inline) */
+    /* Gallery posters: shared product-shot frames (16/9 contain via .case-study-shot-slot) */
     .page-clinique .clinique-campaign-gallery {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.55rem;
       width: 100%;
     }
-    .page-clinique .clinique-campaign-gallery > .case-lightbox-tile {
+    .page-clinique .clinique-campaign-gallery > .case-study-shot-slot {
+      min-width: 0;
+      width: 100%;
+    }
+    .page-clinique .clinique-campaign-gallery .case-lightbox-tile {
       display: block;
       width: 100%;
       min-width: 0;
-    }
-    .page-clinique .clinique-campaign-gallery .case-study-media--process-photo {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 4;
-      background: #eee;
-      border: 1px solid rgba(114, 43, 66, 0.08);
-      overflow: hidden;
-      position: relative;
-    }
-    .page-clinique .clinique-campaign-gallery .case-study-media--process-photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
     }
     .page-clinique .clinique-concept {
       display: flex;
@@ -223,8 +213,8 @@
         -webkit-overflow-scrolling: touch;
         padding-bottom: 0.35rem;
       }
-      .page-clinique .clinique-campaign-gallery > .case-lightbox-tile {
-        flex: 0 0 min(72vw, 14rem);
+      .page-clinique .clinique-campaign-gallery > .case-study-shot-slot {
+        flex: 0 0 min(78vw, 16rem);
         scroll-snap-align: start;
         min-width: 0;
       }
@@ -399,16 +389,20 @@
           </div>
           <div class="case-study-process-media">
             <div class="clinique-campaign-gallery" data-lightbox-gallery="clinique-campaign" aria-label="Clinique 2022 ambassador campaign posters">
-              <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" data-lightbox-caption="302 ambassador poster" data-lightbox-alt="Clinique China 2022 poster with Wang Yuan holding the 302 Laser Bottle" aria-label="Enlarge Clinique 302 Laser Bottle ambassador poster">
-                <div class="case-study-media case-study-media--process-photo">
-                  <img src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" alt="" width="690" height="924" loading="lazy" />
-                </div>
-              </button>
-              <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" data-lightbox-caption="Gift box poster" data-lightbox-alt="Clinique China 2022 poster of Wang Yuan holding mint-green Clinique gift boxes" aria-label="Enlarge Clinique gift box ambassador poster">
-                <div class="case-study-media case-study-media--process-photo">
-                  <img src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" alt="" width="690" height="923" loading="lazy" />
-                </div>
-              </button>
+              <div class="case-study-shot-slot">
+                <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" data-lightbox-caption="302 ambassador poster" data-lightbox-alt="Clinique China 2022 poster with Wang Yuan holding the 302 Laser Bottle" aria-label="Enlarge Clinique 302 Laser Bottle ambassador poster">
+                  <div class="case-study-media case-study-media--process-photo">
+                    <img src="img/work/clinique/clinique-wang-yuan-302-portrait.webp" alt="" width="690" height="924" loading="lazy" />
+                  </div>
+                </button>
+              </div>
+              <div class="case-study-shot-slot">
+                <button type="button" class="case-lightbox-tile" data-lightbox-src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" data-lightbox-caption="Gift box poster" data-lightbox-alt="Clinique China 2022 poster of Wang Yuan holding mint-green Clinique gift boxes" aria-label="Enlarge Clinique gift box ambassador poster">
+                  <div class="case-study-media case-study-media--process-photo">
+                    <img src="img/work/clinique/clinique-wang-yuan-gift-boxes.webp" alt="" width="690" height="923" loading="lazy" />
+                  </div>
+                </button>
+              </div>
             </div>
             <p class="case-study-shot-caption">Campaign posters · Clinique China × Wang Yuan, 2022</p>
             <div class="case-study-shot-slot" data-lightbox-gallery="clinique-weibo" style="margin-top: 0.75rem">
@@ -434,9 +428,6 @@
                 <figcaption class="case-study-shot-caption">July 2022 Weibo post</figcaption>
               </figure>
             </div>
-            <p class="case-study-source">
-              <a href="img/work/clinique/clinique-weibo-post-2022.webp" target="_blank" rel="noopener noreferrer">Open full Weibo screenshot ↗</a>
-            </p>
           </div>
         </div>
 
@@ -499,8 +490,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2424" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2424" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2424" defer></script>
+  <script src="js/main.js?v=20261210-2425" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2425" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2425" defer></script>
 </body>
 </html>

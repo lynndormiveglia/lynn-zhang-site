@@ -347,11 +347,98 @@
     else mq.addListener(onBreak);
   };
 
+  /** Touch / coarse: tap toggles pillar facet; outside tap closes. Desktop keeps CSS hover. */
+  const initPillarRollTap = () => {
+    const rolls = Array.from(document.querySelectorAll(".pillar-roll"));
+    if (!rolls.length) return;
+
+    const canHoverMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const setExpanded = (roll, open) => {
+      roll.classList.toggle("is-open", open);
+      roll.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    const closeAll = () => rolls.forEach((roll) => setExpanded(roll, false));
+
+    rolls.forEach((roll) => {
+      if (!roll.hasAttribute("role")) roll.setAttribute("role", "button");
+      roll.setAttribute("aria-expanded", "false");
+      roll.addEventListener("click", (e) => {
+        if (canHoverMq.matches) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const wasOpen = roll.classList.contains("is-open");
+        closeAll();
+        if (!wasOpen) setExpanded(roll, true);
+      });
+      roll.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (canHoverMq.matches) return;
+        e.preventDefault();
+        const wasOpen = roll.classList.contains("is-open");
+        closeAll();
+        if (!wasOpen) setExpanded(roll, true);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (canHoverMq.matches) return;
+      if (e.target.closest(".pillar-roll")) return;
+      closeAll();
+    });
+
+    const onHoverCapability = () => {
+      if (canHoverMq.matches) closeAll();
+    };
+    if (canHoverMq.addEventListener) {
+      canHoverMq.addEventListener("change", onHoverCapability);
+    } else if (canHoverMq.addListener) {
+      canHoverMq.addListener(onHoverCapability);
+    }
+  };
+
+  /** Homepage only: dismissible “Best viewed on desktop” for touch / narrow. */
+  const initDesktopViewNote = () => {
+    const note = document.getElementById("desktop-view-note");
+    if (!note) return;
+
+    const KEY = "lynn-desktop-view-note-dismissed";
+    const touchOrNarrow = () =>
+      window.matchMedia("(hover: none), (pointer: coarse), (max-width: 820px)")
+        .matches;
+
+    const sync = () => {
+      let dismissed = false;
+      try {
+        dismissed = localStorage.getItem(KEY) === "1";
+      } catch (_) {
+        /* private mode */
+      }
+      note.classList.toggle("is-visible", touchOrNarrow() && !dismissed);
+      note.hidden = !note.classList.contains("is-visible");
+    };
+
+    const dismissBtn = note.querySelector(".desktop-view-note-dismiss");
+    dismissBtn?.addEventListener("click", () => {
+      try {
+        localStorage.setItem(KEY, "1");
+      } catch (_) {
+        /* ignore */
+      }
+      note.classList.remove("is-visible");
+      note.hidden = true;
+    });
+
+    sync();
+    window.addEventListener("resize", sync, { passive: true });
+  };
+
   const boot = () => {
     reveal();
     initSnap();
     initBlogCarousel();
     initMobileNav();
+    initPillarRollTap();
+    initDesktopViewNote();
     // Hobby hover photos live in js/about-hobbies.js (shared hover-revert)
 
     const runAlign = () => alignFocusLinesToWork();
