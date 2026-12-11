@@ -8,9 +8,63 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261203-1246" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203-1247" />
+  <style>
+    /* Premortem-only layout rules — do not affect other pages */
+    .page-premortem .premortem-role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem 2.1rem;
+      margin: 1.25rem 0 0;
+    }
+
+    .page-premortem .premortem-role-grid article {
+      min-width: 0;
+      margin: 0;
+      border-top: 2px solid var(--maroon);
+      padding-top: 0.75rem;
+    }
+
+    .page-premortem .premortem-role-grid .case-study-h3 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+    }
+
+    .page-premortem .premortem-role-grid p {
+      margin: 0;
+      font-size: clamp(0.82rem, 1vw, 0.92rem);
+      line-height: 1.5;
+      color: rgba(10, 10, 10, 0.72);
+    }
+
+    .page-premortem .premortem-role-collab {
+      margin: 1.35rem 0 0;
+      padding: 1rem 0 0;
+      border-top: 1px solid rgba(10, 10, 10, 0.12);
+    }
+
+    .page-premortem .premortem-role-collab .case-study-h3 {
+      margin: 0 0 0.4rem;
+    }
+
+    .page-premortem .premortem-role-collab p {
+      margin: 0;
+      max-width: 46rem;
+    }
+
+    .page-premortem .premortem-challenge-copy {
+      max-width: 46rem;
+    }
+
+    @media (max-width: 600px) {
+      .page-premortem .premortem-role-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+  </style>
 </head>
-<body class="page-work page-case-study">
+<body class="page-work page-case-study page-premortem">
   <header class="hanging-nav" data-reveal="nav">
     <a class="brand" href="index.html">LYNN ZHANG</a>
     <button
@@ -66,6 +120,7 @@
               href="https://premortem-campaign-simulator.lovable.app/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Try the live Premortem campaign simulator demo (opens in new tab)"
             >
               Try the live demo <span aria-hidden="true">→</span>
             </a>
@@ -108,64 +163,66 @@
       </nav>
 
       <section class="case-study-section" id="challenge">
-        <div class="case-study-split case-study-split--challenge-role">
-          <div>
-            <h2 class="case-study-h2">The challenge</h2>
-            <h3 class="case-study-h3">
-              Most campaigns find their problems after launch.
-            </h3>
+        <h2 class="case-study-h2">The challenge</h2>
+        <h3 class="case-study-h3">
+          Most campaigns find their problems after launch.
+        </h3>
+        <div class="premortem-challenge-copy">
+          <p>
+            A brand spends months on a campaign. The message is polished,
+            internal reviews are positive, and leadership signs off. Then it goes
+            live. Within hours, some audiences love it, others misread it, and a
+            third group finds it offensive. Screenshots spread, and the brand
+            moves into damage control.
+          </p>
+          <p>
+            Focus groups and surveys help, but they're slow, local, and static.
+            Online reactions are global, emotional, and immediate. By the time a
+            team sees the problem, the message is already public.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-study-section" id="role">
+        <h2 class="case-study-h2">My role</h2>
+        <h3 class="case-study-h3">Concept, AI Logic, and Iteration</h3>
+        <p>
+          I originated the concept, wrote the pitch, and guided the product
+          direction through five iterations.
+        </p>
+        <div class="premortem-role-grid">
+          <article>
+            <h3 class="case-study-h3">Product concept</h3>
+            <p>Defined the problem, target users, and core experience.</p>
+          </article>
+          <article>
+            <h3 class="case-study-h3">Product direction</h3>
             <p>
-              A brand spends months on a campaign. The message is polished,
-              internal reviews are positive, and leadership signs off. Then it
-              goes live. Within hours, some audiences love it, others misread it,
-              and a third group finds it offensive. Screenshots spread, and the
-              brand moves into damage control.
+              Shifted the prototype from copy optimization to multi-audience
+              simulation.
             </p>
+          </article>
+          <article>
+            <h3 class="case-study-h3">AI logic &amp; analysis</h3>
             <p>
-              Focus groups and surveys help, but they're slow, local, and static.
-              Online reactions are global, emotional, and immediate. By the time a
-              team sees the problem, the message is already public.
+              Designed the multi-step simulation and refined personas and
+              evaluation criteria.
             </p>
-          </div>
-          <div id="role">
-            <h2 class="case-study-h2">My role</h2>
-            <h3 class="case-study-h3">Concept, AI Logic, and Iteration</h3>
-            <p>
-              I came up with the idea, wrote the full pitch, and set the product
-              direction through five versions.
-            </p>
-            <div class="case-study-role-list">
-              <p>
-                <strong>Product concept</strong>
-                I defined the problem, target user, and core experience,
-                reframing the goal from reacting to backlash to preventing it.
-              </p>
-              <p>
-                <strong>Product direction</strong>
-                I pushed our first demo beyond a copywriting tool, proposing
-                structured campaign inputs, audience reaction tabs, and
-                explainable risk breakdowns.
-              </p>
-              <p>
-                <strong>AI logic and analysis design</strong>
-                I designed the multi-step simulation logic and refined personas
-                and evaluation criteria through the iterations.
-              </p>
-              <p>
-                <strong>Technical and risk communication</strong>
-                I presented how the AI works and where it breaks in our midterm
-                demo.
-              </p>
-              <p class="case-study-role-list-full">
-                <strong>Team collaboration</strong>
-                Amy (Fangxin) Yu built the first prototype from my concept and
-                prompts. We refined the product together, while Maria Jose Mellado
-                contributed suggestions and background research. All three
-                presented the final demo. I used Cursor and Lovable in later
-                builds, with a design.md file for consistency.
-              </p>
-            </div>
-          </div>
+          </article>
+          <article>
+            <h3 class="case-study-h3">Technical communication</h3>
+            <p>Presented how the AI works and where it can fail.</p>
+          </article>
+        </div>
+        <div class="premortem-role-collab">
+          <h3 class="case-study-h3">Team collaboration</h3>
+          <p>
+            Amy (Fangxin) Yu built the first prototype from my concept and
+            prompts. We refined the product together, while Maria Jose Mellado
+            contributed research and suggestions. All three of us presented the
+            final demo. I used Cursor and Lovable in later iterations, with a
+            design.md file to keep the interface consistent.
+          </p>
         </div>
       </section>
 
@@ -252,7 +309,7 @@
         <div class="case-study-media case-study-media--focus-group">
           <img
             src="img/premortem-focus-group.jpg"
-            alt="Premortem focus group configuration interface"
+            alt="Actual light-themed Premortem focus group configuration interface"
             width="1020"
             height="680"
           />
@@ -280,10 +337,7 @@
         </div>
 
         <div class="case-study-process-row case-study-process-row--featured">
-          <div class="case-study-process-num">
-            <span class="case-study-featured-label">Featured</span>
-            02
-          </div>
+          <div class="case-study-process-num">02</div>
           <div class="case-study-process-copy">
             <div class="case-study-step-head">
               <h4>Turn a copy optimizer into an audience simulator.</h4>
@@ -303,10 +357,7 @@
         </div>
 
         <div class="case-study-process-row case-study-process-row--featured">
-          <div class="case-study-process-num">
-            <span class="case-study-featured-label">Featured</span>
-            03
-          </div>
+          <div class="case-study-process-num">03</div>
           <div class="case-study-process-copy">
             <div class="case-study-step-head">
               <h4>Make every risk explainable.</h4>
@@ -447,6 +498,7 @@
             href="https://premortem-campaign-simulator.lovable.app/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Try the live Premortem campaign simulator demo (opens in new tab)"
           >
             Try the live demo <span aria-hidden="true">→</span>
           </a>
@@ -461,6 +513,6 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261203-1246" defer></script>
+  <script src="js/main.js?v=20261203-1247" defer></script>
 </body>
 </html>
