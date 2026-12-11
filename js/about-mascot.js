@@ -14,6 +14,13 @@ import {
   createHoverController,
   bindHoverAction,
 } from "./hover-revert.js";
+import {
+  bindWebGLLifecycle,
+  safeResize,
+  scheduleResize,
+  setMascotReady,
+  setMascotOnPanel,
+} from "./mascot-gl.js";
 
 const isAboutPage = document.body.classList.contains("page-about");
 
@@ -65,6 +72,11 @@ async function boot() {
   const lookHover = createHoverController();
   const bowHover = createHoverController();
 
+  // Never use display:none — it zeros the canvas and leaves a 1×1 “colored box”
+  host.removeAttribute("hidden");
+  setMascotReady(host, false);
+  setMascotOnPanel(host, false);
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -74,10 +86,12 @@ async function boot() {
     preserveDrawingBuffer: true,
   });
   renderer.setClearColor(0x000000, 0);
+  renderer.setClearAlpha(0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = CONFIG.exposure;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setScissorTest(false);
 
   const scene = new THREE.Scene();
   scene.background = null;
@@ -104,17 +118,29 @@ async function boot() {
   // Homepage stays on Idle_3; about.html click toggles 0 ↔ 1
   let idleIndex = 0;
   let returnTimer = 0;
-  let visible = true;
+  // Match off-panel start — avoids resize-while-hidden → 1×1 buffer
+  let visible = false;
+  let modelReady = false;
+  let contextLost = false;
 
   function idleName() {
     return idleIndex === 0 ? CONFIG.clips.idleA : CONFIG.clips.idleB;
   }
 
   function resize() {
-    const w = Math.max(1, canvas.clientWidth);
-    const h = Math.max(1, canvas.clientHeight);
-    renderer.setSize(w, h, false);
-    frameCameraToModel();
+    if (contextLost) return false;
+    const ok = safeResize(renderer, canvas, () => frameCameraToModel());
+    if (ok && modelReady) {
+      renderer.render(scene, camera);
+      setMascotReady(host, true);
+    }
+    return ok;
+  }
+
+  function revealWhenSized() {
+    scheduleResize(() => {
+      if (resize() && modelReady && visible) setMascotReady(host, true);
+    }, 6);
   }
 
   function frameCameraToModel() {
@@ -310,18 +336,18 @@ async function boot() {
     const wasVisible = visible;
     if (!aboutPanel) {
       visible = true;
-      host.hidden = false;
-      host.setAttribute("aria-hidden", "false");
-      if (!wasVisible) requestAnimationFrame(resize);
+      setMascotOnPanel(host, true);
+      if (!wasVisible) revealWhenSized();
       return;
     }
     const rect = aboutPanel.getBoundingClientRect();
     const onscreen =
       rect.bottom > 80 && rect.top < window.innerHeight - 40;
     visible = onscreen;
-    host.hidden = !onscreen;
-    host.setAttribute("aria-hidden", onscreen ? "false" : "true");
-    if (onscreen && !wasVisible) requestAnimationFrame(resize);
+    setMascotOnPanel(host, onscreen);
+    if (onscreen && (!wasVisible || canvas.width < 2 || canvas.height < 2)) {
+      revealWhenSized();
+    }
   }
 
   try {
@@ -364,13 +390,29 @@ async function boot() {
       startIdle(0);
     }
 
-    resize();
+    modelReady = true;
     updateVisibility();
+    revealWhenSized();
   } catch (err) {
     console.error("[about-mascot]", err);
-    host.hidden = true;
+    setMascotReady(host, false);
+    setMascotOnPanel(host, false);
     return;
   }
+
+  bindWebGLLifecycle(canvas, {
+    onLost: () => {
+      contextLost = true;
+      setMascotReady(host, false);
+    },
+    onRestored: () => {
+      contextLost = false;
+      renderer.setClearColor(0x000000, 0);
+      renderer.setClearAlpha(0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      revealWhenSized();
+    },
+  });
 
   hit.addEventListener("click", (e) => {
     e.preventDefault();
@@ -455,14 +497,20 @@ async function boot() {
 
   const clock = new THREE.Clock();
   function frame() {
+    requestAnimationFrame(frame);
+    if (contextLost) return;
     const dt = Math.min(0.05, clock.getDelta());
     if (mixer && visible && !reduceMotion) {
       mixer.update(dt);
     } else if (mixer && visible && reduceMotion) {
       mixer.update(0);
     }
-    if (visible) renderer.render(scene, camera);
-    requestAnimationFrame(frame);
+    // Keep clearing transparent even off-panel so no stale opaque buffer shows
+    if (visible && modelReady) renderer.render(scene, camera);
+    else {
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear();
+    }
   }
   requestAnimationFrame(frame);
 

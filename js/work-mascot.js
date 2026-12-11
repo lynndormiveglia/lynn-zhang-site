@@ -1,7 +1,8 @@
 /**
  * Work Mini Lynn — fixed bottom-right, seated chin-rest loop.
  * Hover: Curious_Look_Around; leave restores chin-rest immediately (hover-revert).
- * Never left standing. Does not change the homepage hero walk.
+ * Click/tap: Hop_with_Arms_Raised once, then back to sit (plays through leave).
+ * Yaw -45. Does not change the homepage hero walk.
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -10,35 +11,41 @@ import {
   createHoverController,
   bindHoverAction,
 } from "./hover-revert.js";
+import {
+  bindWebGLLifecycle,
+  safeResize,
+  scheduleResize,
+  setMascotReady,
+} from "./mascot-gl.js";
 
 const CONFIG = {
   modelUrl: "models/lynn-mascot-walk.glb",
   clips: {
     sit: "Sitting_with_Chin_Resting_on_Hand",
     look: "Curious_Look_Around",
-    allowed: ["Sitting_with_Chin_Resting_on_Hand", "Curious_Look_Around"],
+    hop: "Hop_with_Arms_Raised",
+    allowed: [
+      "Sitting_with_Chin_Resting_on_Hand",
+      "Curious_Look_Around",
+      "Hop_with_Arms_Raised",
+    ],
   },
-  /**
-   * Yaw around +Y. Positive = counterclockwise when viewed from above
-   * (same sense as the earlier hero facing tweak). 45° faces her more toward
-   * the viewer from the seated bind.
-   */
   faceViewerYawDeg: -45,
   sitPlayback: 1,
   lookPlayback: 1,
+  hopPlayback: 1,
   sitCrossfade: HOVER_CROSSFADE_SEC,
   lookCrossfade: 0.22,
+  hopCrossfade: 0.2,
   flatShading: true,
   roughness: 1,
   metalness: 0,
   dirLight: 1.45,
   ambient: 0.38,
   exposure: 1.2,
-  /**
-   * Match about.html standing character height in the shared 152×192 canvas.
-   * Slightly tighter than the old 1.38 pad so scale matches; near/far still wide.
-   */
+  /** Shared 152×192 canvas with about.html; hop uses extra pad inside it */
   cameraPad: 1.12,
+  hopCameraPad: 1.28,
   cameraElevationDeg: 8,
   seatBiasY: 0.02,
 };
@@ -58,6 +65,11 @@ async function boot() {
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)")
     .matches;
 
+  host.removeAttribute("hidden");
+  setMascotReady(host, false);
+
+  const lookHover = createHoverController({ crossfade: CONFIG.sitCrossfade });
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -67,11 +79,11 @@ async function boot() {
     preserveDrawingBuffer: true,
   });
   renderer.setClearColor(0x000000, 0);
+  renderer.setClearAlpha(0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = CONFIG.exposure;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  // Avoid accidental scissor/crop from CSS size mismatches
   renderer.setScissorTest(false);
 
   const scene = new THREE.Scene();
@@ -84,7 +96,6 @@ async function boot() {
   fill.position.set(-2.0, 2.5, 1.5);
   scene.add(amb, dir, fill);
 
-  // Wide near/far so standing look-around never clips in depth
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -40, 80);
   const _box = new THREE.Box3();
   const _size = new THREE.Vector3();
@@ -96,30 +107,40 @@ async function boot() {
   const actions = new Map();
   let currentName = "";
   let currentAction = null;
-  let phase = "sit"; // sit | look
+  let phase = "sit"; // sit | look | hop
   let returnTimer = 0;
-  const lookHover = createHoverController({ crossfade: CONFIG.sitCrossfade });
+  let modelReady = false;
+  let contextLost = false;
+  let activePad = CONFIG.cameraPad;
 
   function resize() {
-    const w = Math.max(1, canvas.clientWidth);
-    const h = Math.max(1, canvas.clientHeight);
-    renderer.setSize(w, h, false);
-    frameCameraToModel();
+    if (contextLost) return false;
+    const ok = safeResize(renderer, canvas, () => frameCameraToModel());
+    if (ok && modelReady) {
+      renderer.render(scene, camera);
+      setMascotReady(host, true);
+    }
+    return ok;
+  }
+
+  function revealWhenSized() {
+    scheduleResize(() => {
+      if (resize() && modelReady) setMascotReady(host, true);
+    }, 6);
   }
 
   function frameCameraToModel() {
     if (!root) return;
     _box.setFromObject(root);
-    if (_box.isEmpty()) return;
     _box.getSize(_size);
     _box.getCenter(_center);
-    const pad = CONFIG.cameraPad;
-    const viewH = Math.max(Math.max(_size.y, _size.x * 0.85) * pad, 0.5);
+    const pad = activePad;
+    const viewH = Math.max(_size.y * pad, 0.4);
     const aspect = Math.max(
       0.01,
       canvas.clientWidth / Math.max(1, canvas.clientHeight)
     );
-    const viewW = Math.max(viewH * aspect, _size.x * pad);
+    const viewW = viewH * aspect;
     camera.left = -viewW / 2;
     camera.right = viewW / 2;
     camera.top = viewH / 2;
@@ -128,14 +149,14 @@ async function boot() {
     camera.far = 80;
     camera.updateProjectionMatrix();
     const elev = THREE.MathUtils.degToRad(CONFIG.cameraElevationDeg);
-    const dist = viewH * 1.45;
-    const lookY = _center.y + _size.y * CONFIG.seatBiasY;
+    const dist = viewH * 1.35;
+    const biasY = phase === "sit" ? CONFIG.seatBiasY : 0;
     camera.position.set(
       _center.x,
-      lookY + Math.sin(elev) * dist * 0.28,
+      _center.y + Math.sin(elev) * dist * 0.35 + biasY,
       _center.z + Math.cos(elev) * dist
     );
-    camera.lookAt(_center.x, lookY, _center.z);
+    camera.lookAt(_center.x, _center.y + _size.y * 0.05 + biasY, _center.z);
   }
 
   function applyMaterials(obj) {
@@ -152,7 +173,6 @@ async function boot() {
         }
         if ("roughness" in m) m.roughness = CONFIG.roughness;
         if ("metalness" in m) m.metalness = CONFIG.metalness;
-        // Ensure skinned meshes aren't frustum-culled mid-dance/look
         child.frustumCulled = false;
       }
     });
@@ -163,12 +183,18 @@ async function boot() {
     _box.getSize(_size);
     _box.getCenter(_center);
     obj.position.sub(_center);
-    // Seat near the lower third — leave headroom for standing look-around
-    obj.position.y += _size.y * 0.12;
+    obj.position.y += _size.y / 2;
   }
 
   function getAction(name) {
     return actions.get(name) || null;
+  }
+
+  function clearReturnTimer() {
+    if (returnTimer) {
+      window.clearTimeout(returnTimer);
+      returnTimer = 0;
+    }
   }
 
   function playClip(name, fade, speed, loopOnce) {
@@ -213,19 +239,12 @@ async function boot() {
     return next;
   }
 
-  function clearReturnTimer() {
-    if (returnTimer) {
-      window.clearTimeout(returnTimer);
-      returnTimer = 0;
-    }
-  }
-
   function startSit(fade) {
     phase = "sit";
+    activePad = CONFIG.cameraPad;
     clearReturnTimer();
     const sit = getAction(CONFIG.clips.sit);
     if (sit) {
-      // Force a clean seated restart so she never freezes mid-stand
       sit.reset();
       sit.setEffectiveWeight(1);
       sit.enabled = true;
@@ -240,8 +259,8 @@ async function boot() {
   }
 
   function returnToSit(fade) {
+    if (phase === "hop") return; // hop owns the stage until it finishes
     if (phase === "sit" && currentName === CONFIG.clips.sit) {
-      // Already seated — still ensure sit is looping
       const sit = getAction(CONFIG.clips.sit);
       if (sit && (!sit.isRunning() || sit.paused)) startSit(fade);
       return;
@@ -250,10 +269,11 @@ async function boot() {
   }
 
   function playLookFromHover() {
-    if (reduceMotion || phase === "look") return;
+    if (reduceMotion || phase === "look" || phase === "hop") return;
     const look = getAction(CONFIG.clips.look);
     if (!look) return;
     phase = "look";
+    activePad = CONFIG.cameraPad;
     clearReturnTimer();
     playClip(CONFIG.clips.look, CONFIG.lookCrossfade, CONFIG.lookPlayback, true);
     requestAnimationFrame(frameCameraToModel);
@@ -263,7 +283,6 @@ async function boot() {
     const finishLook = () => {
       if (phase !== "look") return;
       clearReturnTimer();
-      // Still hovering when the clip ends — settle to sit; leave will clear session
       returnToSit(CONFIG.sitCrossfade);
     };
     returnTimer = window.setTimeout(finishLook, Math.ceil(dur * 1000) + 80);
@@ -271,6 +290,36 @@ async function boot() {
       if (e.action !== look) return;
       mixer.removeEventListener("finished", onFinished);
       finishLook();
+    };
+    mixer.addEventListener("finished", onFinished);
+  }
+
+  /** Click/tap — not a hover; plays through even if the pointer leaves. */
+  function playHop() {
+    if (reduceMotion) return;
+    if (phase === "hop") return;
+    const hop = getAction(CONFIG.clips.hop);
+    if (!hop) return;
+    lookHover.clear();
+    phase = "hop";
+    activePad = CONFIG.hopCameraPad;
+    clearReturnTimer();
+    playClip(CONFIG.clips.hop, CONFIG.hopCrossfade, CONFIG.hopPlayback, true);
+    requestAnimationFrame(frameCameraToModel);
+
+    const dur =
+      hop.getClip().duration / Math.max(0.01, CONFIG.hopPlayback);
+    const finishHop = () => {
+      if (phase !== "hop") return;
+      clearReturnTimer();
+      activePad = CONFIG.cameraPad;
+      startSit(CONFIG.sitCrossfade);
+    };
+    returnTimer = window.setTimeout(finishHop, Math.ceil(dur * 1000) + 80);
+    const onFinished = (e) => {
+      if (e.action !== hop) return;
+      mixer.removeEventListener("finished", onFinished);
+      finishHop();
     };
     mixer.addEventListener("finished", onFinished);
   }
@@ -290,14 +339,14 @@ async function boot() {
       }
     }
 
-    if (!actions.has(CONFIG.clips.sit)) {
-      throw new Error(`Missing clip ${CONFIG.clips.sit}`);
-    }
-    if (!actions.has(CONFIG.clips.look)) {
-      throw new Error(`Missing clip ${CONFIG.clips.look}`);
+    for (const need of [
+      CONFIG.clips.sit,
+      CONFIG.clips.look,
+      CONFIG.clips.hop,
+    ]) {
+      if (!actions.has(need)) throw new Error(`Missing clip ${need}`);
     }
 
-    // Pose into the sit clip once so framing uses the seated bounds
     const sit = getAction(CONFIG.clips.sit);
     if (sit) {
       sit.reset();
@@ -322,40 +371,77 @@ async function boot() {
       startSit(0);
     }
 
-    resize();
+    modelReady = true;
+    revealWhenSized();
   } catch (err) {
     console.error("[work-mascot]", err);
-    host.hidden = true;
+    setMascotReady(host, false);
     return;
   }
+
+  bindWebGLLifecycle(canvas, {
+    onLost: () => {
+      contextLost = true;
+      setMascotReady(host, false);
+    },
+    onRestored: () => {
+      contextLost = false;
+      renderer.setClearColor(0x000000, 0);
+      renderer.setClearAlpha(0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      revealWhenSized();
+    },
+  });
+
+  hit.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    playHop();
+  });
+  hit.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      playHop();
+    }
+  });
 
   bindHoverAction(hit, {
     enabled: canHover && !reduceMotion,
     onEnter: () => {
       lookHover.begin(
         () => ({ clip: CONFIG.clips.sit }),
-        () => playLookFromHover()
+        () => {
+          if (phase === "hop") {
+            lookHover.clear();
+            return;
+          }
+          playLookFromHover();
+        }
       );
     },
     onLeave: () => {
       lookHover.end((_snap, fade) => {
-        // Immediate sit restore — never let look play out after leave
-        returnToSit(fade);
+        // Only cancel look — hop plays through
+        if (phase === "look") returnToSit(fade);
       });
     },
   });
 
-  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("resize", () => revealWhenSized(), { passive: true });
 
   const clock = new THREE.Clock();
   function frame() {
+    requestAnimationFrame(frame);
+    if (contextLost) return;
     const dt = Math.min(0.05, clock.getDelta());
     if (mixer && !reduceMotion) mixer.update(dt);
     else if (mixer && reduceMotion) mixer.update(0);
-    // Reframe while looking around so standing limbs stay inside the frustum
-    if (phase === "look") frameCameraToModel();
-    renderer.render(scene, camera);
-    requestAnimationFrame(frame);
+    if (phase === "look" || phase === "hop") frameCameraToModel();
+    if (modelReady) renderer.render(scene, camera);
+    else {
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear();
+    }
   }
   requestAnimationFrame(frame);
 
@@ -371,6 +457,9 @@ async function boot() {
     },
     config: CONFIG,
     look: playLookFromHover,
-    sit: () => returnToSit(CONFIG.sitCrossfade),
+    hop: playHop,
+    sit: () => {
+      if (phase !== "hop") returnToSit(CONFIG.sitCrossfade);
+    },
   };
 }

@@ -13,10 +13,17 @@
   pointer-events: none;
   user-select: none;
   overflow: visible;
+  visibility: hidden;
+}
+
+.work-mascot.is-ready {
+  visibility: visible;
 }
 
 .work-mascot[hidden] {
-  display: none !important;
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .work-mascot-hit {
@@ -44,9 +51,15 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: transparent;
+  background: transparent !important;
   pointer-events: none;
   overflow: visible;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.work-mascot.is-ready .work-mascot-canvas {
+  opacity: 1;
 }
 
 /*

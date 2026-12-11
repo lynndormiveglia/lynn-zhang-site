@@ -15,10 +15,25 @@
   padding: 0;
   pointer-events: none; /* page scroll / links / text selection pass through */
   user-select: none;
+  /* Stay in layout even off-panel — never display:none (zeros the GL canvas) */
+  visibility: hidden;
 }
 
+/* Fade in only after the model is ready and the buffer is sized */
+.about-mascot.is-ready:not(.is-offpanel) {
+  visibility: visible;
+}
+
+.about-mascot.is-offpanel {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Legacy [hidden] must NOT collapse layout / kill WebGL */
 .about-mascot[hidden] {
-  display: none !important;
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .about-mascot-hit {
@@ -45,8 +60,14 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: transparent;
+  background: transparent !important;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.about-mascot.is-ready .about-mascot-canvas {
+  opacity: 1;
 }
 
 .page-about .about-mascot {

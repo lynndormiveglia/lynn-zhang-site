@@ -5,6 +5,12 @@
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import {
+  bindWebGLLifecycle,
+  safeResize,
+  scheduleResize,
+  setMascotReady,
+} from "./mascot-gl.js";
 
 const CONFIG = {
   modelUrl: "models/lynn-mascot-walk.glb",
@@ -74,6 +80,8 @@ async function boot() {
   let pathMin = CONFIG.minXPx;
   let pathMax = CONFIG.maxXPx;
 
+  setMascotReady(walker, false);
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -83,13 +91,16 @@ async function boot() {
     preserveDrawingBuffer: true,
   });
   renderer.setClearColor(0x000000, 0);
+  renderer.setClearAlpha(0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = CONFIG.exposure;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setScissorTest(false);
 
   const scene = new THREE.Scene();
   scene.background = null;
+  let contextLost = false;
 
   const amb = new THREE.AmbientLight(0xfff2e8, CONFIG.ambient);
   const dir = new THREE.DirectionalLight(0xffe2c8, CONFIG.dirLight);
@@ -130,12 +141,14 @@ async function boot() {
   let resumePhase = "walk";
 
   function resize() {
-    const w = Math.max(1, canvas.clientWidth);
-    const h = Math.max(1, canvas.clientHeight);
-    renderer.setSize(w, h, false);
-    frameCameraToModel();
-    recalcPath();
-    calibrateStride();
+    if (contextLost) return false;
+    const ok = safeResize(renderer, canvas, () => {
+      frameCameraToModel();
+      recalcPath();
+      calibrateStride();
+    });
+    if (ok && root) setMascotReady(walker, true);
+    return ok;
   }
 
   function frameCameraToModel() {
@@ -555,11 +568,26 @@ async function boot() {
     }
 
     beginSequence();
-    resize();
+    scheduleResize(() => resize(), 6);
   } catch (err) {
     console.error("[hero-mascot]", err);
+    setMascotReady(walker, false);
     return;
   }
+
+  bindWebGLLifecycle(canvas, {
+    onLost: () => {
+      contextLost = true;
+      setMascotReady(walker, false);
+    },
+    onRestored: () => {
+      contextLost = false;
+      renderer.setClearColor(0x000000, 0);
+      renderer.setClearAlpha(0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      scheduleResize(() => resize(), 6);
+    },
+  });
 
   const clock = new THREE.Clock();
   let hidden = document.hidden;
@@ -567,7 +595,7 @@ async function boot() {
     hidden = document.hidden;
     if (hidden) clock.getDelta();
   });
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", () => scheduleResize(() => resize(), 3));
 
   // Stop patrol while the hero is off screen; resume in place when visible
   const heroEl =
@@ -592,16 +620,16 @@ async function boot() {
 
   function frame() {
     requestAnimationFrame(frame);
+    if (contextLost) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!hidden) {
       if (mixer) mixer.update(dt);
       updateSequence(dt);
       applyYaw(dt);
     }
-    const w = Math.max(1, canvas.clientWidth);
-    const h = Math.max(1, canvas.clientHeight);
-    renderer.setSize(w, h, false);
-    frameCameraToModel();
+    safeResize(renderer, canvas, () => {
+      frameCameraToModel();
+    });
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
