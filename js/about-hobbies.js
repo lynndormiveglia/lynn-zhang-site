@@ -38,9 +38,9 @@ function initAboutHobbies() {
     const innerR = inner.getBoundingClientRect();
     const mascot = document.getElementById("about-mascot");
 
-    // ~5% of inner width, clamped to 40–60px
+    // ~12.7% of viewport → ~120–140px at 1024px; scales with viewport
     const gap = Math.round(
-      Math.min(60, Math.max(40, innerR.width * 0.048))
+      Math.min(180, Math.max(100, window.innerWidth * 0.127))
     );
     let left = copyR.right - innerR.left + gap;
 
