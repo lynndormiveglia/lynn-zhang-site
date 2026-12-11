@@ -1,5 +1,5 @@
 /**
- * Homepage hero mascot — in-place Idle_3 ↔ Red_Carpet_Walk loop.
+ * Homepage hero mascot — short screen-space Red_Carpet_Walk between two points.
  * Overlay only: pointer-events none; does not block scroll/nav/clicks.
  */
 import * as THREE from "three";
@@ -20,18 +20,40 @@ const CONFIG = {
       "Curious_Look_Around",
     ],
   },
-  idleHoldSec: 2.0,
-  idleReturnHoldSec: 3.0,
+
+  /** When false, stays idle at the start point (no travel). */
+  autonomous: true,
+
+  /** Screen-space path (px). Distance ≈ |maxXPx - minXPx|. */
+  minXPx: -200,
+  maxXPx: 0,
+  walkDistancePx: 200, // target span; applied as maxXPx - minXPx when set
+
+  /** Cruise speed in CSS px/s (authoritative for travel time). */
+  walkSpeedPx: 100,
+  /** Approx screen px per full walk-cycle; nudges playback to limit foot slide. */
+  stridePx: 70,
+  walkPlaybackSpeed: 0.9,
   idleSpeed: 1.0,
-  walkSpeed: 0.85,
-  horizontalSpeed: 0, // in-place on screen
+
+  /** Idle holds (mostly idle). */
+  idleHoldSec: 6.5, // 5–8s at each end
+
+  /** Ease windows — matched to crossfades. */
+  accelSec: 0.45,
+  decelSec: 0.6,
+  turnDurationSec: 0.55,
   crossfadeToWalk: 0.45,
   crossfadeToIdle: 0.6,
-  yawBlendSec: 0.45,
-  // screen-left walk; +45° CCW again toward camera (from 270/290)
-  idleYawDeg: 315,
-  walkYawDeg: 335,
-  faceLeft: false,
+
+  /**
+   * Yaws (deg). Smooth blends only — no scale.x mirror flip.
+   * Travel keeps a flattering three-quarter so some face stays visible.
+   */
+  idleYawDeg: 20, // slightly toward viewer at rest
+  walkYawRightDeg: 55, // face right while moving right
+  walkYawLeftDeg: 325, // face left while moving left
+
   cameraElevationDeg: 15,
   flatShading: true,
   roughness: 1,
@@ -44,7 +66,8 @@ const CONFIG = {
 
 const canvas = document.getElementById("hero-mascot-canvas");
 const lane = document.querySelector(".hero-mascot-lane");
-if (!canvas || !lane) {
+const walker = document.querySelector(".hero-mascot-walker");
+if (!canvas || !lane || !walker) {
   // Hero markup missing — exit quietly
 } else {
   boot();
@@ -53,6 +76,15 @@ if (!canvas || !lane) {
 async function boot() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
     .matches;
+
+  // Normalize path from distance if provided
+  if (CONFIG.walkDistancePx > 0) {
+    CONFIG.minXPx = -Math.abs(CONFIG.walkDistancePx);
+    CONFIG.maxXPx = 0;
+  }
+  const pathMin = Math.min(CONFIG.minXPx, CONFIG.maxXPx);
+  const pathMax = Math.max(CONFIG.minXPx, CONFIG.maxXPx);
+  const pathDist = Math.max(1, pathMax - pathMin);
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -91,13 +123,19 @@ async function boot() {
   let currentAction = null;
   let phase = "boot";
   let phaseAge = 0;
-  let walkCycleDuration = 0;
   let yawFrom = CONFIG.idleYawDeg;
   let yawTo = CONFIG.idleYawDeg;
   let yawT = 1;
-  let yawBlend = CONFIG.yawBlendSec;
-  let forwardSign = 1; // +1 if model faces +Z toward camera when yaw=0
+  let yawBlend = CONFIG.turnDurationSec;
+  let forwardSign = 1;
   let playingLabel = "";
+
+  // Screen-space X (px offset from CSS base at the g / max end)
+  let screenX = pathMax;
+  let travelDir = -1; // -1 = toward min (screen-left), +1 = toward max (screen-right)
+  let walkClipDuration = 1;
+  let cruiseSpeedPx = CONFIG.walkSpeedPx;
+  let walkPlayback = CONFIG.walkPlaybackSpeed;
 
   function resize() {
     const w = Math.max(1, canvas.clientWidth);
@@ -106,7 +144,7 @@ async function boot() {
     frameCameraToModel();
   }
 
-  /** Keep the full animated figure filling the canvas (fixes empty headroom / tiny look). */
+  /** Keep the full animated figure filling the canvas (camera does not travel). */
   function frameCameraToModel() {
     if (!root) return;
     root.updateMatrixWorld(true);
@@ -156,7 +194,6 @@ async function boot() {
         }
         if ("roughness" in m) m.roughness = CONFIG.roughness;
         if ("metalness" in m) m.metalness = CONFIG.metalness;
-        // Keep base-color map; disable normals / MR for flat hero look
         if ("normalMap" in m) {
           m.userData.origNormal ??= m.normalMap;
           m.normalMap = null;
@@ -173,20 +210,18 @@ async function boot() {
     });
   }
 
-  /** Strip horizontal root translation; keep local Y / sway. */
+  /** Strip horizontal root translation; keep local Y / sway. Screen X applied via CSS. */
   function stripHorizontalRoot(clip) {
     const c = clip.clone();
     c.tracks = c.tracks.filter((t) => {
       const isRootPos =
         /\.position$/i.test(t.name) && /hips/i.test(t.name.split(".")[0]);
       if (!isRootPos) return true;
-      // Convert VectorKeyframeTrack xyz → keep only Y by zeroing X/Z values
       if (t.ValueTypeName === "vector" || t.name.endsWith(".position")) {
         const values = t.values;
         for (let i = 0; i < values.length; i += 3) {
           values[i] = 0; // X
           values[i + 2] = 0; // Z
-          // Y kept
         }
       }
       return true;
@@ -204,7 +239,6 @@ async function boot() {
       console.warn("[hero-mascot] missing clip", name);
       return null;
     }
-    // No restart if already the active playing clip
     if (
       currentAction === next &&
       next.isRunning() &&
@@ -225,7 +259,7 @@ async function boot() {
     next.clampWhenFinished = !!loopOnce;
 
     if (currentAction && currentAction !== next && fade > 0) {
-      currentAction.enabled = true; // outgoing stays active during fade
+      currentAction.enabled = true;
       next.reset();
       next.setEffectiveWeight(1);
       next.play();
@@ -267,72 +301,167 @@ async function boot() {
       yawT = Math.min(1, yawT + dt / yawBlend);
     }
     const deg = THREE.MathUtils.lerp(yawFrom, yawTo, smoothstep(yawT));
-    // Yaw around Y; forwardSign corrects Mixamo facing so 0° ≈ toward camera
     root.rotation.y = THREE.MathUtils.degToRad(deg) * forwardSign;
-    // Keep scale.x positive; yaw 225/245 turns the figure so walk reads screen-left
     root.scale.x = Math.abs(root.scale.y);
   }
 
+  function applyScreenX() {
+    // Keep CSS base centering; offset in px for screen-space travel
+    walker.style.transform = `translateX(calc(-50% + ${screenX.toFixed(2)}px))`;
+  }
+
+  function travelYawForDir(dir) {
+    return dir < 0 ? CONFIG.walkYawLeftDeg : CONFIG.walkYawRightDeg;
+  }
+
+  function nearFootPlant(walk) {
+    if (!walk) return true;
+    const dur = walk.getClip().duration;
+    if (dur <= 0) return true;
+    const t = ((walk.time % dur) + dur) % dur;
+    const half = dur * 0.5;
+    // Approximate plants near 12% into each half-cycle
+    const p0 = dur * 0.12;
+    const p1 = half + dur * 0.12;
+    const window = Math.max(0.04, dur * 0.06);
+    return Math.abs(t - p0) < window || Math.abs(t - p1) < window;
+  }
+
+  function syncStridePlayback() {
+    const walk = getAction(CONFIG.clips.walk);
+    walkClipDuration = walk ? Math.max(0.01, walk.getClip().duration) : 1;
+    // Screen cruise is authoritative; playback is nudged so one cycle ≈ stridePx.
+    cruiseSpeedPx = Math.max(1, CONFIG.walkSpeedPx);
+    if (CONFIG.stridePx > 0) {
+      const idealCycleSec = CONFIG.stridePx / cruiseSpeedPx;
+      const idealPlayback = walkClipDuration / Math.max(0.01, idealCycleSec);
+      walkPlayback = THREE.MathUtils.clamp(
+        idealPlayback,
+        Math.min(CONFIG.walkPlaybackSpeed, 0.6),
+        Math.max(CONFIG.walkPlaybackSpeed, 1.25)
+      );
+    } else {
+      walkPlayback = CONFIG.walkPlaybackSpeed;
+    }
+  }
+
   function beginSequence() {
+    screenX = pathMax;
+    travelDir = -1;
+    applyScreenX();
     playClip(CONFIG.clips.idle, 0, CONFIG.idleSpeed, false);
     blendYaw(CONFIG.idleYawDeg, 0.001);
     yawT = 1;
-    phase = "idle-intro";
+    phase = "idle";
+    phaseAge = 0;
+  }
+
+  function startTurnThenWalk() {
+    blendYaw(travelYawForDir(travelDir), CONFIG.turnDurationSec);
+    phase = "turn-to-walk";
+    phaseAge = 0;
+  }
+
+  function startWalk() {
+    syncStridePlayback();
+    playClip(
+      CONFIG.clips.walk,
+      CONFIG.crossfadeToWalk,
+      walkPlayback,
+      false // loop while covering the short path
+    );
+    phase = "walk";
     phaseAge = 0;
   }
 
   function updateSequence(dt) {
-    if (reduceMotion) {
+    if (reduceMotion || !CONFIG.autonomous) {
       if (currentName !== CONFIG.clips.idle) {
         playClip(CONFIG.clips.idle, 0.2, CONFIG.idleSpeed, false);
         blendYaw(CONFIG.idleYawDeg, 0.2);
       }
+      applyScreenX();
       return;
     }
 
     phaseAge += dt;
 
-    if (phase === "idle-intro") {
+    if (phase === "idle") {
       if (phaseAge >= CONFIG.idleHoldSec) {
-        blendYaw(CONFIG.walkYawDeg, CONFIG.yawBlendSec);
-        const walk = playClip(
-          CONFIG.clips.walk,
-          CONFIG.crossfadeToWalk,
-          CONFIG.walkSpeed,
-          true
-        );
-        if (walk) {
-          walkCycleDuration = walk.getClip().duration / CONFIG.walkSpeed;
-        }
-        phase = "walk";
-        phaseAge = 0;
+        startTurnThenWalk();
+      }
+    } else if (phase === "turn-to-walk") {
+      if (phaseAge >= CONFIG.turnDurationSec * 0.85 || yawT >= 1) {
+        startWalk();
       }
     } else if (phase === "walk") {
-      const walk = getAction(CONFIG.clips.walk);
-      const clipDur = walk ? walk.getClip().duration : 0;
-      const done =
-        walk &&
-        (!walk.isRunning() ||
-          walk.time >= clipDur - 1e-3 ||
-          phaseAge >= walkCycleDuration + 0.05);
-      if (done) {
-        playClip(
-          CONFIG.clips.idle,
-          CONFIG.crossfadeToIdle,
-          CONFIG.idleSpeed,
-          false
-        );
-        blendYaw(CONFIG.idleYawDeg, CONFIG.yawBlendSec);
-        phase = "idle-return";
-        phaseAge = 0;
+      const target = travelDir < 0 ? pathMin : pathMax;
+      const remaining = (target - screenX) * travelDir; // >0 while approaching
+      const accel = CONFIG.accelSec;
+      const decel = CONFIG.decelSec;
+      // Distance needed to stop from cruise with ease (approx half of decel window)
+      const stopDist = Math.max(8, cruiseSpeedPx * decel * 0.55);
+
+      let speedScale = 1;
+      if (phaseAge < accel) {
+        speedScale = smoothstep(phaseAge / accel);
       }
-    } else if (phase === "idle-return") {
-      if (phaseAge >= CONFIG.idleReturnHoldSec) {
-        // Repeat: Idle_3 already playing — no restart; open next ~2s intro window
-        phase = "idle-intro";
+      if (remaining < stopDist) {
+        speedScale = Math.min(
+          speedScale,
+          smoothstep(Math.max(0, remaining) / stopDist)
+        );
+      }
+
+      const step = cruiseSpeedPx * speedScale * dt * travelDir;
+      screenX += step;
+
+      // Clamp into path / viewport span
+      screenX = THREE.MathUtils.clamp(screenX, pathMin, pathMax);
+      applyScreenX();
+
+      const arrived =
+        (travelDir < 0 && screenX <= pathMin + 0.5) ||
+        (travelDir > 0 && screenX >= pathMax - 0.5);
+
+      if (arrived || remaining <= 0.5) {
+        screenX = target;
+        applyScreenX();
+        const walk = getAction(CONFIG.clips.walk);
+        // Prefer stopping near a foot plant when possible
+        if (!nearFootPlant(walk) && phaseAge < pathDist / Math.max(1, cruiseSpeedPx) + 2) {
+          // Nudge: hold at end for a few frames until plant window
+          phase = "walk-plant";
+          phaseAge = 0;
+        } else {
+          finishWalkToIdle();
+        }
+      }
+    } else if (phase === "walk-plant") {
+      const walk = getAction(CONFIG.clips.walk);
+      if (nearFootPlant(walk) || phaseAge > 0.45) {
+        finishWalkToIdle();
+      }
+    } else if (phase === "turn-to-idle") {
+      if (phaseAge >= CONFIG.turnDurationSec * 0.5) {
+        // Idle already playing from finishWalkToIdle; hold after face-viewer turn
+        phase = "idle";
         phaseAge = 0;
       }
     }
+  }
+
+  function finishWalkToIdle() {
+    playClip(
+      CONFIG.clips.idle,
+      CONFIG.crossfadeToIdle,
+      CONFIG.idleSpeed,
+      false
+    );
+    blendYaw(CONFIG.idleYawDeg, CONFIG.turnDurationSec);
+    travelDir *= -1; // reverse for next leg
+    phase = "turn-to-idle";
+    phaseAge = 0;
   }
 
   try {
@@ -343,22 +472,11 @@ async function boot() {
     applyMaterials(root);
     scene.add(root);
 
-    // Detect forward axis: Mixamo usually faces +Z. With camera on +Z looking at origin,
-    // character should face camera at yaw≈0. Sample hips→direction from bind pose.
-    const hips = root.getObjectByName("mixamorig:Hips") || root.getObjectByName("Hips");
-    // Default: rotation.y positive turns toward screen-right for walk at 65°
     forwardSign = 1;
-    // If the character's nose points -Z in bind, flip
     root.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(root);
-    // Prefer facing camera (+Z): if model extends more on -Z nose, we set forwardSign so
-    // idle 45° reads as three-quarter. Empirically Mixamo + yaw works with +1.
 
     mixer = new THREE.AnimationMixer(root);
     for (const clip of gltf.animations) {
-      if (!CONFIG.clips.allowed.includes(clip.name) && clip.name !== CONFIG.clips.walk && clip.name !== CONFIG.clips.idle) {
-        // Still register allowed set only for actions we may play
-      }
       if (
         clip.name === CONFIG.clips.idle ||
         clip.name === CONFIG.clips.idleAlt ||
@@ -379,8 +497,7 @@ async function boot() {
       throw new Error(`Missing required clip ${CONFIG.clips.walk}`);
     }
 
-    // Sync foot contact: align walk clip time so first frame near plant if markers absent —
-    // without authored events, start at t=0 (clip authored plant).
+    syncStridePlayback();
     beginSequence();
     resize();
   } catch (err) {
@@ -403,17 +520,12 @@ async function boot() {
       if (mixer) mixer.update(dt);
       updateSequence(dt);
       applyYaw(dt);
-      // horizontalSpeed explicitly 0 — never translate root on screen
-      if (root && CONFIG.horizontalSpeed !== 0) {
-        root.position.x += CONFIG.horizontalSpeed * dt;
-      }
     }
     resize();
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
 
-  // Expose for debugging / screenshot reports
   window.__heroMascot = {
     get playing() {
       return playingLabel || currentName;
@@ -422,13 +534,22 @@ async function boot() {
       return phase;
     },
     get walkYaw() {
-      return CONFIG.walkYawDeg;
+      return travelDir < 0 ? CONFIG.walkYawLeftDeg : CONFIG.walkYawRightDeg;
     },
     get idleYaw() {
       return CONFIG.idleYawDeg;
     },
-    get faceLeft() {
-      return !!CONFIG.faceLeft;
+    get screenX() {
+      return screenX;
+    },
+    get pathDistPx() {
+      return pathDist;
+    },
+    get cruiseSpeedPx() {
+      return cruiseSpeedPx;
+    },
+    get travelDir() {
+      return travelDir;
     },
     get scaleX() {
       return root ? root.scale.x : null;
@@ -438,6 +559,5 @@ async function boot() {
     },
     config: CONFIG,
   };
-  // Alias used by earlier screenshot harnesses
   window.__heroMascotStatus = window.__heroMascot;
 }
