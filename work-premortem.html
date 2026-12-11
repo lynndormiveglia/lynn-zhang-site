@@ -8,9 +8,9 @@
     name="description"
     content="Premortem AI marketing campaign pre-testing case study"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261210-2408" />
-  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2408" />
-  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2408" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210-2409" />
+  <link rel="stylesheet" href="css/case-scrollspy.css?v=20261210-2409" />
+  <link rel="stylesheet" href="css/case-lightbox.css?v=20261210-2409" />
   <style>
     /* Premortem-only layout rules — do not affect other pages */
     .page-premortem .premortem-role-grid {
@@ -75,7 +75,7 @@
       color: rgba(10, 10, 10, 0.72);
     }
 
-    /* Match .case-study-demo-btn: burgundy fill, white text, inline width */
+    /* Match .case-study-demo-btn: burgundy fill, white text/arrow, inline width */
     .page-premortem .premortem-facts-demo {
       display: inline-flex;
       align-items: center;
@@ -98,22 +98,38 @@
       transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
     }
 
+    .page-premortem .premortem-facts-demo:link,
+    .page-premortem .premortem-facts-demo:visited,
+    .page-premortem .premortem-facts-demo:hover,
+    .page-premortem .premortem-facts-demo:active,
+    .page-premortem .premortem-facts-demo:focus,
     .page-premortem .premortem-facts-demo:focus-visible {
-      outline: 2px solid #722b42;
-      outline-offset: 3px;
+      color: #fafafb;
+      text-decoration: none;
+    }
+
+    .page-premortem .premortem-facts-demo span,
+    .page-premortem .premortem-facts-demo:link span,
+    .page-premortem .premortem-facts-demo:visited span,
+    .page-premortem .premortem-facts-demo:hover span,
+    .page-premortem .premortem-facts-demo:active span,
+    .page-premortem .premortem-facts-demo:focus span,
+    .page-premortem .premortem-facts-demo:focus-visible span {
       color: #fafafb;
     }
 
+    .page-premortem .premortem-facts-demo:focus-visible {
+      outline: 2px solid #722b42;
+      outline-offset: 3px;
+    }
+
     .page-premortem .premortem-facts-demo:active {
-      color: #fafafb;
       opacity: 0.75;
       transform: translateY(-1px);
     }
 
     @media (hover: hover) and (pointer: fine) {
       .page-premortem .premortem-facts-demo:hover {
-        color: #fafafb;
-        text-decoration: none;
         opacity: 0.75;
         transform: translateY(-1px);
       }
@@ -885,8 +901,8 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=20261210-2408" defer></script>
-  <script src="js/case-scrollspy.js?v=20261210-2408" defer></script>
-  <script src="js/case-lightbox.js?v=20261210-2408" defer></script>
+  <script src="js/main.js?v=20261210-2409" defer></script>
+  <script src="js/case-scrollspy.js?v=20261210-2409" defer></script>
+  <script src="js/case-lightbox.js?v=20261210-2409" defer></script>
 </body>
 </html>
