@@ -422,15 +422,14 @@ a {
   transform: translateY(-0.04em);
 }
 
-/* Cube facet hover: front caption rotates up (rotateX), burgundy face from below.
-   Each .pillar-roll is independent — hover one does not flip the others. */
+/* Pillar reveal: title ↔ description fade (~200ms) on Burgundy; no layout shift on desktop. */
 .pillar-roll {
-  --roll-h: 1.55em; /* tall enough for “g” descenders inside overflow:hidden */
-  --roll-pad-x: 0.28em; /* shared inset so sizer width matches visible front face */
-  --roll-pad-y: 0.16em; /* top/bottom inset so descenders clear the clip edge */
+  --roll-h: 1.55em; /* tall enough for “g” descenders */
+  --roll-pad-x: 0.28em;
+  --roll-pad-y: 0.16em;
+  --pillar-reveal: #661b2e; /* existing Burgundy face */
   position: relative;
   display: block;
-  /* Stretch to pillars column (= Curiosity width) so burgundy hover matches longest */
   width: auto;
   align-self: stretch;
   max-width: 100%;
@@ -438,10 +437,16 @@ a {
   min-height: var(--roll-h);
   font-size: clamp(1.35rem, 2.4vw + 0.55rem, 2.45rem);
   cursor: pointer;
-  perspective: 900px;
-  overflow: hidden; /* contain facet turn; no scrollbar */
+  overflow: hidden;
   flex: 0 0 auto;
   box-sizing: border-box;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.pillar-roll:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
 }
 
 /* Invisible in-flow text so the roll keeps real caption width/height at rest */
@@ -456,97 +461,144 @@ a {
   padding: var(--roll-pad-y) var(--roll-pad-x);
 }
 
-.pillar-roll-cube {
+.pillar-roll-panel {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
 }
 
-/* Desktop hover/focus flip — touch uses .is-open via tap toggle in main.js */
-@media (hover: hover) and (pointer: fine) {
-  .pillar-roll:hover .pillar-roll-cube,
-  .pillar-roll:focus-within .pillar-roll-cube {
-    transform: rotateX(90deg); /* front swings up; bottom face becomes front */
-  }
-}
-
-.pillar-roll.is-open .pillar-roll-cube {
-  transform: rotateX(90deg);
-}
-
-.pillar-roll-face {
+.pillar-roll-title {
   position: absolute;
   inset: 0;
-  box-sizing: border-box;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.pillar-roll-face--front {
+  z-index: 1;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   gap: 0.22em 0.28em;
   max-width: none;
   white-space: nowrap;
-  /* Match sizer padding so full “Science / Action / Thinking” + descenders stay visible */
+  margin: 0;
   padding: var(--roll-pad-y) var(--roll-pad-x);
-  overflow: visible;
-  background: transparent;
-  transform: translateZ(calc(var(--roll-h) / 2));
+  opacity: 1;
+  transition: opacity 0.2s ease;
 }
 
-.pillar-roll-face--bottom {
+.pillar-roll-desc {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  /* Extra left pad so hover lorem isn’t tight against the face edge */
-  padding: 0.12em 0.55em 0.12em 0.5em;
-  overflow: hidden;
-  background: #661b2e;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2em;
+  margin: 0;
+  padding: 0.18em 0.5em 0.18em 0.45em;
+  box-sizing: border-box;
   color: #fff;
-  transform: rotateX(-90deg) translateZ(calc(var(--roll-h) / 2));
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.2s ease;
 }
 
-.pillar-roll-face--bottom p {
+.pillar-roll-desc-lead,
+.pillar-roll-desc-body {
   margin: 0;
   max-width: 100%;
   font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.36em;
-  line-height: 1.3;
+  font-size: 0.34em;
+  line-height: 1.28;
   letter-spacing: -0.01em;
   color: #fff;
-  opacity: 0;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+  text-wrap: pretty;
 }
 
+.pillar-roll-desc-lead {
+  font-weight: 500; /* medium */
+}
+
+.pillar-roll-desc-body {
+  font-weight: 400; /* regular */
+}
+
+/* Desktop: hover or .is-open reveals description in place (fixed height) */
 @media (hover: hover) and (pointer: fine) {
-  .pillar-roll:hover .pillar-roll-face--bottom p,
-  .pillar-roll:focus-within .pillar-roll-face--bottom p {
+  .pillar-roll:hover,
+  .pillar-roll.is-open {
+    background: var(--pillar-reveal);
+  }
+
+  .pillar-roll:hover .pillar-roll-title,
+  .pillar-roll.is-open .pillar-roll-title {
+    opacity: 0;
+  }
+
+  .pillar-roll:hover .pillar-roll-desc,
+  .pillar-roll.is-open .pillar-roll-desc {
     opacity: 1;
   }
-
-  .pillar-roll:not(:hover):not(:focus-within):not(.is-open) .pillar-roll-face--bottom p {
-    transition-delay: 0s;
-  }
 }
 
-.pillar-roll.is-open .pillar-roll-face--bottom p {
-  opacity: 1;
-}
-
+/* Touch / open: grow so copy is never truncated */
 @media (hover: none), (pointer: coarse) {
-  .pillar-roll:not(.is-open) .pillar-roll-face--bottom p {
-    transition-delay: 0s;
+  .pillar-roll.is-open {
+    height: auto;
+    min-height: var(--roll-h);
+    overflow: visible;
+    background: var(--pillar-reveal);
   }
+
+  .pillar-roll.is-open .pillar-roll-sizer {
+    /* Keep horizontal width; allow panel to define grown height */
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .pillar-roll.is-open .pillar-roll-panel {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: var(--roll-h);
+    padding: 0.35em 0.5em 0.4em 0.45em;
+  }
+
+  .pillar-roll.is-open .pillar-roll-title {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pillar-roll.is-open .pillar-roll-desc {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    overflow: visible;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  .pillar-roll.is-open .pillar-roll-desc-lead,
+  .pillar-roll.is-open .pillar-roll-desc-body {
+    font-size: 0.42em;
+    line-height: 1.35;
+  }
+}
+
+.pillar-roll.is-open {
+  background: var(--pillar-reveal);
+}
+
+.pillar-roll.is-open .pillar-roll-title {
+  opacity: 0;
+}
+
+.pillar-roll.is-open .pillar-roll-desc {
+  opacity: 1;
 }
 
 .divider {
@@ -4336,32 +4388,10 @@ html:has(body.page-blog-post--dual) {
     transform: none;
   }
 
-  .pillar-roll-cube {
+  .pillar-roll,
+  .pillar-roll-title,
+  .pillar-roll-desc {
     transition: none !important;
-  }
-
-  .pillar-roll-face--bottom p {
-    transition: none !important;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .pillar-roll:hover .pillar-roll-cube,
-    .pillar-roll:focus-within .pillar-roll-cube {
-      transform: rotateX(90deg);
-    }
-
-    .pillar-roll:hover .pillar-roll-face--bottom p,
-    .pillar-roll:focus-within .pillar-roll-face--bottom p {
-      opacity: 1;
-    }
-  }
-
-  .pillar-roll.is-open .pillar-roll-cube {
-    transform: rotateX(90deg);
-  }
-
-  .pillar-roll.is-open .pillar-roll-face--bottom p {
-    opacity: 1;
   }
 }
 

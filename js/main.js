@@ -347,7 +347,7 @@
     else mq.addListener(onBreak);
   };
 
-  /** Touch / coarse: tap toggles pillar facet; outside tap closes. Desktop keeps CSS hover. */
+  /** Pillars: desktop CSS hover fade; touch tap toggle; keyboard Enter/Space; one open at a time. */
   const initPillarRollTap = () => {
     const rolls = Array.from(document.querySelectorAll(".pillar-roll"));
     if (!rolls.length) return;
@@ -356,27 +356,43 @@
     const setExpanded = (roll, open) => {
       roll.classList.toggle("is-open", open);
       roll.setAttribute("aria-expanded", open ? "true" : "false");
+      const desc = roll.querySelector(".pillar-roll-desc");
+      if (desc) desc.setAttribute("aria-hidden", open ? "false" : "true");
     };
     const closeAll = () => rolls.forEach((roll) => setExpanded(roll, false));
 
     rolls.forEach((roll) => {
       if (!roll.hasAttribute("role")) roll.setAttribute("role", "button");
-      roll.setAttribute("aria-expanded", "false");
+      setExpanded(roll, false);
+
       roll.addEventListener("click", (e) => {
-        if (canHoverMq.matches) return;
+        if (canHoverMq.matches) return; /* desktop uses hover */
         e.preventDefault();
         e.stopPropagation();
         const wasOpen = roll.classList.contains("is-open");
         closeAll();
         if (!wasOpen) setExpanded(roll, true);
       });
+
       roll.addEventListener("keydown", (e) => {
         if (e.key !== "Enter" && e.key !== " ") return;
-        if (canHoverMq.matches) return;
         e.preventDefault();
         const wasOpen = roll.classList.contains("is-open");
         closeAll();
         if (!wasOpen) setExpanded(roll, true);
+      });
+
+      /* Desktop: hovering a block clears any keyboard-held open on siblings */
+      roll.addEventListener("mouseenter", () => {
+        if (!canHoverMq.matches) return;
+        rolls.forEach((other) => {
+          if (other !== roll) setExpanded(other, false);
+        });
+      });
+
+      roll.addEventListener("mouseleave", () => {
+        if (!canHoverMq.matches) return;
+        setExpanded(roll, false);
       });
     });
 
