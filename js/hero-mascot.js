@@ -315,10 +315,16 @@ async function boot() {
     return d;
   }
 
-  function applyYaw() {
+  function applyYaw(dt) {
     if (!root) return;
-    // Constant screen-right facing. Never lerp, turn, or flip.
-    root.rotation.y = THREE.MathUtils.degToRad(CONFIG.walkYawDeg);
+    if (!yawLocked && yawT < 1) {
+      yawT = Math.min(1, yawT + dt / yawBlend);
+    }
+    // Face travel direction (300° left / 70° right). Never NaN — walkYawDeg was removed.
+    const deg = yawLocked
+      ? yawTo
+      : THREE.MathUtils.lerp(yawFrom, yawTo, smoothstep(yawT));
+    root.rotation.y = THREE.MathUtils.degToRad(deg) * forwardSign;
     root.scale.x = Math.abs(root.scale.y);
   }
 

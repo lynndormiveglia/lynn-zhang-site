@@ -1790,15 +1790,17 @@ a {
   }
 
   .divider {
-    width: min(100%, 12rem);
+    /* Phone: short horizontal rule — diagonal slash reads as misplaced */
+    width: min(100%, 7.5rem);
     height: 1.5px;
-    transform: rotate(-12deg);
+    transform: none;
     justify-self: start;
-    margin: 0.25rem 0 0.35rem;
+    align-self: start;
+    margin: 0.85rem 0 0.95rem;
     background: linear-gradient(
       90deg,
       var(--maroon) 0%,
-      var(--maroon) 70%,
+      var(--maroon) 78%,
       transparent 100%
     );
   }
@@ -1860,11 +1862,39 @@ a {
   .work-metrics {
     flex: none;
     width: 100%;
-    padding: 0.25rem 0 0.5rem;
+    height: auto;
+    max-height: none;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0.45rem 0 0.35rem;
   }
 
-  .work-metrics-row--top {
+  .work-metrics-row,
+  .work-metrics-row--top,
+  .work-metrics-row--bottom {
     flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.1rem;
+  }
+
+  .work-metric {
+    gap: 0.4rem;
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+
+  .work-metric-figure,
+  .work-metric--hero .work-metric-figure {
+    /* Don’t use 100dvh/12 on phone — it blows up and cramps the labels */
+    font-size: clamp(1.35rem, 7.5vw, 1.75rem);
+  }
+
+  .work-metric-label {
+    font-size: clamp(0.72rem, 3.4vw, 0.88rem);
+  }
+
+  .work-metric-sub {
+    font-size: clamp(0.6rem, 2.8vw, 0.72rem);
   }
 
   .work-card--sm {
@@ -1895,7 +1925,11 @@ a {
   }
 
   .about-heading {
-    position: absolute;
+    position: static;
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.15rem, 5.2vw, 1.4rem);
+    line-height: 1.15;
+    max-width: 100%;
   }
 
   .about-body {
@@ -3588,12 +3622,26 @@ html:has(body.page-blog-post--dual) {
 
   .work-metric-figure,
   .work-metric--hero .work-metric-figure {
-    font-size: 1.85rem;
+    font-size: clamp(1.35rem, 7.5vw, 1.75rem);
   }
 
   .work-metrics-row {
     flex-wrap: wrap;
     row-gap: 0.65rem;
+  }
+
+  .about-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .about-heading {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.2rem, 5.5vw, 1.45rem);
+    line-height: 1.2;
+    margin: 0 0 0.9rem;
   }
 
   html:has(body.page-blog-post),
