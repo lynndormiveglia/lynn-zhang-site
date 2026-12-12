@@ -18,19 +18,21 @@ function initAboutHobbies() {
   const photos = Array.from(stage.querySelectorAll(".about-hobby-photo"));
   const copy = document.querySelector(".about-copy");
   const inner = document.querySelector(".about-inner");
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)")
-    .matches;
-  const phoneMq = window.matchMedia("(max-width: 560px)");
+  const canHoverMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const narrowMq = window.matchMedia("(max-width: 820px)");
   let active = "";
+
+  const useInFlowStage = () => narrowMq.matches || !canHoverMq.matches;
 
   /**
    * Desktop: center anchor = paragraph right edge + ~169px gap @1024
    * (scales with viewport; 30% above the prior ~130px gap). Stage uses
    * translate(-50%, -50%) so photos of different widths share that center.
    * Cap half-width so the photo doesn’t leave the viewport.
+   * Tablet / touch: CSS places the stage in-flow under the copy.
    */
   const placeStage = () => {
-    if (phoneMq.matches || !copy || !inner) {
+    if (useInFlowStage() || !copy || !inner) {
       stage.style.removeProperty("left");
       stage.style.removeProperty("right");
       stage.style.removeProperty("--hobby-photo-max-w");
@@ -82,38 +84,23 @@ function initAboutHobbies() {
   placeStage();
   window.addEventListener("resize", placeStage, { passive: true });
   window.addEventListener("scroll", placeStage, { passive: true });
-  if (phoneMq.addEventListener) {
-    phoneMq.addEventListener("change", placeStage);
-  } else if (phoneMq.addListener) {
-    phoneMq.addListener(placeStage);
+  const onStageBreak = () => placeStage();
+  if (narrowMq.addEventListener) {
+    narrowMq.addEventListener("change", onStageBreak);
+    canHoverMq.addEventListener("change", onStageBreak);
+  } else if (narrowMq.addListener) {
+    narrowMq.addListener(onStageBreak);
+    canHoverMq.addListener(onStageBreak);
   }
   if (document.fonts?.ready) document.fonts.ready.then(placeStage);
 
-  if (canHover) {
-    words.forEach((word) => {
-      const id = word.dataset.hobby;
-      if (!id) return;
-      const hover = createHoverController();
-      bindHoverAction(word, {
-        focus: true,
-        onEnter: () => {
-          hover.begin(
-            () => ({ id }),
-            () => show(id)
-          );
-        },
-        onLeave: () => {
-          hover.end(() => {
-            if (active === id) hide();
-          });
-        },
-      });
-    });
-  } else {
+  /* Hover on fine desktop; tap toggle on touch / narrow (including tablet). */
+  const bindTap = () => {
     words.forEach((word) => {
       const id = word.dataset.hobby;
       if (!id) return;
       word.addEventListener("click", (e) => {
+        if (canHoverMq.matches && !narrowMq.matches) return;
         e.preventDefault();
         e.stopPropagation();
         if (active === id) hide();
@@ -122,12 +109,38 @@ function initAboutHobbies() {
     });
 
     document.addEventListener("click", (e) => {
+      if (canHoverMq.matches && !narrowMq.matches) return;
       if (!active) return;
       if (e.target.closest(".about-hobby")) return;
       if (e.target.closest(".about-hobby-stage")) return;
       hide();
     });
+  };
+
+  if (canHoverMq.matches) {
+    words.forEach((word) => {
+      const id = word.dataset.hobby;
+      if (!id) return;
+      const hover = createHoverController();
+      bindHoverAction(word, {
+        focus: true,
+        onEnter: () => {
+          if (narrowMq.matches) return;
+          hover.begin(
+            () => ({ id }),
+            () => show(id)
+          );
+        },
+        onLeave: () => {
+          if (narrowMq.matches) return;
+          hover.end(() => {
+            if (active === id) hide();
+          });
+        },
+      });
+    });
   }
+  bindTap();
 }
 
 if (document.readyState === "loading") {

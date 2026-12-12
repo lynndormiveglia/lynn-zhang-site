@@ -381,10 +381,11 @@ async function boot() {
         rightCenter = sig.right - margin - halfW;
       }
     }
-    leftCenter = Math.max(leftCenter, halfW * (phone ? 0.35 : 1) + (phone ? 0 : margin));
+    /* Phone/tablet: keep the full walker inside the viewport (no page overflow). */
+    leftCenter = Math.max(leftCenter, halfW + (phone ? 0 : margin));
     rightCenter = Math.min(
       rightCenter,
-      window.innerWidth - halfW * (phone ? 0.35 : 1) - (phone ? 0 : margin)
+      window.innerWidth - halfW - (phone ? 0 : margin)
     );
     if (rightCenter < leftCenter + 48) {
       const mid = (leftCenter + rightCenter) / 2;
@@ -419,7 +420,8 @@ async function boot() {
   }
 
   function isPhoneViewport() {
-    return window.matchMedia("(max-width: 560px)").matches;
+    /* Compact lane / path through tablet; desktop framing stays ≥821 */
+    return window.matchMedia("(max-width: 820px)").matches;
   }
 
   function syncLegCruise() {
