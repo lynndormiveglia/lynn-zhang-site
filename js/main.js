@@ -131,14 +131,10 @@
       animateTo(next);
     };
 
-    /* Desktop-only: fine pointer + wide viewport. Touch / tablet keep natural scroll. */
-    const canDesktopSnap = () =>
-      window.matchMedia(
-        "(hover: hover) and (pointer: fine) and (min-width: 821px)"
-      ).matches;
+    const isPhone = () => window.matchMedia("(max-width: 560px)").matches;
 
     const onWheel = (e) => {
-      if (!canDesktopSnap()) return;
+      if (isPhone()) return;
       if (animating || locked) {
         e.preventDefault();
         return;
@@ -179,7 +175,7 @@
     };
 
     const onKey = (e) => {
-      if (!canDesktopSnap()) return;
+      if (isPhone()) return;
       if (animating || locked) {
         if (
           ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Spacebar"].includes(
@@ -212,7 +208,7 @@
     // Nav / in-page links → snap panels (hero / work / about)
     document.querySelectorAll('a[href^="#"]').forEach((a) => {
       a.addEventListener("click", (e) => {
-        if (!canDesktopSnap()) return;
+        if (isPhone()) return;
         const href = a.getAttribute("href");
         if (!href || href === "#") return;
 
@@ -370,11 +366,7 @@
       setExpanded(roll, false);
 
       roll.addEventListener("click", (e) => {
-        /* Desktop fine+wide: CSS hover. Tap on touch or ≤820. */
-        const preferTap = window.matchMedia(
-          "(hover: none), (pointer: coarse), (max-width: 820px)"
-        ).matches;
-        if (!preferTap) return;
+        if (canHoverMq.matches) return; /* desktop uses hover */
         e.preventDefault();
         e.stopPropagation();
         const wasOpen = roll.classList.contains("is-open");
@@ -405,10 +397,7 @@
     });
 
     document.addEventListener("click", (e) => {
-      const preferTap = window.matchMedia(
-        "(hover: none), (pointer: coarse), (max-width: 820px)"
-      ).matches;
-      if (!preferTap) return;
+      if (canHoverMq.matches) return;
       if (e.target.closest(".pillar-roll")) return;
       closeAll();
     });

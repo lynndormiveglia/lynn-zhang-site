@@ -56,28 +56,6 @@
   opacity: 1;
 }
 
-/* Tablet + phone (≤820): under the signature; contain walk path in the lane */
-@media (max-width: 820px) {
-  .hero-mascot-lane {
-    left: 42%;
-    right: max(0.35rem, env(safe-area-inset-right, 0px));
-    top: calc(52% + 1.15em);
-    bottom: auto;
-    height: clamp(5.5rem, 16vw, 8.5rem);
-    z-index: 7;
-    padding: 0 0.2rem;
-    font-size: clamp(1.1rem, 3.5vw, 1.7rem);
-    /* Contain the walker so the canvas cannot create page-level horizontal scroll */
-    overflow: hidden;
-  }
-
-  .hero-mascot-walker {
-    left: 55%;
-    width: clamp(3.6rem, 12vw, 5.5rem);
-    height: 100%;
-  }
-}
-
 @media (max-width: 560px) {
   /*
     Phone: sit under / partly in front of the signature (like desktop on the
@@ -87,7 +65,7 @@
     left: 50%;
     right: 0.25rem;
     /* Under / in front of the signature strokes (not up beside the “g”) */
-    top: calc(56% + 1.35em);
+    top: calc(58% + 1.35em);
     bottom: auto;
     height: clamp(5rem, 22vw, 6.2rem);
     z-index: 7;
