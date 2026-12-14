@@ -5,8 +5,9 @@
   z-index: 45;
   left: max(0.85rem, env(safe-area-inset-left));
   bottom: max(0.85rem, env(safe-area-inset-bottom));
-  width: max-content;
-  max-width: calc(100vw - 1.7rem);
+  /* Width is the margin column beside the biography, set in about-credits.js. */
+  width: var(--credits-col, 44px);
+  max-width: var(--credits-col, 44px);
 }
 
 .about-credits-btn {
@@ -47,11 +48,12 @@
   position: absolute;
   left: 0;
   bottom: calc(100% + 0.55rem);
-  width: min(21rem, calc(100vw - 1.7rem));
+  width: min(100%, var(--credits-panel, 100%));
+  max-width: var(--credits-panel, 100%);
   max-height: min(70vh, 28rem);
   overflow: auto;
   margin: 0;
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.7rem 0.65rem 0.8rem;
   box-sizing: border-box;
   background: #fafafb;
   color: #0a0a0a;
@@ -77,11 +79,12 @@
 .about-credits-panel p {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.4;
   letter-spacing: -0.01em;
   color: #0a0a0a;
+  overflow-wrap: break-word;
 }
 
 .about-credits-panel p + p {
