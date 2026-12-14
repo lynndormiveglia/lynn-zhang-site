@@ -1,9 +1,10 @@
 /**
  * Homepage About me — hobby word underlines show activity photos.
  * Hover/focus uses the shared hover-revert contract: leave/blur hides immediately.
- * Desktop: stage sits just right of the paragraph (viewport-scaled gap).
- * Mini Lynn may overlap — only shrink a photo if it would leave the viewport.
- * Phone tap toggles (not a hover).
+ * Desktop (>820px): stage sits just right of the paragraph (viewport-scaled gap).
+ * Phone and tablet (≤820px): tap toggles a photo in the space to the right of
+ * the portrait. Its height never exceeds the portrait (ResizeObserver).
+ * Mini Lynn may overlap on desktop — only shrink a photo if it would leave the viewport.
  */
 import {
   createHoverController,
@@ -18,9 +19,11 @@ function initAboutHobbies() {
   const photos = Array.from(stage.querySelectorAll(".about-hobby-photo"));
   const copy = document.querySelector(".about-copy");
   const inner = document.querySelector(".about-inner");
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)")
-    .matches;
-  const phoneMq = window.matchMedia("(max-width: 560px)");
+  const photo = document.querySelector(".about-photo");
+  const row = document.querySelector(".about-body");
+  const fineHoverMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const compactMq = window.matchMedia("(max-width: 820px)");
+  const desktopHover = () => fineHoverMq.matches && !compactMq.matches;
   let active = "";
 
   /**
@@ -28,9 +31,10 @@ function initAboutHobbies() {
    * (scales with viewport; 30% above the prior ~130px gap). Stage uses
    * translate(-50%, -50%) so photos of different widths share that center.
    * Cap half-width so the photo doesn’t leave the viewport.
+   * Compact widths leave placement to CSS (right of the portrait).
    */
   const placeStage = () => {
-    if (phoneMq.matches || !copy || !inner) {
+    if (compactMq.matches || !copy || !inner) {
       stage.style.removeProperty("left");
       stage.style.removeProperty("right");
       stage.style.removeProperty("--hobby-photo-max-w");
@@ -57,9 +61,21 @@ function initAboutHobbies() {
     stage.style.setProperty("--hobby-photo-max-w", `${Math.round(maxW)}px`);
   };
 
+  /** Floor so a hobby image is never taller than the portrait box. */
+  const measurePortrait = () => {
+    if (!photo || !row) return;
+    const h = photo.getBoundingClientRect().height;
+    if (h > 0) {
+      const px = `${Math.floor(h)}px`;
+      row.style.setProperty("--about-portrait-h", px);
+      stage.style.setProperty("--about-portrait-h", px);
+    }
+  };
+
   const show = (id) => {
     if (!id) return;
     active = id;
+    measurePortrait();
     placeStage();
     stage.classList.add("is-on");
     stage.setAttribute("aria-hidden", "false");
@@ -80,54 +96,77 @@ function initAboutHobbies() {
   };
 
   placeStage();
+  measurePortrait();
   window.addEventListener("resize", placeStage, { passive: true });
+  window.addEventListener("resize", measurePortrait, { passive: true });
   window.addEventListener("scroll", placeStage, { passive: true });
-  if (phoneMq.addEventListener) {
-    phoneMq.addEventListener("change", placeStage);
-  } else if (phoneMq.addListener) {
-    phoneMq.addListener(placeStage);
+  if (photo) {
+    photo.addEventListener("load", measurePortrait);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(measurePortrait);
+      ro.observe(photo);
+    }
   }
-  if (document.fonts?.ready) document.fonts.ready.then(placeStage);
-
-  if (canHover) {
-    words.forEach((word) => {
-      const id = word.dataset.hobby;
-      if (!id) return;
-      const hover = createHoverController();
-      bindHoverAction(word, {
-        focus: true,
-        onEnter: () => {
-          hover.begin(
-            () => ({ id }),
-            () => show(id)
-          );
-        },
-        onLeave: () => {
-          hover.end(() => {
-            if (active === id) hide();
-          });
-        },
-      });
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      placeStage();
+      measurePortrait();
     });
-  } else {
-    words.forEach((word) => {
-      const id = word.dataset.hobby;
-      if (!id) return;
-      word.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (active === id) hide();
-        else show(id);
-      });
-    });
+  }
 
-    document.addEventListener("click", (e) => {
-      if (!active) return;
-      if (e.target.closest(".about-hobby")) return;
-      if (e.target.closest(".about-hobby-stage")) return;
+  let wasDesktop = desktopHover();
+  const onMode = () => {
+    const now = desktopHover();
+    if (now !== wasDesktop) {
       hide();
-    });
+      wasDesktop = now;
+    }
+    placeStage();
+    measurePortrait();
+  };
+  if (compactMq.addEventListener) compactMq.addEventListener("change", onMode);
+  else if (compactMq.addListener) compactMq.addListener(onMode);
+  if (fineHoverMq.addEventListener) {
+    fineHoverMq.addEventListener("change", onMode);
+  } else if (fineHoverMq.addListener) {
+    fineHoverMq.addListener(onMode);
   }
+
+  words.forEach((word) => {
+    const id = word.dataset.hobby;
+    if (!id) return;
+    const hover = createHoverController();
+    bindHoverAction(word, {
+      focus: true,
+      onEnter: () => {
+        if (!desktopHover()) return;
+        hover.begin(
+          () => ({ id }),
+          () => show(id)
+        );
+      },
+      onLeave: () => {
+        if (!desktopHover()) return;
+        hover.end(() => {
+          if (active === id) hide();
+        });
+      },
+    });
+    word.addEventListener("click", (e) => {
+      if (desktopHover()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (active === id) hide();
+      else show(id);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (desktopHover() || !active) return;
+    if (e.target.closest(".about-hobby")) return;
+    if (e.target.closest(".about-hobby-stage")) return;
+    hide();
+  });
 }
 
 if (document.readyState === "loading") {

@@ -131,10 +131,13 @@
       animateTo(next);
     };
 
-    const isPhone = () => window.matchMedia("(max-width: 560px)").matches;
+    /* Homepage ≤820 scrolls naturally. Other pages are unchanged. */
+    const skipSnap = () =>
+      document.body.classList.contains("page-home") &&
+      window.matchMedia("(max-width: 820px)").matches;
 
     const onWheel = (e) => {
-      if (isPhone()) return;
+      if (skipSnap()) return;
       if (animating || locked) {
         e.preventDefault();
         return;
@@ -175,7 +178,7 @@
     };
 
     const onKey = (e) => {
-      if (isPhone()) return;
+      if (skipSnap()) return;
       if (animating || locked) {
         if (
           ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Spacebar"].includes(
@@ -208,7 +211,7 @@
     // Nav / in-page links → snap panels (hero / work / about)
     document.querySelectorAll('a[href^="#"]').forEach((a) => {
       a.addEventListener("click", (e) => {
-        if (isPhone()) return;
+        if (skipSnap()) return;
         const href = a.getAttribute("href");
         if (!href || href === "#") return;
 
@@ -353,6 +356,9 @@
     if (!rolls.length) return;
 
     const canHoverMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const mobileHome = () =>
+      document.body.classList.contains("page-home") &&
+      window.matchMedia("(max-width: 820px)").matches;
     const setExpanded = (roll, open) => {
       roll.classList.toggle("is-open", open);
       roll.setAttribute("aria-expanded", open ? "true" : "false");
@@ -366,7 +372,7 @@
       setExpanded(roll, false);
 
       roll.addEventListener("click", (e) => {
-        if (canHoverMq.matches) return; /* desktop uses hover */
+        if (canHoverMq.matches && !mobileHome()) return; /* desktop uses hover */
         e.preventDefault();
         e.stopPropagation();
         const wasOpen = roll.classList.contains("is-open");
@@ -384,20 +390,20 @@
 
       /* Desktop: hovering a block clears any keyboard-held open on siblings */
       roll.addEventListener("mouseenter", () => {
-        if (!canHoverMq.matches) return;
+        if (!canHoverMq.matches || mobileHome()) return;
         rolls.forEach((other) => {
           if (other !== roll) setExpanded(other, false);
         });
       });
 
       roll.addEventListener("mouseleave", () => {
-        if (!canHoverMq.matches) return;
+        if (!canHoverMq.matches || mobileHome()) return;
         setExpanded(roll, false);
       });
     });
 
     document.addEventListener("click", (e) => {
-      if (canHoverMq.matches) return;
+      if (canHoverMq.matches && !mobileHome()) return;
       if (e.target.closest(".pillar-roll")) return;
       closeAll();
     });
@@ -448,8 +454,22 @@
     window.addEventListener("resize", sync, { passive: true });
   };
 
+  /** Fixed nav height so the phone hero can fill one screen under the bar. */
+  const syncHomeHeaderHeight = () => {
+    if (!document.body.classList.contains("page-home")) return;
+    if (!window.matchMedia("(max-width: 820px)").matches) {
+      document.body.style.removeProperty("--header-height");
+      return;
+    }
+    const header = document.querySelector(".hanging-nav");
+    if (!header || header.classList.contains("is-nav-open")) return;
+    const h = Math.round(header.getBoundingClientRect().height);
+    if (h > 0) document.body.style.setProperty("--header-height", `${h}px`);
+  };
+
   const boot = () => {
     reveal();
+    syncHomeHeaderHeight();
     initSnap();
     initBlogCarousel();
     initMobileNav();
@@ -464,6 +484,7 @@
       requestAnimationFrame(runAlign);
     });
     window.addEventListener("resize", runAlign);
+    window.addEventListener("resize", syncHomeHeaderHeight, { passive: true });
     if (document.fonts?.ready) document.fonts.ready.then(runAlign);
 
     const valueInner = document.querySelector(".value-inner");
