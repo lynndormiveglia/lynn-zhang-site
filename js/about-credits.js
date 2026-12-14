@@ -6,10 +6,22 @@
 
   const isOpen = () => button.getAttribute("aria-expanded") === "true";
 
-  /** Keep the panel in the margin column, ending before the biography. */
+  const compactMq = window.matchMedia("(max-width: 820px)");
+
+  /** Desktop: margin column beside the biography. Phone/tablet: room below it. */
   const fitColumn = () => {
     const bio = document.querySelector(".about-page-intro");
     if (!bio) return;
+    if (compactMq.matches) {
+      const gap = 12;
+      const bioBottom = bio.getBoundingClientRect().bottom;
+      const btnTop = button.getBoundingClientRect().top;
+      const room = Math.round(btnTop - bioBottom - gap);
+      root.style.setProperty("--credits-col", "44px");
+      root.style.setProperty("--credits-room", `${Math.max(room, 0)}px`);
+      return;
+    }
+    root.style.removeProperty("--credits-room");
     const gap = 16;
     const left = root.getBoundingClientRect().left;
     const limit = bio.getBoundingClientRect().left - gap;
@@ -43,5 +55,7 @@
 
   fitColumn();
   window.addEventListener("resize", fitColumn, { passive: true });
+  window.addEventListener("scroll", fitColumn, { passive: true });
+  if (compactMq.addEventListener) compactMq.addEventListener("change", fitColumn);
   if (document.fonts?.ready) document.fonts.ready.then(fitColumn);
 })();

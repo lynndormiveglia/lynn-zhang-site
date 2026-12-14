@@ -94,3 +94,20 @@
 .about-credits-panel strong {
   font-weight: 700;
 }
+
+/* Phone and tablet: no side column beside the biography.
+   Readable card above the button, kept below the biography. Desktop stays the margin column. */
+@media (max-width: 820px) {
+  .about-credits {
+    width: 44px;
+    max-width: 44px;
+  }
+
+  .about-credits-panel {
+    /* Stay left of Mini Lynn and inside the viewport. Height is the
+       space under the biography, so the copy fits without covering it. */
+    width: min(20rem, calc(100vw - 7.25rem));
+    max-width: min(20rem, calc(100vw - 1.75rem));
+    max-height: var(--credits-room, calc(100svh - 8rem));
+  }
+}
