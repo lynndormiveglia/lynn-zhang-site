@@ -2900,6 +2900,45 @@ html:has(body.page-blog-post--dual) {
   .work-index-item:last-child {
     border-bottom: 1px solid rgba(10, 10, 10, 0.1);
   }
+
+  /* Work index only: two equal columns. Blog keeps the single list. */
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 0;
+  }
+
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+    min-width: 0;
+    align-items: start;
+  }
+
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-item:nth-last-child(-n + 2),
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-item:last-child {
+    border-bottom: 1px solid rgba(10, 10, 10, 0.1);
+  }
+
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-thumb {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1;
+  }
+
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-copy,
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-title,
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-sub,
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-tags {
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  body.page-work:not(.page-blog):not(.page-case-study) .work-index-tags li {
+    white-space: normal;
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 560px) {
@@ -3634,6 +3673,25 @@ html:has(body.page-blog-post--dual) {
 
   .case-study-process-row {
     grid-template-columns: 3rem 1fr;
+  }
+
+  .page-shein .case-study-process-row--featured .shein-chart,
+  .page-shein .case-study-process-row--featured .shein-rules {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    justify-self: stretch;
+  }
+
+  .page-shein .shein-chart-label,
+  .page-shein .shein-chart-callout,
+  .page-shein .shein-rule {
+    min-width: 0;
+  }
+
+  .page-shein .shein-rule {
+    white-space: normal;
   }
 
   .case-study-media--process {
