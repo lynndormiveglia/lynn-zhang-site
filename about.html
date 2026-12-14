@@ -6,6 +6,7 @@
   <title>About — Lynn Zhang</title>
   <link rel="stylesheet" href="css/styles.css?v=20261211-0540" />
   <link rel="stylesheet" href="css/about-mascot.css?v=20261211-0540" />
+  <link rel="stylesheet" href="css/about-credits.css?v=20261214-credits2" />
   <script type="importmap">
   {
     "imports": {
@@ -258,7 +259,46 @@
     </button>
   </aside>
 
+  <div class="about-credits">
+    <button
+      type="button"
+      class="about-credits-btn"
+      aria-expanded="false"
+      aria-controls="about-credits-panel"
+      aria-label="Site credits"
+    >
+      <span aria-hidden="true">i</span>
+    </button>
+    <div
+      id="about-credits-panel"
+      class="about-credits-panel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="about-credits-title"
+      hidden
+    >
+      <h2 id="about-credits-title">Credits</h2>
+      <p>
+        <strong>Fonts.</strong> Body text is SF Pro, by Apple. The signature is
+        Amalfi Coast, by Yadhie Setiawan of Typeline Studio.
+      </p>
+      <p>
+        <strong>Portrait and model.</strong> The art portrait was created with
+        ChatGPT. The 3D model was created with Meshy.
+      </p>
+      <p>
+        <strong>Design and build.</strong> Built in Cursor, with Cursor's agent.
+        Visual direction and drafts were made in Figma.
+      </p>
+      <p>
+        <strong>Hosting.</strong> The site is hosted on GitHub. The domain and
+        front end run on Cloudflare.
+      </p>
+    </div>
+  </div>
+
   <script src="js/main.js?v=20261211-0540" defer></script>
+  <script src="js/about-credits.js?v=20261214-credits2" defer></script>
   <script type="module" src="js/about-mascot.js?v=20261211-0540"></script>
 </body>
 </html>
