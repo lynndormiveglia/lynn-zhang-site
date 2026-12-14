@@ -454,6 +454,42 @@
     window.addEventListener("resize", sync, { passive: true });
   };
 
+  /**
+   * Phone hero height is the resting screen, not the viewport after the
+   * browser bar hides. Width changes (rotation) relock it. Height-only
+   * changes during scroll do not, so the gap above Art × Science stays put.
+   */
+  let heroLockWidth = 0;
+  const lockHeroScreen = () => {
+    if (!document.body.classList.contains("page-home")) return;
+    const narrow = window.matchMedia("(max-width: 820px)").matches;
+    if (!narrow) {
+      document.body.style.removeProperty("--hero-screen");
+      document.body.style.removeProperty("--hero-shift");
+      document.body.style.removeProperty("--hero-value-pad");
+      heroLockWidth = 0;
+      return;
+    }
+    const width = window.innerWidth;
+    if (heroLockWidth && Math.abs(width - heroLockWidth) < 40) return;
+    heroLockWidth = width;
+
+    const media = document.querySelector(".hero-media");
+    const valueInner = document.querySelector(".value-inner");
+    if (media) {
+      document.body.style.removeProperty("--hero-shift");
+      document.body.style.setProperty("--hero-shift", getComputedStyle(media).marginTop);
+    }
+    if (valueInner) {
+      document.body.style.removeProperty("--hero-value-pad");
+      document.body.style.setProperty(
+        "--hero-value-pad",
+        getComputedStyle(valueInner).paddingBottom
+      );
+    }
+    document.body.style.setProperty("--hero-screen", `${Math.round(window.innerHeight)}px`);
+  };
+
   /** Fixed nav height so the phone hero can fill one screen under the bar. */
   const syncHomeHeaderHeight = () => {
     if (!document.body.classList.contains("page-home")) return;
@@ -470,6 +506,7 @@
   const boot = () => {
     reveal();
     syncHomeHeaderHeight();
+    lockHeroScreen();
     initSnap();
     initBlogCarousel();
     initMobileNav();
@@ -485,6 +522,7 @@
     });
     window.addEventListener("resize", runAlign);
     window.addEventListener("resize", syncHomeHeaderHeight, { passive: true });
+    window.addEventListener("resize", lockHeroScreen, { passive: true });
     if (document.fonts?.ready) document.fonts.ready.then(runAlign);
 
     const valueInner = document.querySelector(".value-inner");

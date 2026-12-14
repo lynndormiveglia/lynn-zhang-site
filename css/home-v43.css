@@ -20,7 +20,10 @@ body.page-home .work-card--premortem .work-card-media--mobile {
     flex-direction: column;
     justify-content: flex-start;
     height: auto;
-    min-height: 100svh;
+    /* Pixel lock from main.js. Falls back to 100svh. Does not track the
+       viewport while the browser bar hides, so the gap above the principles
+       cannot grow on scroll. Open pillars may still grow the section. */
+    min-height: var(--hero-screen, 100svh);
     max-height: none;
     overflow: visible;
     padding-top: var(--header-height);
@@ -35,7 +38,7 @@ body.page-home .work-card--premortem .work-card-media--mobile {
     min-height: 164px;
     max-height: none;
     overflow: visible;
-    margin-top: clamp(1.5rem, 4.5vh, 2.5rem);
+    margin-top: var(--hero-shift, clamp(1.5rem, 4.5vh, 2.5rem));
   }
 
   body.page-home .hero-portrait {
@@ -106,7 +109,7 @@ body.page-home .work-card--premortem .work-card-media--mobile {
     align-items: start;
     gap: 0;
     padding-top: 0.35rem;
-    padding-bottom: clamp(1rem, 3.2vh, 1.7rem);
+    padding-bottom: var(--hero-value-pad, clamp(1rem, 3.2vh, 1.7rem));
   }
 
   body.page-home .pillars {
